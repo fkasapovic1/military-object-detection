@@ -1,0 +1,133 @@
+image,model_predictions,decision,note
+003915,military_tank 0.712,remove,visible object has no label
+004168,military_tank 0.847,remove,visible object has no label
+004332,military_tank 0.779,remove,visible object has no label
+004333,military_tank 0.809,remove,visible object has no label
+004387,military_tank 0.834,remove,visible object has no label
+004938,military_tank 0.728,remove,visible object has no label
+004945,military_tank 0.755,remove,visible object has no label
+004950,military_tank 0.806,remove,visible object has no label
+005011,military_tank 0.754,remove,visible object has no label
+005070,military_tank 0.772,remove,visible object has no label
+005071,military_tank 0.744,remove,visible object has no label
+005220,military_tank 0.811,remove,visible object has no label
+006431,military_aircraft 0.793; military_aircraft 0.733,remove,visible object has no label
+006762,military_aircraft 0.778,remove,visible object has no label
+006782,military_aircraft 0.869; military_aircraft 0.836,remove,visible object has no label
+006847,military_aircraft 0.848; military_aircraft 0.829,remove,visible object has no label
+006873,military_tank 0.751,remove,visible object has no label
+007713,military_tank 0.813,remove,visible object has no label
+007787,military_tank 0.728,remove,visible object has no label
+007959,military_aircraft 0.830,remove,visible object has no label
+007960,military_aircraft 0.830,remove,visible object has no label
+009174,civilian_vehicle 0.730,remove,visible object has no label
+009270,civilian_vehicle 0.768,remove,visible object has no label
+009272,military_aircraft 0.845,remove,visible object has no label
+009331,civilian_vehicle 0.783,remove,visible object has no label
+009354,soldier 0.743,remove,visible object has no label
+009389,military_tank 0.717,remove,visible object has no label
+009421,civilian_vehicle 0.789,remove,visible object has no label
+009505,civilian_vehicle 0.704,remove,visible object has no label
+009532,military_aircraft 0.813,keep,"airliner, not clearly military"
+009646,civilian_vehicle 0.714,remove,visible object has no label
+009878,civilian_vehicle 0.772,remove,visible object has no label
+010188,weapon 0.704,remove,visible object has no label
+010328,military_tank 0.705,keep,unclear wreck
+010449,military_truck 0.741,keep,part of a launcher
+010747,military_tank 0.700,remove,visible object has no label
+010764,military_tank 0.708,remove,visible object has no label
+010873,civilian_vehicle 0.817,remove,visible object has no label
+010881,civilian_vehicle 0.809; civilian_vehicle 0.706,remove,visible object has no label
+010902,military_aircraft 0.865,remove,visible object has no label
+010980,military_vehicle 0.761; military_vehicle 0.754; military_vehicle 0.731,remove,visible object has no label
+011040,civilian_vehicle 0.801; civilian_vehicle 0.781; civilian_vehicle 0.743; civilian_vehicle 0.741,remove,visible object has no label
+011102,military_tank 0.743,remove,visible object has no label
+011815,civilian_vehicle 0.728,remove,visible object has no label
+011834,military_tank 0.786,remove,visible object has no label
+012020,military_truck 0.904,remove,visible object has no label
+012236,military_tank 0.777,remove,visible object has no label
+012298,military_tank 0.773,remove,visible object has no label
+012409,military_tank 0.768,remove,visible object has no label
+012483,military_tank 0.790,remove,visible object has no label
+012505,military_tank 0.749,remove,visible object has no label
+012553,military_tank 0.703,remove,visible object has no label
+012755,military_tank 0.732,remove,visible object has no label
+012781,military_tank 0.745,remove,visible object has no label
+012797,military_tank 0.875,remove,visible object has no label
+012916,military_tank 0.723,remove,visible object has no label
+013135,military_aircraft 0.732,remove,visible object has no label
+013760,weapon 0.796,remove,visible object has no label
+014848,soldier 0.726,remove,visible object has no label
+014849,soldier 0.733,remove,visible object has no label
+015102,military_aircraft 0.871,remove,visible object has no label
+015103,military_aircraft 0.779,remove,visible object has no label
+015148,military_tank 0.775,remove,visible object has no label
+015321,military_aircraft 0.762,remove,visible object has no label
+015362,military_aircraft 0.916,remove,visible object has no label
+015505,weapon 0.701,remove,visible object has no label
+015554,military_tank 0.709,remove,visible object has no label
+015669,soldier 0.701,remove,visible object has no label
+015693,military_tank 0.795,remove,visible object has no label
+015762,military_tank 0.784,remove,visible object has no label
+015805,military_tank 0.783; military_tank 0.759,keep,tank parts
+015834,military_tank 0.799; military_tank 0.786; military_tank 0.748,remove,visible object has no label
+015885,military_tank 0.700,remove,visible object has no label
+016029,military_tank 0.714,remove,visible object has no label
+016047,military_tank 0.733,remove,visible object has no label
+016065,military_tank 0.807; military_tank 0.787; military_tank 0.742,remove,visible object has no label
+016124,military_tank 0.759,keep,"bus, not a tank"
+016161,military_tank 0.724,remove,visible object has no label
+016202,military_tank 0.739,keep,remote control
+016307,military_aircraft 0.748,remove,visible object has no label
+016398,military_tank 0.856; military_tank 0.813; military_tank 0.804,remove,visible object has no label
+016438,military_tank 0.724,remove,visible object has no label
+016439,military_tank 0.763,remove,visible object has no label
+016440,military_tank 0.804,remove,visible object has no label
+016507,military_tank 0.709,remove,visible object has no label
+016518,military_tank 0.801,remove,visible object has no label
+017373,military_aircraft 0.825; military_tank 0.757; military_aircraft 0.720,remove,visible object has no label
+017471,military_tank 0.737,remove,visible object has no label
+017481,military_aircraft 0.730,remove,visible object has no label
+017489,military_aircraft 0.773,remove,visible object has no label
+017529,military_tank 0.828,remove,visible object has no label
+017666,military_tank 0.746,remove,visible object has no label
+017704,military_aircraft 0.747,remove,visible object has no label
+017746,military_tank 0.734,remove,visible object has no label
+017914,military_tank 0.812,remove,visible object has no label
+017926,military_tank 0.728,remove,visible object has no label
+017938,military_aircraft 0.799,remove,visible object has no label
+017940,military_tank 0.733,remove,visible object has no label
+018008,military_tank 0.752,remove,visible object has no label
+018038,military_tank 0.810; military_tank 0.761; military_tank 0.748,remove,visible object has no label
+018051,military_tank 0.770,remove,visible object has no label
+018175,military_tank 0.762,remove,visible object has no label
+018211,military_tank 0.711,remove,visible object has no label
+018290,military_tank 0.759,keep,"bus, not a tank"
+018764,military_warship 0.751,remove,visible object has no label
+019065,military_aircraft 0.876; military_aircraft 0.751,keep,"missiles, not aircraft"
+019511,military_warship 0.710,remove,visible object has no label
+019647,military_aircraft 0.833; military_aircraft 0.809; military_aircraft 0.713,keep,stars on a flag
+019682,military_warship 0.810,remove,visible object has no label
+020201,military_aircraft 0.853; military_aircraft 0.834; military_aircraft 0.753,keep,"bombs, not aircraft"
+020356,military_truck 0.723,remove,visible object has no label
+020865,military_aircraft 0.809; military_aircraft 0.790,remove,visible object has no label
+020870,military_aircraft 0.715,remove,visible object has no label
+021385,military_aircraft 0.771,keep,bird
+021642,civilian_vehicle 0.729,remove,visible object has no label
+021703,military_aircraft 0.804,keep,refuelling boom
+021880,military_aircraft 0.708,keep,unclear newspaper photo
+021951,weapon 0.865,remove,visible object has no label
+021956,military_warship 0.754,remove,visible object has no label
+022218,military_aircraft 0.701,remove,visible object has no label
+022285,military_warship 0.756,remove,visible object has no label
+024125,military_aircraft 0.711,remove,visible object has no label
+025079,military_warship 0.764,remove,visible object has no label
+025080,military_warship 0.793,remove,visible object has no label
+025143,military_aircraft 0.713,remove,visible object has no label
+025180,military_aircraft 0.793,remove,visible object has no label
+025409,military_aircraft 0.762,remove,visible object has no label
+025413,military_aircraft 0.861,remove,visible object has no label
+025460,military_aircraft 0.921; military_aircraft 0.909; military_aircraft 0.900; military_aircraft 0.774; military_aircraft 0.765; military_aircraft 0.752; military_aircraft 0.735,remove,visible object has no label
+025609,weapon 0.870; weapon 0.855; weapon 0.809; weapon 0.808; weapon 0.776; weapon 0.744; weapon 0.702,remove,visible object has no label
+026132,weapon 0.771,keep,scabbard
+026157,weapon 0.790,keep,scabbard
