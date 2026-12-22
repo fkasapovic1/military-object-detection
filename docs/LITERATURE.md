@@ -31,3 +31,9 @@ Povezuje detekcije samo pomoću Kalmanovog filtera i mađarskog algoritma. Brz j
 **[6] Zhang i saradnici, *ByteTrack: Multi-Object Tracking by Associating Every Detection Box*, 2021.** [arXiv:2110.06864](https://arxiv.org/abs/2110.06864)
 Detekcije s niskom vjerovatnoćom ne odbacuje odmah, nego njima pokušava nastaviti postojeće objekte. Tako se objekat rjeđe gubi kad je djelimično zaklonjen.
 *Za projekat:* metoda praćenja u aplikaciji ([opis i razlike](../android/README.md#praćenje)).
+
+## Detekcija na telefonu
+
+**[7] Jacob i saradnici, *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, 2017.** [arXiv:1712.05877](https://arxiv.org/abs/1712.05877)
+Računanje s 8-bitnim cijelim brojevima smanjuje model i ubrzava ga na telefonu. Kvantizacija poslije treninga može primjetno oslabiti male modele.
+*Za projekat:* zato INT8 ne prihvatamo unaprijed, nego mjerimo i brzinu i gubitak tačnosti u odnosu na FP32.
