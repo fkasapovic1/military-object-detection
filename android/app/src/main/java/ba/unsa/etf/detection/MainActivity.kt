@@ -1,0 +1,95 @@
+package ba.unsa.etf.detection
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Bundle
+import android.provider.Settings
+import android.util.Log
+import android.view.View
+import android.view.WindowManager
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.ImageProxy
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+
+class MainActivity : ComponentActivity() {
+    private lateinit var camera: CameraStream
+    private lateinit var streamInfo: TextView
+    private val frameRate = FrameRate()
+
+    private val permissionRequest =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { updateCamera() }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
+        streamInfo = findViewById(R.id.stream_info)
+        camera = CameraStream(this, findViewById(R.id.preview), ::onFrame, ::onCameraError)
+        findViewById<View>(R.id.permission_button).setOnClickListener { askForPermission() }
+        if (savedInstanceState == null && !hasPermission()) permissionRequest.launch(Manifest.permission.CAMERA)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateCamera() // also covers returning from the system settings
+    }
+
+    override fun onDestroy() {
+        camera.close()
+        super.onDestroy()
+    }
+
+    private fun hasPermission() =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+
+    private fun updateCamera() {
+        val granted = hasPermission()
+        showMessage(if (granted) null else R.string.permission_needed, withButton = true)
+        if (granted) camera.start()
+    }
+
+    /** After a permanent refusal Android no longer shows the dialog, so open the app settings. */
+    private fun askForPermission() {
+        if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
+            permissionRequest.launch(Manifest.permission.CAMERA)
+        } else {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        }
+    }
+
+    private fun showMessage(text: Int?, withButton: Boolean) {
+        findViewById<View>(R.id.message_panel).isVisible = text != null
+        findViewById<View>(R.id.permission_button).isVisible = withButton
+        text?.let { findViewById<TextView>(R.id.message).setText(it) }
+    }
+
+    /** Runs on the camera thread. Detection is added here in T13. */
+    private fun onFrame(image: ImageProxy) {
+        val fps = frameRate.add(System.nanoTime())
+        val info = getString(R.string.stream_info, image.width, image.height, fps)
+        runOnUiThread {
+            streamInfo.isVisible = true
+            streamInfo.text = info
+        }
+    }
+
+    private fun onCameraError(error: Exception) {
+        Log.e("MainActivity", "Camera could not start", error)
+        showMessage(R.string.camera_error, withButton = false)
+    }
+}
