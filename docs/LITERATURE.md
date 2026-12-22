@@ -21,3 +21,13 @@ Dataset od 328 hiljada slika svakodnevnih prizora s 2,5 miliona označenih objek
 **[4] Gupta, Dollár i Girshick, *LVIS: A Dataset for Large Vocabulary Instance Segmentation*, 2019.** [arXiv:1908.03195](https://arxiv.org/abs/1908.03195)
 Uvodi ponavljanje slika s rijetkim klasama (*repeat factor sampling*). Faktor klase je `max(1, sqrt(t / f))`, gdje je `f` udio slika s tom klasom, a slika dobija najveći faktor svojih klasa.
 *Za projekat:* istu formulu koristimo za rijetke klase, s pragom 0,05 i najviše tri ponavljanja ([DATASET.md](DATASET.md)).
+
+## Praćenje
+
+**[5] Bewley i saradnici, *Simple Online and Realtime Tracking* (SORT), 2016.** [arXiv:1602.00763](https://arxiv.org/abs/1602.00763)
+Povezuje detekcije samo pomoću Kalmanovog filtera i mađarskog algoritma. Brz je, ali ne rješava zaklanjanje.
+*Za projekat:* ista dva dijela su osnova praćenja u našoj aplikaciji.
+
+**[6] Zhang i saradnici, *ByteTrack: Multi-Object Tracking by Associating Every Detection Box*, 2021.** [arXiv:2110.06864](https://arxiv.org/abs/2110.06864)
+Detekcije s niskom vjerovatnoćom ne odbacuje odmah, nego njima pokušava nastaviti postojeće objekte. Tako se objekat rjeđe gubi kad je djelimično zaklonjen.
+*Za projekat:* metoda praćenja u aplikaciji ([opis i razlike](../android/README.md#praćenje)).
