@@ -22,7 +22,12 @@ import androidx.core.view.isVisible
 class MainActivity : ComponentActivity() {
     private lateinit var camera: CameraStream
     private lateinit var streamInfo: TextView
+    private lateinit var overlay: OverlayView
     private val frameRate = FrameRate()
+
+    // Used only on the camera thread.
+    private var detector: ObjectDetector? = null
+    private var modelFailed = false
 
     private val permissionRequest =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { updateCamera() }
@@ -39,6 +44,7 @@ class MainActivity : ComponentActivity() {
         }
 
         streamInfo = findViewById(R.id.stream_info)
+        overlay = findViewById(R.id.overlay)
         camera = CameraStream(this, findViewById(R.id.preview), ::onFrame, ::onCameraError)
         findViewById<View>(R.id.permission_button).setOnClickListener { askForPermission() }
         if (savedInstanceState == null && !hasPermission()) permissionRequest.launch(Manifest.permission.CAMERA)
@@ -50,7 +56,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        camera.close()
+        camera.close { detector?.close() }
         super.onDestroy()
     }
 
@@ -78,14 +84,31 @@ class MainActivity : ComponentActivity() {
         text?.let { findViewById<TextView>(R.id.message).setText(it) }
     }
 
-    /** Runs on the camera thread. Detection is added here in T13. */
+    /** Runs on the camera thread. */
     private fun onFrame(image: ImageProxy) {
-        val fps = frameRate.add(System.nanoTime())
-        val info = getString(R.string.stream_info, image.width, image.height, fps)
+        val detector = loadDetector() ?: return
+        val start = System.nanoTime()
+        val detections = detector.detect(image.toBitmap(), image.cropRect, image.imageInfo.rotationDegrees)
+        val end = System.nanoTime()
+        val info = getString(R.string.stream_info, frameRate.add(end), (end - start) / 1_000_000)
         runOnUiThread {
+            overlay.show(detections, detector.labels)
             streamInfo.isVisible = true
             streamInfo.text = info
         }
+    }
+
+    private fun loadDetector(): ObjectDetector? {
+        if (detector == null && !modelFailed) {
+            try {
+                detector = ObjectDetector(this)
+            } catch (e: Exception) { // missing file, wrong shape or unsupported model
+                modelFailed = true
+                Log.e("MainActivity", "Model could not be loaded", e)
+                runOnUiThread { showMessage(R.string.model_error, withButton = false) }
+            }
+        }
+        return detector
     }
 
     private fun onCameraError(error: Exception) {

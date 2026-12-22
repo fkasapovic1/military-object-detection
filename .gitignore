@@ -27,6 +27,7 @@ __pycache__/
 android/.gradle/
 android/build/
 android/app/build/
+android/app/src/main/assets/labels.txt
 android/local.properties
 android/.idea/
 

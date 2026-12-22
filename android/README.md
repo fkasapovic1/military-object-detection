@@ -2,7 +2,16 @@
 
 Kotlin i CameraX, od Androida 8.0 (API 26). Ciljni telefon je Galaxy A54.
 
-**Status:** živa slika kamere je implementirana i aplikacija se gradi. Na telefonu još nije testirana. Detekcija dolazi u T13.
+**Status:** kamera, detekcija i boxovi su implementirani i aplikacija se gradi. Na telefonu još nije testirana.
+
+## Model
+
+Model nije u repozitoriju. Skripta ga izvozi u LiteRT (FP32) i kopira u aplikaciju zajedno s nazivima klasa:
+
+```bash
+python scripts/export_android.py yolo26n.pt                  # gotov COCO model, za probu aplikacije
+python scripts/export_android.py runs/main/weights/best.pt   # naš model
+```
 
 ## Pokretanje
 
@@ -19,6 +28,10 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 |---|---|
 | `MainActivity.kt` | Dozvola za kameru, poruke i prikaz podataka |
 | `CameraStream.kt` | Prikaz kamere i slanje najnovije slike na obradu |
+| `ObjectDetector.kt` | Priprema slike i pokretanje modela |
+| `YoloDecoder.kt` | Pretvaranje izlaza modela u detekcije i uklanjanje duplih boxova |
+| `Letterbox.kt` | Uklapanje slike u kvadratni ulaz i preračunavanje koordinata |
+| `OverlayView.kt` | Crtanje boxova, klase i vjerovatnoće |
 | `FrameRate.kt` | Broj slika u sekundi |
 
 Aplikacija nema dozvolu za internet, pa slike ne napuštaju telefon.
