@@ -32,7 +32,7 @@ python scripts/train.py --resume runs/main/weights/last.pt   # nastavak nakon pr
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Plan](docs/PLAN.md), [podaci](docs/DATASET.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Plan](docs/PLAN.md), [eksperimenti](docs/EXPERIMENTS.md), [podaci](docs/DATASET.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca

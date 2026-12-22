@@ -37,7 +37,7 @@ Ultralytics kod i modeli su pod AGPL-3.0 licencom, pa je i ovaj repozitorij pod 
 | 2 | Kratki baseline, očišćen train bez ponavljanja | Polazna tačka |
 | 3 | Isti budžet, s ponavljanjem rijetkih klasa | Zadržati samo ako raste AP rijetkih klasa, a ostale ne padaju |
 | 4 | Najviše još jedno poređenje parametara | Bira se na validaciji |
-| 5 | Glavni trening, oko 20 h | Konačni model |
+| 5 | Glavni trening, 75 epoha (oko 16-20 h) | Konačni model |
 | 6 | Baseline i konačni model na testu | Jednom, s pragom izabranim na validaciji |
 
 Početni parametri su u [`configs/train.yaml`](../configs/train.yaml).
@@ -49,7 +49,7 @@ flowchart LR
   A[Original, samo čitanje] --> B[prepare_dataset.py]
   B --> C[Trening YOLO26s, MPS]
   C --> D[Evaluacija]
-  C --> E[LiteRT izvoz FP16 / INT8]
+  C --> E[LiteRT izvoz FP32 / INT8]
   E --> F[Android: CameraX]
   F --> G[Detekcija]
   G --> H[ByteTrack]
@@ -82,7 +82,7 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 | Premalo epoha u 20 h | Manji train skup ili Kaggle GPU, uz odluku tima |
 | Prekid treninga | Nastavak iz `last.pt`, provjeren prije glavnog treninga |
 | Model prespor na A54 | YOLO26n ili manja ulazna slika |
-| INT8 gubi tačnost | Koristi se FP16 |
+| INT8 gubi tačnost | Koristi se FP32 model |
 | Neoznačeni objekti u val/test | Analiza grešaka i jasno navedeno ograničenje |
 
 ## Etika i ograničenja
@@ -98,7 +98,7 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 |---|---:|---|---|
 | Problem, izvori i literatura | 10% | PLAN, pregled literature | Haris |
 | Kreativnost | 20% | Detekcija i praćenje na samom telefonu | Adil, Adnan |
-| Arhitektura, optimizacija i metrike | 20% | Eksperimenti, konačni model, FP16/INT8 | Faris, Adnan |
+| Arhitektura, optimizacija i metrike | 20% | Eksperimenti, konačni model, FP32/INT8 | Faris, Adnan |
 | Kvalitet podataka | 10% | DATASET, skripta, zapis izmjena, ručna provjera | Faris, Haris |
 | Čist kod i GitHub | 15% | Repo, testovi, PR-ovi, README | svi, vodi Faris |
 | Grafikoni | 10% | Podaci, trening, AP po klasi, brzina | Adnan |
