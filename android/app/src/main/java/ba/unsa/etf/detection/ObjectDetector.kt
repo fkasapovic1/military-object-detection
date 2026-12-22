@@ -24,6 +24,7 @@ class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
     private val decoder: YoloDecoder
     private val inputBitmap: Bitmap
     private val pixels: IntArray
+    private val planes: FloatArray
     private val input: ByteBuffer
     private val outputBuffer: ByteBuffer
     private val output: FloatArray
@@ -47,6 +48,7 @@ class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
         decoder = YoloDecoder(labels.size, outShape[2])
         inputBitmap = Bitmap.createBitmap(inputSize, inputSize, Bitmap.Config.ARGB_8888)
         pixels = IntArray(inputSize * inputSize)
+        planes = FloatArray(3 * pixels.size)
         input = ByteBuffer.allocateDirect(inputTensor.numBytes()).order(ByteOrder.nativeOrder())
         outputBuffer = ByteBuffer.allocateDirect(outputTensor.numBytes()).order(ByteOrder.nativeOrder())
         output = FloatArray(outShape[1] * outShape[2])
@@ -84,11 +86,16 @@ class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
     /** Writes the pixels as separate red, green and blue planes with values from 0 to 1. */
     private fun fillInput() {
         inputBitmap.getPixels(pixels, 0, inputSize, 0, 0, inputSize, inputSize)
-        input.rewind()
-        val values = input.asFloatBuffer()
-        for (shift in intArrayOf(16, 8, 0)) {
-            for (pixel in pixels) values.put((pixel shr shift and 0xFF) / 255f)
+        val green = pixels.size
+        val blue = 2 * pixels.size
+        for (i in pixels.indices) {
+            val pixel = pixels[i]
+            planes[i] = (pixel shr 16 and 0xFF) / 255f
+            planes[green + i] = (pixel shr 8 and 0xFF) / 255f
+            planes[blue + i] = (pixel and 0xFF) / 255f
         }
+        input.rewind()
+        input.asFloatBuffer().put(planes) // one copy is much faster than one call per value
     }
 
     override fun close() = interpreter.close()
