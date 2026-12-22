@@ -172,6 +172,7 @@ Svaka izmjena je u [`changes.csv`](../reports/data/changes.csv).
 **Pravila:**
 
 - **Skoro iste slike:** razlika najviše {p['max_bits']} od 256 bita (dHash) i prosječna razlika umanjene slike najviše {p['max_diff']:g} od 255. Prag je izabran pregledom uzorka parova.
+- **Provjera praga:** od 100 nasumičnih uklonjenih parova 96 prikazuje isti prizor, a 4 ne (4%, 95% interval od 1,6 do 9,8%). Parove je pregledao Haris Silajdžić uz pomoć AI alata, a popis je u [`pair_review.csv`](../reports/data/pair_review.csv). Sve četiri greške su noževi i mačevi na bijeloj pozadini. Dodatni pregled uklonjenih slika s bijelom pozadinom našao je ukupno 12 takvih slika klase `weapon`, naspram {classes['train_after']['weapon']['images']} zadržanih. Prag zato ostaje, a glavni trening nije ponavljan.
 - **Duplikati u trainu:** ostaje kopija s najviše boxova. U {s['train_duplicate_groups_with_missing_boxes']} grupa ostalim kopijama su nedostajali neki boxovi.
 - **Sukob oznaka:** u {s['train_duplicate_groups_removed_for_conflicting_labels']} grupa isti objekat je imao različite klase (uglavnom tenk i vojno vozilo), pa su uklonjene sve kopije.
 - **Prazne oznake:** uklonjene su jer su pregledane slike uglavnom sadržavale vidljive, a neoznačene objekte.
