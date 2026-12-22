@@ -1,0 +1,187 @@
+{
+  "run": "balanced_musgd_3ep",
+  "split": "warship",
+  "threshold": 0.3293,
+  "threshold_source": "max mean F1 on val",
+  "mAP50-95": 0.676939390175973,
+  "mAP50": 0.9104354495492485,
+  "precision": 0.9223407425201503,
+  "recall": 0.8894230769230769,
+  "classes": {
+    "military_warship": {
+      "AP50": 0.9104354495492485,
+      "AP50-95": 0.676939390175973,
+      "precision": 0.9223407425201503,
+      "recall": 0.8894230769230769,
+      "F1": 0.9055828716525419
+    }
+  },
+  "ms_per_image": {
+    "preprocess": 0.67,
+    "inference": 4.42,
+    "loss": 0.0,
+    "postprocess": 14.88
+  },
+  "confusion_matrix": {
+    "rows": "predicted",
+    "columns": "true",
+    "labels": [
+      "camouflage_soldier",
+      "weapon",
+      "military_tank",
+      "military_truck",
+      "military_vehicle",
+      "soldier",
+      "civilian_vehicle",
+      "military_artillery",
+      "military_aircraft",
+      "military_warship",
+      "background"
+    ],
+    "values": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}
