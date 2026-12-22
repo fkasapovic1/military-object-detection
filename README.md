@@ -24,11 +24,19 @@ caffeinate -i python scripts/train.py --data data/military10/balanced.yaml --nam
 python scripts/train.py --resume runs/main/weights/last.pt   # nastavak nakon prekida
 ```
 
+Evaluacija (prag vjerovatnoće se bira na validaciji, a test se pokreće jednom, samo za završni model):
+
+```bash
+python scripts/evaluate.py main --split val
+python scripts/evaluate.py main --split warship
+python scripts/evaluate.py main --split test --final
+```
+
 ## Struktura
 
 | Putanja | Sadržaj |
 |---|---|
-| `scripts/` | Priprema podataka, treniranje i izvještaji |
+| `scripts/` | Priprema podataka, treniranje, evaluacija i izvještaji |
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |

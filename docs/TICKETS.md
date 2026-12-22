@@ -158,7 +158,7 @@ Snimiti rad aplikacije, uključujući i primjer greške.
 
 ### T17 - Skripta za evaluaciju
 
-Prag se bira na val. Test se pokreće samo za završne modele. Uključiti AP po klasi, mAP bez trench i skup brodova.
+Prag se bira na val. Test se pokreće samo za završne modele. Uključiti AP po klasi, confusion matrix i skup brodova.
 
 - **Prihvatanje:** Ista skripta mjeri baseline i konačni model i zapisuje JSON.
 - **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
