@@ -1,0 +1,34 @@
+# Data and model weights are never committed
+/data/
+/runs/
+*.pt
+*.onnx
+*.tflite
+*.torchscript
+*_saved_model/
+*_litert_model/
+
+# Secrets
+kaggle.json
+.env
+.env.*
+*.pem
+*.jks
+*.keystore
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+
+# System
+.DS_Store
