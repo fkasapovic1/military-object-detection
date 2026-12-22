@@ -14,7 +14,7 @@ Detalji su u [TICKETS.md](TICKETS.md).
 | T06 | README, zaključci i predaja | Faris | docs | P0 | 2026-12-24 20:00 | #6 | za uraditi |
 | T07 | Nezavisna provjera čišćenja | Haris | data | P0 | 2026-12-22 16:00 | #7 | završeno |
 | T08 | Opis podataka i ograničenja | Haris | data | P1 | 2026-12-23 12:00 | #8 | za uraditi |
-| T09 | Pregled literature | Haris | docs | P0 | 2026-12-23 18:00 | #9 | za uraditi |
+| T09 | Pregled literature | Haris | docs | P0 | 2026-12-23 18:00 | #9 | završeno |
 | T10 | Analiza grešaka na validaciji | Haris | eval | P1 | 2026-12-24 12:00 | #10 | za uraditi |
 | T11 | Poster | Haris | docs | P0 | 2026-12-24 19:00 | #11 | za uraditi |
 | T12 | Android projekat i kamera | Adil | android | P0 | 2026-12-22 17:00 | #12 | u toku |
