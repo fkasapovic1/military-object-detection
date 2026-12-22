@@ -17,10 +17,10 @@
     }
   },
   "ms_per_image": {
-    "preprocess": 0.67,
-    "inference": 4.42,
+    "preprocess": 0.56,
+    "inference": 2.63,
     "loss": 0.0,
-    "postprocess": 14.88
+    "postprocess": 14.8
   },
   "confusion_matrix": {
     "rows": "predicted",
@@ -75,8 +75,8 @@
         0,
         0,
         0,
-        0,
-        0
+        2,
+        1
       ],
       [
         0,
@@ -154,7 +154,7 @@
         0,
         0,
         0,
-        0
+        6
       ],
       [
         0,
@@ -166,8 +166,8 @@
         0,
         0,
         0,
-        0,
-        0
+        184,
+        16
       ],
       [
         0,
@@ -179,7 +179,7 @@
         0,
         0,
         0,
-        0,
+        22,
         0
       ]
     ]

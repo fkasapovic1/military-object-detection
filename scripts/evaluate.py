@@ -77,7 +77,10 @@ def main():
     result = model.val(**options)
     threshold = best_threshold(result.box.px, result.box.f1_curve) if args.split == "val" \
         else json.loads(val_report.read_text())["threshold"]
-    matrix = model.val(**options, conf=threshold).confusion_matrix.matrix
+    # Ultralytics fills the confusion matrix only when plots are on
+    matrix = model.val(**{**options, "plots": True}, conf=threshold).confusion_matrix.matrix
+    if not matrix.sum():
+        raise SystemExit("The confusion matrix is empty")
     keep = [*ids, len(model.names)]  # the last row and column are background
 
     report = {"run": args.run, "split": args.split, "threshold": round(threshold, 4),
