@@ -4,10 +4,10 @@
 
 ## Izvor
 
-- **Naziv:** Military Assets Dataset (12 Classes - YOLO8 Format)
+- **Naziv:** Military Assets Dataset (12 Classes -Yolo8 Format). Kaggle trenutno nudi verziju 5, a broj slika se slaže s našom kopijom
 - **Autor:** Ryan Madhuwala (RAW)
 - **Link:** https://www.kaggle.com/datasets/rawsi18/military-assets-dataset-12-classes-yolo8-format
-- **Licenca:** CC BY 4.0 prema rezultatu pretrage. **Treba je potvrditi na Kaggle stranici prije predaje.**
+- **Licenca:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), potvrđeno na Kaggle stranici 23.12.2026. Podaci se smiju koristiti i mijenjati uz navođenje autora, licence i izmjena. Naše izmjene su opisane ispod.
 
 Original se samo čita. Radna kopija je u `data/military10` i nije u repozitoriju.
 
@@ -100,7 +100,9 @@ Slike su kopirane bajt po bajt. U oznakama su samo izostavljene dvije klase i pr
 
 - **Test ima 8 od 10 klasa.** Nedostaju `weapon` i `military_warship`, pa se mAP računa na 8 klasa.
 - **Rovovi i civili se ne prijavljuju.** Izostanak detekcije ne znači da ih na slici nema. Rezultat na 10 klasa nije uporediv s rezultatom na svih 12.
-- **`military_warship` nema ni u val ni u testu.** Mjeri se samo na izdvojenom skupu, koji nije dio zvaničnog rezultata.
-- **Dio val i test slika ima neoznačene objekte,** pa se ispravne detekcije mogu računati kao greške.
-- **Val i test dijele neke iste slike.** To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
+- **`military_warship` nema oznaka ni u val ni u testu.** Mjeri se samo na izdvojenom skupu od 180 slika, koji nije dio zvaničnog rezultata.
+- **Dio slika nema nijednu oznaku:** 273 od 2941 val slika (9,3%) i 137 od 1396 test slika (9,8%). Od 36 nasumično izabranih takvih val slika 31 prikazuje brod, 1 kamuflirane vojnike, a za 4 nije jasno ima li objekta ([`empty_val_review.csv`](../reports/data/empty_val_review.csv), pregled Harisa Silajdžića uz pomoć AI alata). Brodovi dakle postoje u val, ali nisu označeni. Klasa bez oznaka ne ulazi u mAP, ali se tačno pronađen brod u matrici konfuzije vidi kao greška.
+- **Klase su neravnomjerne.** `military_tank` čini 38,0% objekata u trainu i ima ih 30 puta više nego `military_artillery`.
+- **Neke klase imaju malo test slika:** `military_truck` 45, `civilian_vehicle` 10, `military_artillery` 35. Njihov AP zato može znatno varirati zbog samo nekoliko slika.
+- **Val i test dijele 56 istih slika** (4,0% testa). To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
 - **Rotirane verzije iste fotografije** ova provjera ne otkriva pouzdano, pa dio curenja može ostati.
