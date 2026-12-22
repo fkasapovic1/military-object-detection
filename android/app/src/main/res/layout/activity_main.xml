@@ -19,13 +19,14 @@
         android:id="@+id/stream_info"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
         android:layout_margin="12dp"
         android:background="#99000000"
         android:padding="8dp"
         android:textColor="@android:color/white"
         android:textSize="14sp"
         android:visibility="gone"
-        tools:text="12 FPS · 80 ms"
+        tools:text="12 FPS · 80 ms · GPU"
         tools:visibility="visible" />
 
     <LinearLayout
