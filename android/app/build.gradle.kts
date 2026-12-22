@@ -33,6 +33,7 @@ dependencies {
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
-    implementation(libs.litert)
+    implementation(libs.litert.api)
+    implementation(libs.litert.gpu)
     testImplementation(libs.junit)
 }

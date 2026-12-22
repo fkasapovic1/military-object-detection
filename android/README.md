@@ -2,7 +2,7 @@
 
 Kotlin i CameraX, od Androida 8.0 (API 26). Ciljni telefon je Galaxy A54.
 
-**Status:** kamera, detekcija, boxovi i praćenje objekata su implementirani i aplikacija se gradi. Na telefonu još nije testirana.
+**Status:** kamera, detekcija, boxovi i praćenje objekata su implementirani i aplikacija se gradi. Radi na Galaxy A54 (Android 14).
 
 ## Model
 
@@ -28,7 +28,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 |---|---|
 | `MainActivity.kt` | Dozvola za kameru, poruke i prikaz podataka |
 | `CameraStream.kt` | Prikaz kamere i slanje najnovije slike na obradu |
-| `ObjectDetector.kt` | Priprema slike i pokretanje modela |
+| `ObjectDetector.kt` | Priprema slike i pokretanje modela na GPU-u ili CPU-u |
 | `YoloDecoder.kt` | Pretvaranje izlaza modela u detekcije i uklanjanje duplih boxova |
 | `Letterbox.kt` | Uklapanje slike u kvadratni ulaz i preračunavanje koordinata |
 | `ByteTracker.kt` | Povezivanje detekcija kroz slike i dodjela ID-a |
@@ -38,6 +38,22 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 | `FrameRate.kt` | Broj slika u sekundi |
 
 Aplikacija nema dozvolu za internet, pa slike ne napuštaju telefon.
+
+## Prva proba na Galaxy A54
+
+Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telefon je bio na punjaču s oko 10% baterije. Vrijednosti su približne, a detaljno mjerenje je poseban zadatak (T20).
+
+| Verzija | FPS | Obrada slike |
+|---|---:|---:|
+| YOLO26n (COCO), prva verzija | 2 | 445 ms |
+| YOLO26n (COCO), poslije izmjena | 14 | 62 ms |
+| YOLO26s (naš međurezultat iz epohe 49), poslije izmjena | 6-7 | 150-180 ms |
+
+- **Priprema slike:** pikseli se modelu predaju odjednom, a ne jedan po jedan. Trajanje je palo s oko 225 na 7 ms.
+- **GPU:** model radi na grafičkom čipu preko LiteRT-a. Kod YOLO26n je trajanje modela palo s oko 240-260 na 57 ms. Ako GPU nije dostupan, aplikacija prelazi na CPU.
+- **Rotacija:** boxovi ostaju na objektima i kad se ekran okrene.
+- **Stabilnost:** više od 6 minuta rada bez rušenja, uz tri okretanja ekrana. Prije okretanja je memorija bila između 275 i 297 MB, a baterija se za skoro 5 minuta zagrijala s 32,4 na 34,3 °C.
+- **Uočena greška:** model je na slici sela pogrešno prijavio avion (41%).
 
 ## Praćenje
 
