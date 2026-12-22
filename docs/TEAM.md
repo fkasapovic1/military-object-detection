@@ -21,7 +21,7 @@ Sati su planirani aktivni rad, bez trajanja treninga. Svako zna objasniti cijeli
 
 - Autor commita je osoba koja je uradila posao. Zajednički rad se označava s `Co-authored-by`.
 - Datumi commitova su stvarni.
-- Korištenje AI asistenta (Claude) je označeno u commitovima s `Co-Authored-By`.
+- Pri izradi je korišten AI asistent (Claude). Članovi vode, provjeravaju i znaju objasniti svoj dio.
 - Svi rade s jednog laptopa, pa se autor postavlja po commitu, bez izmjene globalnog Git configa:
 
 ```bash

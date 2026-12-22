@@ -165,11 +165,11 @@ Prag se bira na val. Test se pokreće samo za završne modele. Uključiti AP po 
 - **Sati:** 3 | **Rok:** 2026-12-23 12:00 | **Zavisi od:** T02
 - **Kriteriji:** Arhitektura, optimizacija i metrike, Čist kod i GitHub
 
-### T18 - Izvoz FP16 i INT8
+### T18 - Izvoz FP32 i INT8
 
 Izvesti model, kalibrisati INT8 na train slikama i izmjeriti gubitak na val.
 
-- **Prihvatanje:** Tabela veličine i mAP50-95 za PyTorch, FP16 i INT8.
+- **Prihvatanje:** Tabela veličine i mAP50-95 za PyTorch, FP32 i INT8.
 - **Reviewer (opcionalno):** Adil | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-23 20:00 | **Zavisi od:** T05, T17
 - **Kriteriji:** Arhitektura, optimizacija i metrike
@@ -185,7 +185,7 @@ ByteTrack u Kotlinu, uz jednostavniji IoU tracker kao rezervu.
 
 ### T20 - Mjerenje na A54
 
-FPS i latencija (medijan i p95) za FP16 i INT8, sa i bez praćenja.
+FPS i latencija (medijan i p95) za FP32 i INT8, sa i bez praćenja.
 
 - **Prihvatanje:** Najmanje 3 mjerenja po varijanti, uz naveden uređaj i postavke.
 - **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
