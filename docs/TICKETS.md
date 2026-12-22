@@ -11,7 +11,7 @@ Sati su aktivan rad, bez trajanja treninga.
 Struktura repozitorija, Python okruženje, plan i ticketi.
 
 - **Prihvatanje:** Testovi prolaze, a u Gitu nema podataka, težina ni ključeva.
-- **Reviewer:** Adnan | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-22 12:00 | **Zavisi od:** -
 - **Kriteriji:** Problem, izvori i literatura, Čist kod i GitHub
 
@@ -20,7 +20,7 @@ Struktura repozitorija, Python okruženje, plan i ticketi.
 Čišćenje traina, uklanjanje curenja iz val/test, ponavljanje rijetkih klasa i izvještaj.
 
 - **Prihvatanje:** Skripta je ponovljiva, original nepromijenjen, val/test identični originalu, a svaka izmjena zapisana.
-- **Reviewer:** Haris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Haris | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-22 12:00 | **Zavisi od:** T01
 - **Kriteriji:** Kvalitet podataka, Čist kod i GitHub
 
@@ -29,7 +29,7 @@ Struktura repozitorija, Python okruženje, plan i ticketi.
 Izmjeriti vrijeme epohe i memoriju, pa trenirati kratki baseline.
 
 - **Prihvatanje:** Zapisani vrijeme epohe, broj epoha koji staje u 20 h i val metrike baselinea.
-- **Reviewer:** Adnan | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-22 14:00 | **Zavisi od:** T02
 - **Kriteriji:** Arhitektura, optimizacija i metrike
 
@@ -38,7 +38,7 @@ Izmjeriti vrijeme epohe i memoriju, pa trenirati kratki baseline.
 Najviše dva kratka poređenja na validaciji. Prvo je sa i bez ponavljanja rijetkih klasa.
 
 - **Prihvatanje:** Isti budžet i seed, AP po klasi u tabeli i zapisana odluka.
-- **Reviewer:** Haris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Haris | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-22 17:30 | **Zavisi od:** T03
 - **Kriteriji:** Arhitektura, optimizacija i metrike, Kreativnost
 
@@ -47,7 +47,7 @@ Najviše dva kratka poređenja na validaciji. Prvo je sa i bez ponavljanja rijet
 Provjeriti nastavak iz last.pt, pokrenuti oko 20 h treninga uz caffeinate i pratiti ga.
 
 - **Prihvatanje:** Nastavak radi, a best.pt, last.pt i results.csv su sačuvani.
-- **Reviewer:** Adnan | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-23 14:30 | **Zavisi od:** T04
 - **Kriteriji:** Arhitektura, optimizacija i metrike
 
@@ -56,7 +56,7 @@ Provjeriti nastavak iz last.pt, pokrenuti oko 20 h treninga uz caffeinate i prat
 Konačni rezultati, uputstvo, zaključci, budući koraci i lista za predaju.
 
 - **Prihvatanje:** Druga osoba pokreće projekat samo po README-u.
-- **Reviewer:** Adil | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adil | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-24 20:00 | **Zavisi od:** T09, T10, T21
 - **Kriteriji:** Čist kod i GitHub, Zaključci i budući koraci
 
@@ -67,7 +67,7 @@ Konačni rezultati, uputstvo, zaključci, budući koraci i lista za predaju.
 Pregledati 100 uklonjenih parova i uzorak grupa s različitim klasama.
 
 - **Prihvatanje:** Zapisan udio pogrešno uklonjenih slika i odluka o pragu.
-- **Reviewer:** Faris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-22 16:00 | **Zavisi od:** T02
 - **Kriteriji:** Kvalitet podataka
 
@@ -76,7 +76,7 @@ Pregledati 100 uklonjenih parova i uzorak grupa s različitim klasama.
 Potvrditi licencu na Kaggleu i dopuniti DATASET.md nalazima ručne provjere.
 
 - **Prihvatanje:** Licenca potvrđena, a ograničenja podržana brojevima.
-- **Reviewer:** Adnan | **Prioritet:** P1 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P1 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-23 12:00 | **Zavisi od:** T07
 - **Kriteriji:** Kvalitet podataka, Zaključci i budući koraci
 
@@ -85,7 +85,7 @@ Potvrditi licencu na Kaggleu i dopuniti DATASET.md nalazima ručne provjere.
 YOLO, ByteTrack, neravnoteža klasa, detekcija na telefonu i etika.
 
 - **Prihvatanje:** Najmanje 8 pročitanih izvora s provjerenim linkom i rečenicom o značaju za projekat.
-- **Reviewer:** Faris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
 - **Sati:** 4 | **Rok:** 2026-12-23 18:00 | **Zavisi od:** -
 - **Kriteriji:** Problem, izvori i literatura
 
@@ -94,7 +94,7 @@ YOLO, ByteTrack, neravnoteža klasa, detekcija na telefonu i etika.
 Razvrstati greške: zamjena klasa, mali objekti, pozadina i neispravne oznake.
 
 - **Prihvatanje:** Najmanje 50 pregledanih grešaka, primjeri i 3 zaključka.
-- **Reviewer:** Adnan | **Prioritet:** P1 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P1 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-24 12:00 | **Zavisi od:** T05, T17
 - **Kriteriji:** Zaključci i budući koraci, Arhitektura, optimizacija i metrike
 
@@ -103,7 +103,7 @@ Razvrstati greške: zamjena klasa, mali objekti, pozadina i neispravne oznake.
 Problem, podaci, metoda, rezultati, aplikacija i ograničenja.
 
 - **Prihvatanje:** Čitljiv PDF, svi brojevi isti kao u izvještaju evaluacije.
-- **Reviewer:** Adil | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adil | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-24 19:00 | **Zavisi od:** T09, T21
 - **Kriteriji:** Poster, Grafikoni
 
@@ -114,7 +114,7 @@ Problem, podaci, metoda, rezultati, aplikacija i ograničenja.
 Kotlin i CameraX, prema provjerenom primjeru s navedenom licencom.
 
 - **Prihvatanje:** Live kamera radi na A54, a izvor primjera je naveden.
-- **Reviewer:** Adnan | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
 - **Sati:** 4 | **Rok:** 2026-12-22 17:00 | **Zavisi od:** T01
 - **Kriteriji:** Kreativnost, Čist kod i GitHub
 
@@ -123,7 +123,7 @@ Kotlin i CameraX, prema provjerenom primjeru s navedenom licencom.
 LiteRT s gotovim pretrained modelom, prikaz klase i vjerovatnoće.
 
 - **Prihvatanje:** Boxovi prate objekte pri rotaciji ekrana i nema rušenja 5 minuta.
-- **Reviewer:** Faris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
 - **Sati:** 4 | **Rok:** 2026-12-22 23:00 | **Zavisi od:** T12
 - **Kriteriji:** Kreativnost, Arhitektura, optimizacija i metrike
 
@@ -132,7 +132,7 @@ LiteRT s gotovim pretrained modelom, prikaz klase i vjerovatnoće.
 Prag vjerovatnoće, CPU/GPU i prikaz FPS-a.
 
 - **Prihvatanje:** Promjene rade bez ponovnog pokretanja.
-- **Reviewer:** Haris | **Prioritet:** P2 | **opcionalno**
+- **Reviewer (opcionalno):** Haris | **Prioritet:** P2 | **opcionalno**
 - **Sati:** 3 | **Rok:** 2026-12-23 18:00 | **Zavisi od:** T13
 - **Kriteriji:** Kreativnost
 
@@ -141,7 +141,7 @@ Prag vjerovatnoće, CPU/GPU i prikaz FPS-a.
 Ubaciti izvezeni model s 12 klasa i uporediti izlaz s Python verzijom.
 
 - **Prihvatanje:** Na 10 val slika iste klase i približno isti boxovi kao u Pythonu.
-- **Reviewer:** Adnan | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-24 12:00 | **Zavisi od:** T13, T18
 - **Kriteriji:** Arhitektura, optimizacija i metrike, Kreativnost
 
@@ -150,7 +150,7 @@ Ubaciti izvezeni model s 12 klasa i uporediti izlaz s Python verzijom.
 Snimiti rad aplikacije, uključujući i primjer greške.
 
 - **Prihvatanje:** Video od 1 do 2 minute s vidljivim ID-evima i FPS-om.
-- **Reviewer:** Haris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Haris | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-24 18:00 | **Zavisi od:** T15, T19
 - **Kriteriji:** Kreativnost, Zaključci i budući koraci
 
@@ -161,7 +161,7 @@ Snimiti rad aplikacije, uključujući i primjer greške.
 Prag se bira na val. Test se pokreće samo za završne modele. Uključiti AP po klasi, mAP bez trench i skup brodova.
 
 - **Prihvatanje:** Ista skripta mjeri baseline i konačni model i zapisuje JSON.
-- **Reviewer:** Faris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-23 12:00 | **Zavisi od:** T02
 - **Kriteriji:** Arhitektura, optimizacija i metrike, Čist kod i GitHub
 
@@ -170,7 +170,7 @@ Prag se bira na val. Test se pokreće samo za završne modele. Uključiti AP po 
 Izvesti model, kalibrisati INT8 na train slikama i izmjeriti gubitak na val.
 
 - **Prihvatanje:** Tabela veličine i mAP50-95 za PyTorch, FP16 i INT8.
-- **Reviewer:** Adil | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adil | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-23 20:00 | **Zavisi od:** T05, T17
 - **Kriteriji:** Arhitektura, optimizacija i metrike
 
@@ -179,7 +179,7 @@ Izvesti model, kalibrisati INT8 na train slikama i izmjeriti gubitak na val.
 ByteTrack u Kotlinu, uz jednostavniji IoU tracker kao rezervu.
 
 - **Prihvatanje:** Unit testovi za stabilan ID, kratko zaklanjanje i nestanak objekta.
-- **Reviewer:** Adil | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Adil | **Prioritet:** P0 | **MVP**
 - **Sati:** 4 | **Rok:** 2026-12-23 18:00 | **Zavisi od:** T13
 - **Kriteriji:** Kreativnost, Čist kod i GitHub
 
@@ -188,7 +188,7 @@ ByteTrack u Kotlinu, uz jednostavniji IoU tracker kao rezervu.
 FPS i latencija (medijan i p95) za FP16 i INT8, sa i bez praćenja.
 
 - **Prihvatanje:** Najmanje 3 mjerenja po varijanti, uz naveden uređaj i postavke.
-- **Reviewer:** Faris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Faris | **Prioritet:** P0 | **MVP**
 - **Sati:** 3 | **Rok:** 2026-12-24 16:00 | **Zavisi od:** T15, T19
 - **Kriteriji:** Arhitektura, optimizacija i metrike, Grafikoni
 
@@ -197,7 +197,7 @@ FPS i latencija (medijan i p95) za FP16 i INT8, sa i bez praćenja.
 Jedno mjerenje na testu za baseline i konačni model.
 
 - **Prihvatanje:** AP po klasi, PR krive, confusion matrix i poređenje s baselineom.
-- **Reviewer:** Haris | **Prioritet:** P0 | **MVP**
+- **Reviewer (opcionalno):** Haris | **Prioritet:** P0 | **MVP**
 - **Sati:** 2 | **Rok:** 2026-12-24 14:00 | **Zavisi od:** T05, T17
 - **Kriteriji:** Grafikoni, Arhitektura, optimizacija i metrike
 

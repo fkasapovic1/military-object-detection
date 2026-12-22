@@ -13,7 +13,7 @@ Sati su planirani aktivni rad, bez trajanja treninga. Svako zna objasniti cijeli
 
 1. Svaki ticket ima issue i granu, npr. `feat/T12-android-camera`.
 2. Commitovi su mali, na engleskom, s prefiksom `feat:`, `fix:`, `docs:`, `data:` ili `train:`.
-3. Na `main` se ide samo kroz PR koji je pregledao reviewer iz ticketa. Nema force pusha.
+3. Na `main` se ide samo kroz PR. Pregled drugog člana je poželjan, ali nije obavezan. Nema force pusha.
 4. PR navodi ticket, šta je urađeno i kako se testira.
 5. Podaci, težine i ključevi se ne commitaju.
 
