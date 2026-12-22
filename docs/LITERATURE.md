@@ -53,3 +53,9 @@ Prilagođeni YOLOv5s s mehanizmom pažnje dostiže mAP od 94%, što je 3,7 poena
 **[10] Međunarodni komitet Crvenog krsta, *ICRC position on autonomous weapon systems*, 2021.** [icrc.org](https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems)
 Traži zabranu nepredvidivih autonomnih oružja i onih koja ciljaju ljude, a za ostala ograničenja i ljudsku kontrolu.
 *Za projekat:* naš model griješi i ne smije služiti za takve odluke. Projekat je isključivo akademski: nema geolociranja, navođenja ni veze s oružjem, a slike ne napuštaju telefon.
+
+## Zaključak pregleda
+
+- YOLO i ByteTrack su dovoljno jednostavni za rad na telefonu, ali stvarnu brzinu moramo izmjeriti na uređaju.
+- Rijetke klase i kamuflaža su glavni rizici za tačnost, pa ih posebno pratimo.
+- Naš doprinos je primjena: čišćenje podataka, mjerenje po klasi i cijeli sistem na telefonu, a ne nova arhitektura.
