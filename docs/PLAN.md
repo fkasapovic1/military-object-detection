@@ -2,21 +2,22 @@
 
 ## Problem
 
-Detekcija 12 klasa vojnih i civilnih objekata na slici s kamere, direktno na telefonu i bez slanja slika na server. Izazovi su kamuflaža, mali objekti, slične klase (tenk i vojno vozilo) i vrlo neravnomjeran broj primjera.
+Detekcija 10 klasa vojnih i civilnih objekata na slici s kamere, direktno na telefonu i bez slanja slika na server. Izazovi su kamuflaža, mali objekti, slične klase (tenk i vojno vozilo) i vrlo neravnomjeran broj primjera.
 
 ## Ciljevi
 
 | Cilj | Mjera |
 |---|---|
 | Tačnost | Glavna metrika je mAP50-95, uz mAP50, precision, recall i AP po klasi |
-| Ambiciozni cilj | mAP50 > 90%. Uz `trench` s 4 train objekta praktično nije dostižan na punom testu (vidi [DATASET.md](DATASET.md)) |
-| Minimalni i očekivani cilj | Određuju se nakon probnog treninga (T04) i upisuju ovdje prije glavnog |
+| Ambiciozni cilj | mAP50 > 90%. Prema kratkim poređenjima nije realan s ovim podacima |
+| Minimalni cilj | mAP50 od 70% na validaciji (10 klasa, bez `military_warship`, koje nema u val) |
+| Očekivani cilj | mAP50 od 73 do 79% na validaciji. To je procjena iz treninga od 3 epohe, a ne garancija |
 | Aplikacija | Live kamera, boxovi, klasa, vjerovatnoća i stabilan ID na Galaxy A54 |
 | Brzina | Mjeri se na A54. Ako je YOLO26s prespor, prelazimo na YOLO26n |
 
 ## Podaci
 
-Koristi se jedan dataset, sa zadržanim klasama i podjelom. Izvor, čišćenje, brojevi i ograničenja su u [DATASET.md](DATASET.md). Test služi samo za završnu evaluaciju.
+Koristi se jedan dataset, sa zadržanom podjelom. Koristimo 10 od 12 klasa, jer `civilian` i `trench` imaju premalo primjera. Izvor, čišćenje, brojevi i ograničenja su u [DATASET.md](DATASET.md). Test služi samo za završnu evaluaciju.
 
 ## Model
 
@@ -37,7 +38,7 @@ Ultralytics kod i modeli su pod AGPL-3.0 licencom, pa je i ovaj repozitorij pod 
 | 2 | Kratki baseline, očišćen train bez ponavljanja | Polazna tačka |
 | 3 | Isti budžet, s ponavljanjem rijetkih klasa | Zadržati samo ako raste AP rijetkih klasa, a ostale ne padaju |
 | 4 | Najviše još jedno poređenje parametara | Bira se na validaciji |
-| 5 | Glavni trening, oko 20 h | Konačni model |
+| 5 | Glavni trening, 75 epoha (oko 16-20 h) | Konačni model |
 | 6 | Baseline i konačni model na testu | Jednom, s pragom izabranim na validaciji |
 
 Početni parametri su u [`configs/train.yaml`](../configs/train.yaml).
@@ -49,7 +50,7 @@ flowchart LR
   A[Original, samo čitanje] --> B[prepare_dataset.py]
   B --> C[Trening YOLO26s, MPS]
   C --> D[Evaluacija]
-  C --> E[LiteRT izvoz FP16 / INT8]
+  C --> E[LiteRT izvoz FP32 / INT8]
   E --> F[Android: CameraX]
   F --> G[Detekcija]
   G --> H[ByteTrack]
@@ -82,14 +83,14 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 | Premalo epoha u 20 h | Manji train skup ili Kaggle GPU, uz odluku tima |
 | Prekid treninga | Nastavak iz `last.pt`, provjeren prije glavnog treninga |
 | Model prespor na A54 | YOLO26n ili manja ulazna slika |
-| INT8 gubi tačnost | Koristi se FP16 |
+| INT8 gubi tačnost | Koristi se FP32 model |
 | Neoznačeni objekti u val/test | Analiza grešaka i jasno navedeno ograničenje |
 
 ## Etika i ograničenja
 
 - Projekat je isključivo akademski. Nema geolociranja, navođenja ni veze s oružjem.
 - Slike se obrađuju na telefonu i ne šalju se nikuda.
-- Model griješi, posebno na rijetkim klasama. `civilian` ima samo 52 train objekta, pa se izostanak te oznake **ne smije** tumačiti kao odsustvo civila.
+- Model griješi, posebno na rijetkim klasama. Civile ne prijavljuje, pa se izostanak detekcije **ne smije** tumačiti kao odsustvo civila.
 - Rezultat ne smije biti osnova za odluke o ljudima.
 
 ## Kriteriji
@@ -98,7 +99,7 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 |---|---:|---|---|
 | Problem, izvori i literatura | 10% | PLAN, pregled literature | Haris |
 | Kreativnost | 20% | Detekcija i praćenje na samom telefonu | Adil, Adnan |
-| Arhitektura, optimizacija i metrike | 20% | Eksperimenti, konačni model, FP16/INT8 | Faris, Adnan |
+| Arhitektura, optimizacija i metrike | 20% | Eksperimenti, konačni model, FP32/INT8 | Faris, Adnan |
 | Kvalitet podataka | 10% | DATASET, skripta, zapis izmjena, ručna provjera | Faris, Haris |
 | Čist kod i GitHub | 15% | Repo, testovi, PR-ovi, README | svi, vodi Faris |
 | Grafikoni | 10% | Podaci, trening, AP po klasi, brzina | Adnan |

@@ -1,9 +1,13 @@
 """Build a cleaned working copy of the dataset. The source folder is only read.
 
 Rules (every train change is logged in reports/data/changes.csv):
-  * val and test are copied byte for byte; their problems are only reported
+  * classes in DROPPED are left out of every split and the rest are renumbered
+  * val and test images are copied byte for byte; in their labels only the class
+    numbers change and rows of dropped classes go; other problems are only reported
   * train images that match a val/test image (same bytes or near-identical) are removed
-  * exact duplicates inside train are reduced to the copy with the most boxes
+  * exact duplicates inside train are reduced to the copy with the most boxes; if the
+    copies give one object different classes, all of them are removed
+  * train images marked "remove" in reports/data/label_review.csv are removed
   * train images with an empty label file are removed (review showed unlabelled objects)
   * polygon rows become boxes; malformed, zero-size and repeated rows are removed
   * blocks of warship images move to a diagnostic holdout, as val/test have no warship labels
@@ -18,15 +22,19 @@ import random
 import shutil
 import warnings
 from collections import Counter, defaultdict
+from itertools import combinations
 from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-NAMES = ["camouflage_soldier", "weapon", "military_tank", "military_truck", "military_vehicle",
-         "civilian", "soldier", "civilian_vehicle", "military_artillery", "trench",
-         "military_aircraft", "military_warship"]
+SOURCE_NAMES = ["camouflage_soldier", "weapon", "military_tank", "military_truck", "military_vehicle",
+                "civilian", "soldier", "civilian_vehicle", "military_artillery", "trench",
+                "military_aircraft", "military_warship"]
+DROPPED = ("civilian", "trench")  # 52 and 4 train objects: too few to learn or to measure
+NAMES = [n for n in SOURCE_NAMES if n not in DROPPED]
+NEW_ID = {i: NAMES.index(n) for i, n in enumerate(SOURCE_NAMES) if n not in DROPPED}
 SPLITS = ("train", "val", "test")
 WARSHIP = NAMES.index("military_warship")
 HOLDOUT = "warship_holdout"
@@ -44,7 +52,7 @@ def parse_labels(text):
         except ValueError:
             issues.append("unparseable_row_removed")
             continue
-        if not 0 <= cls < len(NAMES) or not all(map(math.isfinite, values)):
+        if not 0 <= cls < len(SOURCE_NAMES) or not all(map(math.isfinite, values)):
             issues.append("invalid_value_row_removed")
             continue
         if len(values) >= 6 and len(values) % 2 == 0:
@@ -73,6 +81,31 @@ def parse_labels(text):
             continue
         rows.append(row)
     return rows, issues
+
+
+def renumber(text):
+    """Drop rows of dropped classes and renumber the others; the rest of each row is unchanged."""
+    lines = []
+    for line in text.splitlines(keepends=True):
+        first = line.split(maxsplit=1)[:1]
+        if first and first[0].isdigit() and int(first[0]) < len(SOURCE_NAMES):
+            if int(first[0]) not in NEW_ID:
+                continue
+            line = line.replace(first[0], str(NEW_ID[int(first[0])]), 1)
+        lines.append(line)
+    return "".join(lines)
+
+
+def same_object_clash(a, b, min_iou=0.6):
+    """True if a box in a and a box in b cover the same object but differ in class."""
+    for c1, x1, y1, w1, h1 in a:
+        for c2, x2, y2, w2, h2 in b:
+            iw = min(x1 + w1 / 2, x2 + w2 / 2) - max(x1 - w1 / 2, x2 - w2 / 2)
+            ih = min(y1 + h1 / 2, y2 + h2 / 2) - max(y1 - h1 / 2, y2 - h2 / 2)
+            inter = max(0, iw) * max(0, ih)
+            if c1 != c2 and inter / (w1 * h1 + w2 * h2 - inter) >= min_iou:
+                return True
+    return False
 
 
 def fingerprint(path):
@@ -129,7 +162,7 @@ def write_yaml(path, root, train):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", type=Path, required=True)
-    ap.add_argument("--output", type=Path, default=Path("data/military"))
+    ap.add_argument("--output", type=Path, default=Path("data/military10"))
     ap.add_argument("--reports", type=Path, default=Path("reports/data"))
     ap.add_argument("--max-bits", type=int, default=16)
     ap.add_argument("--max-diff", type=float, default=10.0)
@@ -150,7 +183,11 @@ def main():
     with Pool(args.workers) as pool:
         prints = dict(zip(keys, pool.map(fingerprint, [paths[k] for k in keys], chunksize=64)))
     raw = {k: (source / k[0] / "labels" / f"{k[1]}.txt").read_text() for k in keys}
-    parsed = {k: parse_labels(t) for k, t in raw.items()}
+    parsed, dropped_rows = {}, {}
+    for k, text in raw.items():
+        rows, issues = parse_labels(text)
+        parsed[k] = [(NEW_ID[r[0]], *r[1:]) for r in rows if r[0] in NEW_ID], issues
+        dropped_rows[k] = len(rows) - len(parsed[k][0])
 
     log = []
     train = [k for k in keys if k[0] == "train"]
@@ -170,12 +207,26 @@ def main():
             for k in group:
                 if k[0] == "train":
                     drop(k, "exact_copy_of_val_or_test", outside[0])
+    review = args.reports / "label_review.csv"
+    if review.exists():
+        with open(review, newline="") as f:
+            for row in csv.DictReader(f):
+                k = ("train", row["image"])
+                if k not in paths:
+                    raise SystemExit(f"{review}: unknown train image {row['image']}")
+                if row["decision"] == "remove" and k not in removed:
+                    drop(k, "missing_label_found_in_review")
     left = [k for k in train if k not in removed]
     for k, ref in near_matches(left, held_out, prints, args.max_bits, args.max_diff).items():
         drop(k, "near_copy_of_val_or_test", ref)
-    conflicts = 0
+    conflicts = clashing = 0
     for group in by_md5.values():
         inside = [k for k in group if k[0] == "train" and k not in removed]
+        if any(same_object_clash(parsed[a][0], parsed[b][0]) for a, b in combinations(inside, 2)):
+            clashing += 1
+            for k in inside:
+                drop(k, "conflicting_duplicate_labels", next(o for o in inside if o != k))
+            continue
         if len(inside) > 1:
             conflicts += len({frozenset(r[0] for r in parsed[k][0]) for k in inside}) > 1
             keep = min(inside, key=lambda k: (-len(parsed[k][0]), k))
@@ -184,7 +235,7 @@ def main():
                     drop(k, "exact_duplicate_in_train", keep)
     for k in train:
         if k not in removed and not parsed[k][0]:
-            drop(k, "no_valid_label")
+            drop(k, "only_dropped_classes" if dropped_rows[k] else "no_valid_label")
 
     # Neighbouring ids are often augmented versions of one photo, so hold out whole blocks.
     ships = [k for k in train if k not in removed and any(r[0] == WARSHIP for r in parsed[k][0])]
@@ -200,6 +251,8 @@ def main():
     for k in final + holdout:
         for issue, n in Counter(parsed[k][1]).items():
             log.append((k[0], k[1], "label_fixed", issue, f"rows={n}"))
+        if dropped_rows[k]:
+            log.append((k[0], k[1], "label_fixed", "dropped_class_removed", f"rows={dropped_rows[k]}"))
 
     for split, group in (("train", final), (HOLDOUT, holdout), ("val", None), ("test", None)):
         group = [k for k in keys if k[0] == split] if group is None else group
@@ -207,12 +260,12 @@ def main():
             (out / split / sub).mkdir(parents=True)
         for k in group:
             shutil.copyfile(paths[k], out / split / "images" / paths[k].name)
-            text = raw[k] if split in ("val", "test") else "".join(
+            text = renumber(raw[k]) if split in ("val", "test") else "".join(
                 f"{r[0]} " + " ".join(f"{v:.6f}" for v in r[1:]) + "\n" for r in parsed[k][0])
             (out / split / "labels" / f"{k[1]}.txt").write_text(text)
-    for k in held_out:  # the locked splits must match the source exactly
+    for k in held_out:  # the locked splits must match the source apart from class numbers
         assert hashlib.md5((out / k[0] / "images" / paths[k].name).read_bytes()).hexdigest() == prints[k][0]
-        assert (out / k[0] / "labels" / f"{k[1]}.txt").read_text() == raw[k]
+        assert (out / k[0] / "labels" / f"{k[1]}.txt").read_text() == renumber(raw[k])
 
     rng = random.Random(args.seed)
     factors, per_class = repeat_factors({k: {r[0] for r in parsed[k][0]} for k in final},
@@ -243,6 +296,8 @@ def main():
                      for i in parsed[k][1]}
             if not raw[k].strip():
                 found.add("empty_label")
+            if dropped_rows[k]:
+                found.add("dropped_class_removed" if parsed[k][0] else "only_dropped_classes")
             for other in by_md5[prints[k][0]]:
                 if other[0] != "train" and other != k:
                     found.add(f"exact_copy_of_{other[0]}/{other[1]}")
@@ -254,7 +309,10 @@ def main():
                    "val": len(images["val"]), "test": len(images["test"]), "train_balanced": len(repeated)},
         "removed_train_images": dict(Counter(r[3] for r in log if r[2] == "image_removed")),
         "images_with_label_fixes": dict(Counter(r[3] for r in log if r[2] == "label_fixed")),
-        "train_duplicate_groups_with_conflicting_classes": conflicts,
+        "train_duplicate_groups_removed_for_conflicting_labels": clashing,
+        "train_duplicate_groups_with_missing_boxes": conflicts,
+        "dropped_classes": {n: {s: sum(r[0] == SOURCE_NAMES.index(n) for k in keys if k[0] == s
+                                       for r in parse_labels(raw[k])[0]) for s in SPLITS} for n in DROPPED},
         "repeat_factor": {NAMES[c]: round(v, 2) for c, v in sorted(per_class.items())},
         "classes": {
             "train_before": count(parsed[k][0] for k in train),

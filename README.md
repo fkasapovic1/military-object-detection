@@ -1,6 +1,6 @@
 # Military Object Detection
 
-Detekcija i praćenje 12 klasa vojnih i civilnih objekata u realnom vremenu, s Android aplikacijom koja radi na samom telefonu. Projekat iz predmeta *Metode i primjena vještačke inteligencije*.
+Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s Android aplikacijom koja radi na samom telefonu. Projekat iz predmeta *Metode i primjena vještačke inteligencije*.
 
 > Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
 
@@ -20,7 +20,7 @@ Preuzmite [dataset s Kagglea](https://www.kaggle.com/datasets/rawsi18/military-a
 
 ```bash
 python scripts/prepare_dataset.py --source /putanja/do/military_object_dataset
-caffeinate -i python scripts/train.py --data data/military/balanced.yaml --name main
+caffeinate -i python scripts/train.py --data data/military10/balanced.yaml --name main
 python scripts/train.py --resume runs/main/weights/last.pt   # nastavak nakon prekida
 ```
 
@@ -32,7 +32,7 @@ python scripts/train.py --resume runs/main/weights/last.pt   # nastavak nakon pr
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Plan](docs/PLAN.md), [podaci](docs/DATASET.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Plan](docs/PLAN.md), [eksperimenti](docs/EXPERIMENTS.md), [podaci](docs/DATASET.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca

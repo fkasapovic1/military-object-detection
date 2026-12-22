@@ -1,7 +1,7 @@
 """Train or resume a detector. Defaults come from configs/train.yaml; key=value overrides them.
 
-python scripts/train.py --data data/military/balanced.yaml --name main
-python scripts/train.py --data data/military/original.yaml --name pilot epochs=3 time=null fraction=0.3
+python scripts/train.py --data data/military10/balanced.yaml --name main
+python scripts/train.py --data data/military10/original.yaml --name pilot epochs=3 fraction=0.3
 python scripts/train.py --resume runs/main/weights/last.pt
 """
 

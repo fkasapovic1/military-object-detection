@@ -138,7 +138,7 @@ Prag vjerovatnoće, CPU/GPU i prikaz FPS-a.
 
 ### T15 - Novi model u aplikaciji
 
-Ubaciti izvezeni model s 12 klasa i uporediti izlaz s Python verzijom.
+Ubaciti izvezeni model s 10 klasa i uporediti izlaz s Python verzijom.
 
 - **Prihvatanje:** Na 10 val slika iste klase i približno isti boxovi kao u Pythonu.
 - **Reviewer (opcionalno):** Adnan | **Prioritet:** P0 | **MVP**
