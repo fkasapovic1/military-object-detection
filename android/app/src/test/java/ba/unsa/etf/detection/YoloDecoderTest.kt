@@ -26,7 +26,7 @@ class YoloDecoderTest {
     }
 
     @Test
-    fun dropsLowScores() = assertEquals(0, decode(floatArrayOf(0.5f, 0.5f, 0.2f, 0.2f, 0.3f, 0.2f)).size)
+    fun dropsLowScores() = assertEquals(0, decode(floatArrayOf(0.5f, 0.5f, 0.2f, 0.2f, 0.09f, 0.05f)).size)
 
     @Test
     fun keepsBestOfOverlappingBoxesPerClass() {

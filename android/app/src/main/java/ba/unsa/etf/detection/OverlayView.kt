@@ -7,7 +7,7 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 
-/** Draws boxes with the class name and score over the camera image. */
+/** Draws boxes with the object id, class name and score over the camera image. */
 class OverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val density = resources.displayMetrics.density
     private val box = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -19,11 +19,11 @@ class OverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         color = Color.BLACK
         textSize = 14 * density
     }
-    private var detections = emptyList<Detection>()
+    private var objects = emptyList<TrackedObject>()
     private var labels = emptyList<String>()
 
-    fun show(detections: List<Detection>, labels: List<String>) {
-        this.detections = detections
+    fun show(objects: List<TrackedObject>, labels: List<String>) {
+        this.objects = objects
         this.labels = labels
         invalidate()
     }
@@ -32,7 +32,7 @@ class OverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         super.onDraw(canvas)
         val padding = 4 * density
         val lineHeight = text.descent() - text.ascent()
-        for (d in detections) {
+        for ((id, d) in objects) {
             val color = COLORS[d.classId % COLORS.size]
             box.color = color
             background.color = color
@@ -40,7 +40,7 @@ class OverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs)
             val top = d.top * height
             canvas.drawRect(left, top, d.right * width, d.bottom * height, box)
 
-            val label = "${labels[d.classId]} ${(d.score * 100).toInt()}%"
+            val label = "#$id ${labels[d.classId]} ${(d.score * 100).toInt()}%"
             val labelWidth = text.measureText(label) + 2 * padding
             val x = left.coerceIn(0f, (width - labelWidth).coerceAtLeast(0f))
             val y = (top - lineHeight).coerceAtLeast(0f)

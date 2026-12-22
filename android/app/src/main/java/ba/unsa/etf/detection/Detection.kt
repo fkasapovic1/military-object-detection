@@ -9,13 +9,18 @@ data class Detection(
     val right: Float,
     val bottom: Float,
 ) {
+    val width get() = right - left
+    val height get() = bottom - top
+    val centerX get() = (left + right) / 2
+    val centerY get() = (top + bottom) / 2
+
     fun iou(other: Detection): Float {
-        val width = minOf(right, other.right) - maxOf(left, other.left)
-        val height = minOf(bottom, other.bottom) - maxOf(top, other.top)
-        if (width <= 0 || height <= 0) return 0f
-        val shared = width * height
+        val sharedWidth = minOf(right, other.right) - maxOf(left, other.left)
+        val sharedHeight = minOf(bottom, other.bottom) - maxOf(top, other.top)
+        if (sharedWidth <= 0 || sharedHeight <= 0) return 0f
+        val shared = sharedWidth * sharedHeight
         return shared / (area() + other.area() - shared)
     }
 
-    private fun area() = (right - left) * (bottom - top)
+    private fun area() = width * height
 }
