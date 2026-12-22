@@ -1,0 +1,106 @@
+# Plan projekta
+
+## Problem
+
+Detekcija 12 klasa vojnih i civilnih objekata na slici s kamere, direktno na telefonu i bez slanja slika na server. Izazovi su kamuflaža, mali objekti, slične klase (tenk i vojno vozilo) i vrlo neravnomjeran broj primjera.
+
+## Ciljevi
+
+| Cilj | Mjera |
+|---|---|
+| Tačnost | Glavna metrika je mAP50-95, uz mAP50, precision, recall i AP po klasi |
+| Ambiciozni cilj | mAP50 > 90%. Uz `trench` s 4 train objekta praktično nije dostižan na punom testu (vidi [DATASET.md](DATASET.md)) |
+| Minimalni i očekivani cilj | Određuju se nakon probnog treninga (T04) i upisuju ovdje prije glavnog |
+| Aplikacija | Live kamera, boxovi, klasa, vjerovatnoća i stabilan ID na Galaxy A54 |
+| Brzina | Mjeri se na A54. Ako je YOLO26s prespor, prelazimo na YOLO26n |
+
+## Podaci
+
+Koristi se jedan dataset, sa zadržanim klasama i podjelom. Izvor, čišćenje, brojevi i ograničenja su u [DATASET.md](DATASET.md). Test služi samo za završnu evaluaciju.
+
+## Model
+
+Polazimo od zvaničnih YOLO26s težina. Prema [Ultralytics dokumentaciji](https://docs.ultralytics.com/models/yolo26) (COCO, 640 px):
+
+| Model | mAP50-95 | Parametri | FLOPs |
+|---|---:|---:|---:|
+| YOLO26n | 40,9 | 2,4 M | 5,5 B |
+| YOLO26s | 48,6 | 9,5 M | 20,9 B |
+
+Ultralytics kod i modeli su pod AGPL-3.0 licencom, pa je i ovaj repozitorij pod istom.
+
+## Eksperimenti
+
+| Korak | Šta | Odluka |
+|---|---|---|
+| 1 | Test brzine na 5% podataka | Koliko epoha staje u 20 h |
+| 2 | Kratki baseline, očišćen train bez ponavljanja | Polazna tačka |
+| 3 | Isti budžet, s ponavljanjem rijetkih klasa | Zadržati samo ako raste AP rijetkih klasa, a ostale ne padaju |
+| 4 | Najviše još jedno poređenje parametara | Bira se na validaciji |
+| 5 | Glavni trening, oko 20 h | Konačni model |
+| 6 | Baseline i konačni model na testu | Jednom, s pragom izabranim na validaciji |
+
+Početni parametri su u [`configs/train.yaml`](../configs/train.yaml).
+
+## Arhitektura
+
+```mermaid
+flowchart LR
+  A[Original, samo čitanje] --> B[prepare_dataset.py]
+  B --> C[Trening YOLO26s, MPS]
+  C --> D[Evaluacija]
+  C --> E[LiteRT izvoz FP16 / INT8]
+  E --> F[Android: CameraX]
+  F --> G[Detekcija]
+  G --> H[ByteTrack]
+  H --> I[Box, klasa, vjerovatnoća, ID]
+```
+
+## Raspored
+
+| Kada | Mac | Paralelno |
+|---|---|---|
+| 22.12. do 12h | Podaci i test brzine | Android projekat, literatura |
+| 22.12. 12-17:30 | Baseline i probni treninzi | Provjera čišćenja, kamera, skripta za evaluaciju |
+| 22.12. 18h | Start glavnog treninga | Boxovi u aplikaciji |
+| 23.12. do 14h | Glavni trening, bez drugih teških zadataka | Praćenje, literatura, nacrt postera |
+| 23.12. 14-20h | Izvoz i mjerenje gubitka tačnosti | Testiranje aplikacije |
+| 24.12. do 14h | Završna evaluacija i grafikoni | Novi model u aplikaciji, analiza grešaka |
+| 24.12. 14-20h | README i zaključci | Mjerenje na A54, video, poster |
+| 25.12. | Rezerva | Rezerva |
+
+Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj po mogućnosti ide na drugom računaru.
+
+**Kritični put:** T01 → T02 → T03 → T04 → T05 → T18 → T15 → T20 / T16.
+
+**Ako kasnimo, izbacujemo redom:** T14 (postavke), drugo poređenje parametara, INT8 varijantu u aplikaciji, ByteTrack u korist jednostavnijeg IoU trackera.
+
+## Rizici
+
+| Rizik | Odgovor |
+|---|---|
+| Premalo epoha u 20 h | Manji train skup ili Kaggle GPU, uz odluku tima |
+| Prekid treninga | Nastavak iz `last.pt`, provjeren prije glavnog treninga |
+| Model prespor na A54 | YOLO26n ili manja ulazna slika |
+| INT8 gubi tačnost | Koristi se FP16 |
+| Neoznačeni objekti u val/test | Analiza grešaka i jasno navedeno ograničenje |
+
+## Etika i ograničenja
+
+- Projekat je isključivo akademski. Nema geolociranja, navođenja ni veze s oružjem.
+- Slike se obrađuju na telefonu i ne šalju se nikuda.
+- Model griješi, posebno na rijetkim klasama. `civilian` ima samo 52 train objekta, pa se izostanak te oznake **ne smije** tumačiti kao odsustvo civila.
+- Rezultat ne smije biti osnova za odluke o ljudima.
+
+## Kriteriji
+
+| Kriterij | Udio | Šta predajemo | Odgovoran |
+|---|---:|---|---|
+| Problem, izvori i literatura | 10% | PLAN, pregled literature | Haris |
+| Kreativnost | 20% | Detekcija i praćenje na samom telefonu | Adil, Adnan |
+| Arhitektura, optimizacija i metrike | 20% | Eksperimenti, konačni model, FP16/INT8 | Faris, Adnan |
+| Kvalitet podataka | 10% | DATASET, skripta, zapis izmjena, ručna provjera | Faris, Haris |
+| Čist kod i GitHub | 15% | Repo, testovi, PR-ovi, README | svi, vodi Faris |
+| Grafikoni | 10% | Podaci, trening, AP po klasi, brzina | Adnan |
+| Poster | 5% | PDF poster | Haris |
+| Zaključci i budući koraci | 10% | Analiza grešaka i završni dio README-a | Haris, Faris |
