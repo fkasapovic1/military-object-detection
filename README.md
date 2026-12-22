@@ -37,6 +37,7 @@ python scripts/evaluate.py main --split test --final
 | Putanja | Sadržaj |
 |---|---|
 | `scripts/` | Priprema podataka, treniranje, evaluacija i izvještaji |
+| `android/` | [Android aplikacija](android/README.md) |
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
