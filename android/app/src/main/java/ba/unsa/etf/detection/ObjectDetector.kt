@@ -7,51 +7,44 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Rect
-import org.tensorflow.lite.DataType
-import org.tensorflow.lite.Interpreter
-import java.io.FileInputStream
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
-import java.nio.channels.FileChannel
+import com.google.ai.edge.litert.Accelerator
+import com.google.ai.edge.litert.CompiledModel
+import com.google.ai.edge.litert.TensorBuffer
+import com.google.ai.edge.litert.TensorType
 
-/** Runs the LiteRT model from the app's assets. Use it from one thread only. */
-class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
+/** Runs the LiteRT model from the app's assets on the GPU. Use it from one thread only. */
+class ObjectDetector(context: Context) : AutoCloseable {
     val labels = context.assets.open("labels.txt").bufferedReader().useLines { lines ->
         lines.filter(String::isNotBlank).toList()
     }
-    private val interpreter = Interpreter(loadModel(context), Interpreter.Options().setNumThreads(threads))
+    private val model = loadModel(context)
+    private val input: List<TensorBuffer> = model.createInputBuffers()
+    private val output: List<TensorBuffer> = model.createOutputBuffers()
     private val inputSize: Int
     private val decoder: YoloDecoder
     private val inputBitmap: Bitmap
     private val pixels: IntArray
     private val planes: FloatArray
-    private val input: ByteBuffer
-    private val outputBuffer: ByteBuffer
-    private val output: FloatArray
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
 
     init {
-        val inputTensor = interpreter.getInputTensor(0)
-        val outputTensor = interpreter.getOutputTensor(0)
-        val inShape = inputTensor.shape()
-        val outShape = outputTensor.shape()
-        check(inputTensor.dataType() == DataType.FLOAT32 && outputTensor.dataType() == DataType.FLOAT32) {
+        val inputType = model.getInputTensorType(INPUT_NAME)
+        val outputType = model.getOutputTensorType(OUTPUT_NAME)
+        val inShape = inputType.layout?.dimensions.orEmpty()
+        val outShape = outputType.layout?.dimensions.orEmpty()
+        val float = TensorType.ElementType.FLOAT
+        check(inputType.elementType == float && outputType.elementType == float) {
             "Only models with float input and output are supported"
         }
-        check(inShape.size == 4 && inShape[1] == 3 && inShape[2] == inShape[3]) {
-            "Unexpected input shape ${inShape.contentToString()}"
-        }
+        check(inShape.size == 4 && inShape[1] == 3 && inShape[2] == inShape[3]) { "Unexpected input shape $inShape" }
         check(outShape.size == 3 && outShape[1] == 4 + labels.size) {
-            "Output shape ${outShape.contentToString()} does not match ${labels.size} labels"
+            "Output shape $outShape does not match ${labels.size} labels"
         }
         inputSize = inShape[2]
         decoder = YoloDecoder(labels.size, outShape[2])
         inputBitmap = Bitmap.createBitmap(inputSize, inputSize, Bitmap.Config.ARGB_8888)
         pixels = IntArray(inputSize * inputSize)
         planes = FloatArray(3 * pixels.size)
-        input = ByteBuffer.allocateDirect(inputTensor.numBytes()).order(ByteOrder.nativeOrder())
-        outputBuffer = ByteBuffer.allocateDirect(outputTensor.numBytes()).order(ByteOrder.nativeOrder())
-        output = FloatArray(outShape[1] * outShape[2])
     }
 
     /** Detects objects in the [crop] part of [frame], turned upright by [rotation] degrees. */
@@ -62,11 +55,9 @@ class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
         val letterbox = Letterbox(width, height, inputSize)
         drawInput(frame, crop, rotation, width, height, letterbox)
         fillInput()
-        outputBuffer.rewind()
-        interpreter.run(input, outputBuffer)
-        outputBuffer.rewind()
-        outputBuffer.asFloatBuffer().get(output)
-        return decoder.decode(output, letterbox)
+        input[0].writeFloat(planes)
+        model.run(input, output)
+        return decoder.decode(output[0].readFloat(), letterbox) // reading waits for the GPU to finish
     }
 
     private fun drawInput(frame: Bitmap, crop: Rect, rotation: Int, width: Int, height: Int, box: Letterbox) {
@@ -94,20 +85,21 @@ class ObjectDetector(context: Context, threads: Int = 4) : AutoCloseable {
             planes[green + i] = (pixel shr 8 and 0xFF) / 255f
             planes[blue + i] = (pixel and 0xFF) / 255f
         }
-        input.rewind()
-        input.asFloatBuffer().put(planes) // one copy is much faster than one call per value
     }
 
-    override fun close() = interpreter.close()
+    private fun loadModel(context: Context): CompiledModel {
+        return CompiledModel.create(context.assets, MODEL_FILE, CompiledModel.Options(Accelerator.GPU))
+    }
+
+    override fun close() {
+        (input + output).forEach(TensorBuffer::close)
+        model.close()
+    }
 
     private companion object {
         val PADDING = Color.rgb(114, 114, 114) // the grey used by Ultralytics
-
-        fun loadModel(context: Context): ByteBuffer =
-            context.assets.openFd("model.tflite").use { file ->
-                FileInputStream(file.fileDescriptor).channel.use {
-                    it.map(FileChannel.MapMode.READ_ONLY, file.startOffset, file.declaredLength)
-                }
-            }
+        const val MODEL_FILE = "model.tflite"
+        const val INPUT_NAME = "args_0"
+        const val OUTPUT_NAME = "output_0"
     }
 }
