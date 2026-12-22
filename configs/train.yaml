@@ -3,9 +3,12 @@ model: yolo26s.pt
 device: mps
 imgsz: 640
 batch: 16
-time: 20
+epochs: 75  # about 16-20 h; time-based runs restart their clock on resume
 patience: 20
-optimizer: auto
+optimizer: MuSGD
+lr0: 0.01
+momentum: 0.9
+warmup_bias_lr: 0.0
 cos_lr: true
 close_mosaic: 10
 seed: 42
