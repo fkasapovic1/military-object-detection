@@ -15,3 +15,9 @@ Opisuje YOLO26: jednostavniju glavu bez DFL-a, dodjelu oznaka prilagođenu malim
 **[3] Lin i saradnici, *Microsoft COCO: Common Objects in Context*, 2014.** [arXiv:1405.0312](https://arxiv.org/abs/1405.0312)
 Dataset od 328 hiljada slika svakodnevnih prizora s 2,5 miliona označenih objekata.
 *Za projekat:* naš trening polazi od težina naučenih na COCO-u, pa model ne uči od nule.
+
+## Neravnoteža klasa
+
+**[4] Gupta, Dollár i Girshick, *LVIS: A Dataset for Large Vocabulary Instance Segmentation*, 2019.** [arXiv:1908.03195](https://arxiv.org/abs/1908.03195)
+Uvodi ponavljanje slika s rijetkim klasama (*repeat factor sampling*). Faktor klase je `max(1, sqrt(t / f))`, gdje je `f` udio slika s tom klasom, a slika dobija najveći faktor svojih klasa.
+*Za projekat:* istu formulu koristimo za rijetke klase, s pragom 0,05 i najviše tri ponavljanja ([DATASET.md](DATASET.md)).
