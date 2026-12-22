@@ -10,6 +10,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <ba.unsa.etf.detection.OverlayView
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <TextView
         android:id="@+id/stream_info"
         android:layout_width="wrap_content"
@@ -20,7 +25,7 @@
         android:textColor="@android:color/white"
         android:textSize="14sp"
         android:visibility="gone"
-        tools:text="640 × 480 · 30 FPS"
+        tools:text="12 FPS · 80 ms"
         tools:visibility="visible" />
 
     <LinearLayout

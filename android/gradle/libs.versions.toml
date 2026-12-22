@@ -1,9 +1,10 @@
 [versions]
 agp = "8.10.1"
-kotlin = "2.2.0"
+kotlin = "2.3.20"
 camera = "1.5.0"
 activity = "1.10.1"
 core = "1.16.0"
+litert = "2.5.0"
 junit = "4.13.2"
 
 [libraries]
@@ -12,6 +13,7 @@ androidx-activity = { module = "androidx.activity:activity-ktx", version.ref = "
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
 camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
+litert = { module = "com.google.ai.edge.litert:litert", version.ref = "litert" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]

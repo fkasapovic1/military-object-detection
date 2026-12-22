@@ -68,5 +68,9 @@ class CameraStream(
         provider.bindToLifecycle(activity, CameraSelector.DEFAULT_BACK_CAMERA, group.build())
     }
 
-    fun close() = executor.shutdown()
+    /** Runs [cleanup] on the camera thread after the last frame. */
+    fun close(cleanup: () -> Unit) {
+        executor.execute(cleanup)
+        executor.shutdown()
+    }
 }

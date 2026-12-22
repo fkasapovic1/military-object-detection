@@ -14,6 +14,9 @@ android {
         versionCode = 1
         versionName = "0.1"
     }
+    androidResources {
+        noCompress += "tflite" // the model is memory-mapped
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -30,5 +33,6 @@ dependencies {
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
+    implementation(libs.litert)
     testImplementation(libs.junit)
 }
