@@ -37,3 +37,13 @@ Detekcije s niskom vjerovatnoćom ne odbacuje odmah, nego njima pokušava nastav
 **[7] Jacob i saradnici, *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, 2017.** [arXiv:1712.05877](https://arxiv.org/abs/1712.05877)
 Računanje s 8-bitnim cijelim brojevima smanjuje model i ubrzava ga na telefonu. Kvantizacija poslije treninga može primjetno oslabiti male modele.
 *Za projekat:* zato INT8 ne prihvatamo unaprijed, nego mjerimo i brzinu i gubitak tačnosti u odnosu na FP32.
+
+## Vojni objekti i kamuflaža
+
+**[8] Zhang i saradnici, *Research on Camouflaged Human Target Detection Based on Deep Learning*, 2022.** [PMC9581598](https://pmc.ncbi.nlm.nih.gov/articles/PMC9581598/)
+Prilagođeni YOLOv5s s mehanizmom pažnje dostiže mAP od 94%, što je 3,7 poena više od osnovnog modela. Dataset ima jednu vrstu cilja i 1000 slika izdvojenih iz videa.
+*Za projekat:* pokazuje da je kamuflaža poseban problem. Mehanizam pažnje je mogući budući korak.
+
+**[9] Kashtan i Hnatushenko, *Recognition accuracy analysis of military vehicles in aerospace imagery using different neural network architectures*, CEUR-WS 4300, 2026.** [PDF](https://ceur-ws.org/Vol-4300/paper05.pdf)
+Četiri YOLO modela na 2274 snimka iz zraka i četiri klase vozila. Najbolji ima mAP50 od oko 30%, a tenkovi, kamioni i džipovi se najčešće propuštaju. Autori kao važno ograničenje navode neravnotežu klasa.
+*Za projekat:* slične klase i isti problem neravnoteže. Zato AP i propuštene objekte gledamo po klasi, a ne samo ukupni mAP.
