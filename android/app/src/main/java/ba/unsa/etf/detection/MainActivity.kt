@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
         val detections = detector.detect(image.toBitmap(), image.cropRect, image.imageInfo.rotationDegrees)
         val objects = tracker.update(detections, start)
         val end = System.nanoTime()
-        val info = getString(R.string.stream_info, frameRate.add(end), (end - start) / 1_000_000)
+        val info = getString(R.string.stream_info, frameRate.add(end), (end - start) / 1_000_000, detector.accelerator)
         runOnUiThread {
             overlay.show(objects, detector.labels)
             streamInfo.isVisible = true

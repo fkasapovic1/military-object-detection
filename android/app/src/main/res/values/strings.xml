@@ -4,6 +4,6 @@
     <string name="permission_needed">Za prikaz slike potrebna je dozvola za kameru.</string>
     <string name="permission_button">Dozvoli kameru</string>
     <string name="camera_error">Kamera se ne može pokrenuti.</string>
-    <string name="stream_info">%1$.0f FPS · %2$d ms</string>
+    <string name="stream_info">%1$.0f FPS · %2$d ms · %3$s</string>
     <string name="model_error">Model se ne može učitati. Pokrenite scripts/export_android.py i ponovo instalirajte aplikaciju.</string>
 </resources>
