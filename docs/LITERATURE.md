@@ -47,3 +47,9 @@ Prilagođeni YOLOv5s s mehanizmom pažnje dostiže mAP od 94%, što je 3,7 poena
 **[9] Kashtan i Hnatushenko, *Recognition accuracy analysis of military vehicles in aerospace imagery using different neural network architectures*, CEUR-WS 4300, 2026.** [PDF](https://ceur-ws.org/Vol-4300/paper05.pdf)
 Četiri YOLO modela na 2274 snimka iz zraka i četiri klase vozila. Najbolji ima mAP50 od oko 30%, a tenkovi, kamioni i džipovi se najčešće propuštaju. Autori kao važno ograničenje navode neravnotežu klasa.
 *Za projekat:* slične klase i isti problem neravnoteže. Zato AP i propuštene objekte gledamo po klasi, a ne samo ukupni mAP.
+
+## Etika
+
+**[10] Međunarodni komitet Crvenog krsta, *ICRC position on autonomous weapon systems*, 2021.** [icrc.org](https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems)
+Traži zabranu nepredvidivih autonomnih oružja i onih koja ciljaju ljude, a za ostala ograničenja i ljudsku kontrolu.
+*Za projekat:* naš model griješi i ne smije služiti za takve odluke. Projekat je isključivo akademski: nema geolociranja, navođenja ni veze s oružjem, a slike ne napuštaju telefon.
