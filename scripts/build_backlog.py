@@ -39,7 +39,7 @@ def main():
             hours[owner] += t["hours"]
             out.append(f"### {t['id']} - {t['title']}\n\n{t['desc']}\n\n"
                        f"- **Prihvatanje:** {t['accept']}\n"
-                       f"- **Reviewer:** {t['reviewer']} | **Prioritet:** {t['priority']} | **{t['scope']}**\n"
+                       f"- **Reviewer (opcionalno):** {t['reviewer']} | **Prioritet:** {t['priority']} | **{t['scope']}**\n"
                        f"- **Sati:** {t['hours']} | **Rok:** {t['due']} | **Zavisi od:** {', '.join(t['deps']) or '-'}\n"
                        f"- **Kriteriji:** {', '.join(CRITERIA[c] for c in t['criteria'])}\n")
     out.append("## Ukupno\n\n| Član | Sati |\n|---|---:|\n" + "\n".join(f"| {o} | {h} |" for o, h in hours.items()))
