@@ -18,7 +18,7 @@ Detalji su u [TICKETS.md](TICKETS.md).
 | T10 | Analiza grešaka na validaciji | Haris | eval | P1 | 2026-12-24 12:00 | #10 | za uraditi |
 | T11 | Poster | Haris | docs | P0 | 2026-12-24 19:00 | #11 | za uraditi |
 | T12 | Android projekat i kamera | Adil | android | P0 | 2026-12-22 17:00 | #12 | u toku |
-| T13 | Detekcija i boxovi u aplikaciji | Adil | android | P0 | 2026-12-22 23:00 | #13 | za uraditi |
+| T13 | Detekcija i boxovi u aplikaciji | Adil | android | P0 | 2026-12-22 23:00 | #13 | u toku |
 | T14 | Postavke i prikaz performansi | Adil | android | P2 | 2026-12-23 18:00 | #14 | za uraditi |
 | T15 | Novi model u aplikaciji | Adil | android | P0 | 2026-12-24 12:00 | #15 | za uraditi |
 | T16 | Demo video | Adil | docs | P0 | 2026-12-24 18:00 | #16 | za uraditi |
