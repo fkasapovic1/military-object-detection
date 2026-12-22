@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
     // Used only on the camera thread.
     private var detector: ObjectDetector? = null
     private var modelFailed = false
+    private val tracker = ByteTracker()
 
     private val permissionRequest =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { updateCamera() }
@@ -89,10 +90,11 @@ class MainActivity : ComponentActivity() {
         val detector = loadDetector() ?: return
         val start = System.nanoTime()
         val detections = detector.detect(image.toBitmap(), image.cropRect, image.imageInfo.rotationDegrees)
+        val objects = tracker.update(detections, start)
         val end = System.nanoTime()
         val info = getString(R.string.stream_info, frameRate.add(end), (end - start) / 1_000_000)
         runOnUiThread {
-            overlay.show(detections, detector.labels)
+            overlay.show(objects, detector.labels)
             streamInfo.isVisible = true
             streamInfo.text = info
         }

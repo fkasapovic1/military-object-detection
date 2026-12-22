@@ -9,7 +9,7 @@ package ba.unsa.etf.detection
 class YoloDecoder(
     private val classCount: Int,
     private val candidateCount: Int,
-    private val minScore: Float = 0.35f,
+    private val minScore: Float = 0.1f, // low, because the tracker also uses uncertain detections
     private val maxIou: Float = 0.7f,
     private val maxResults: Int = 100,
 ) {
