@@ -1,0 +1,40 @@
+# Military Object Detection
+
+Detekcija i praćenje 12 klasa vojnih i civilnih objekata u realnom vremenu, s Android aplikacijom koja radi na samom telefonu. Projekat iz predmeta *Metode i primjena vještačke inteligencije*.
+
+> Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
+
+**Status:** podaci su pripremljeni, treniranje i aplikacija su u izradi. Rezultati će biti dodani nakon evaluacije.
+
+## Pokretanje
+
+Potreban je Python 3.12.
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+```
+
+Preuzmite [dataset s Kagglea](https://www.kaggle.com/datasets/rawsi18/military-assets-dataset-12-classes-yolo8-format), raspakujte ga i pokrenite:
+
+```bash
+python scripts/prepare_dataset.py --source /putanja/do/military_object_dataset
+caffeinate -i python scripts/train.py --data data/military/balanced.yaml --name main
+python scripts/train.py --resume runs/main/weights/last.pt   # nastavak nakon prekida
+```
+
+## Struktura
+
+| Putanja | Sadržaj |
+|---|---|
+| `scripts/` | Priprema podataka, treniranje i izvještaji |
+| `configs/` | Parametri treniranja |
+| `tests/` | Testovi |
+| `reports/` | Grafikoni i zapisi izmjena |
+| `docs/` | [Plan](docs/PLAN.md), [podaci](docs/DATASET.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `data/`, `runs/` | Samo lokalno, nisu u Gitu |
+
+## Licenca
+
+Kod je pod [AGPL-3.0](LICENSE), kao i Ultralytics YOLO na kojem se zasniva. Dataset ima vlastitu licencu, navedenu u [DATASET.md](docs/DATASET.md).
