@@ -25,7 +25,13 @@ AP po klasi je u [`reports/pilot/comparison.md`](../reports/pilot/comparison.md)
 - **Pouzdanost:** razlike od 0,4 do 1,1 poena dolaze iz jednog treninga po varijanti, pa mogu dijelom biti slučajne.
 - **`civilian` i `trench`** imaju AP 0. U validaciji imaju samo 1 i 3 objekta, pa se ne mogu pouzdano ocijeniti.
 
-## Prijedlog za glavni trening
+## Prelazak na 10 klasa
+
+Poslije ovih poređenja izostavljeni su `civilian` i `trench` (razlozi su u [DATASET.md](DATASET.md)). Kada se te dvije nule izuzmu iz prosjeka, isti model s MuSGD ima mAP50 oko 66,5% i mAP50-95 oko 40,8%. **To nije poboljšanje modela**, nego prosjek na 9 umjesto 11 klasa. Rezultati prije i poslije ove odluke zato nisu direktno uporedivi.
+
+Pilot model je iskorišten i za traženje pogrešnih oznaka u trainu (`scripts/audit_labels.py`). Oznake se ne mijenjaju automatski. Kandidati su pregledani prije uklanjanja.
+
+## Parametri glavnog treninga
 
 | Parametar | Vrijednost | Razlog |
 |---|---|---|

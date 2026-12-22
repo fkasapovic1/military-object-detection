@@ -2,21 +2,22 @@
 
 ## Problem
 
-Detekcija 12 klasa vojnih i civilnih objekata na slici s kamere, direktno na telefonu i bez slanja slika na server. Izazovi su kamuflaža, mali objekti, slične klase (tenk i vojno vozilo) i vrlo neravnomjeran broj primjera.
+Detekcija 10 klasa vojnih i civilnih objekata na slici s kamere, direktno na telefonu i bez slanja slika na server. Izazovi su kamuflaža, mali objekti, slične klase (tenk i vojno vozilo) i vrlo neravnomjeran broj primjera.
 
 ## Ciljevi
 
 | Cilj | Mjera |
 |---|---|
 | Tačnost | Glavna metrika je mAP50-95, uz mAP50, precision, recall i AP po klasi |
-| Ambiciozni cilj | mAP50 > 90%. Uz `trench` s 4 train objekta praktično nije dostižan na punom testu (vidi [DATASET.md](DATASET.md)) |
-| Minimalni i očekivani cilj | Određuju se nakon probnog treninga (T04) i upisuju ovdje prije glavnog |
+| Ambiciozni cilj | mAP50 > 90%. Prema kratkim poređenjima nije realan s ovim podacima |
+| Minimalni cilj | mAP50 od 70% na validaciji (10 klasa, bez `military_warship`, koje nema u val) |
+| Očekivani cilj | mAP50 od 73 do 79% na validaciji. To je procjena iz treninga od 3 epohe, a ne garancija |
 | Aplikacija | Live kamera, boxovi, klasa, vjerovatnoća i stabilan ID na Galaxy A54 |
 | Brzina | Mjeri se na A54. Ako je YOLO26s prespor, prelazimo na YOLO26n |
 
 ## Podaci
 
-Koristi se jedan dataset, sa zadržanim klasama i podjelom. Izvor, čišćenje, brojevi i ograničenja su u [DATASET.md](DATASET.md). Test služi samo za završnu evaluaciju.
+Koristi se jedan dataset, sa zadržanom podjelom. Koristimo 10 od 12 klasa, jer `civilian` i `trench` imaju premalo primjera. Izvor, čišćenje, brojevi i ograničenja su u [DATASET.md](DATASET.md). Test služi samo za završnu evaluaciju.
 
 ## Model
 
@@ -89,7 +90,7 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 
 - Projekat je isključivo akademski. Nema geolociranja, navođenja ni veze s oružjem.
 - Slike se obrađuju na telefonu i ne šalju se nikuda.
-- Model griješi, posebno na rijetkim klasama. `civilian` ima samo 52 train objekta, pa se izostanak te oznake **ne smije** tumačiti kao odsustvo civila.
+- Model griješi, posebno na rijetkim klasama. Civile ne prijavljuje, pa se izostanak detekcije **ne smije** tumačiti kao odsustvo civila.
 - Rezultat ne smije biti osnova za odluke o ljudima.
 
 ## Kriteriji
