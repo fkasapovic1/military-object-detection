@@ -115,10 +115,10 @@ def main():
 
 ## Izvor
 
-- **Naziv:** Military Assets Dataset (12 Classes - YOLO8 Format)
+- **Naziv:** Military Assets Dataset (12 Classes -Yolo8 Format). Kaggle trenutno nudi verziju 5, a broj slika se slaže s našom kopijom
 - **Autor:** Ryan Madhuwala (RAW)
 - **Link:** https://www.kaggle.com/datasets/rawsi18/military-assets-dataset-12-classes-yolo8-format
-- **Licenca:** CC BY 4.0 prema rezultatu pretrage. **Treba je potvrditi na Kaggle stranici prije predaje.**
+- **Licenca:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), potvrđeno na Kaggle stranici 23.12.2026. Podaci se smiju koristiti i mijenjati uz navođenje autora, licence i izmjena. Naše izmjene su opisane ispod.
 
 Original se samo čita. Radna kopija je u `data/military10` i nije u repozitoriju.
 
