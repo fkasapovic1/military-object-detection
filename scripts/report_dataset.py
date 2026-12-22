@@ -18,9 +18,13 @@ REASONS = {"exact_copy_of_val_or_test": "identična kopija slike iz val/test",
            "near_copy_of_val_or_test": "skoro ista slika kao u val/test",
            "exact_duplicate_in_train": "identičan duplikat unutar traina",
            "no_valid_label": "prazna oznaka",
+           "conflicting_duplicate_labels": "iste slike, a isti objekat ima različite klase",
+           "missing_label_found_in_review": "neoznačen objekat, potvrđeno pregledom slike",
+           "only_dropped_classes": "samo objekti izostavljenih klasa",
            "near_copy_of_warship_holdout": "skoro ista slika kao u skupu brodova"}
 FIXES = {"polygon_converted_to_box": "poligon pretvoren u box", "zero_size_row_removed": "uklonjen box nulte veličine",
          "box_clipped_to_image": "box skraćen na ivicu slike", "repeated_row_removed": "uklonjen ponovljen red",
+         "dropped_class_removed": "uklonjen box izostavljene klase",
          "wrong_column_count_row_removed": "uklonjen red s pogrešnim brojem kolona"}
 
 
@@ -76,7 +80,7 @@ def balance_chart(classes, order):
 def sizes(split):
     """Share of small/medium/large boxes (COCO limits, box area scaled to 640 x 640)."""
     bins = [0, 0, 0]
-    for path in (ROOT / "data/military" / split / "labels").glob("*.txt"):
+    for path in (ROOT / "data/military10" / split / "labels").glob("*.txt"):
         for line in path.read_text().splitlines():
             p = line.split()
             try:
@@ -103,6 +107,8 @@ def main():
     removed = "\n".join(f"| {REASONS[k]} | {v} |" for k, v in s["removed_train_images"].items())
     fixes = "\n".join(f"| {FIXES[k]} | {v} |" for k, v in s["images_with_label_fixes"].items())
     size_rows = "\n".join(f"| {n} | " + " | ".join(sizes(n)) + " |" for n in ("train", "val", "test"))
+    dropped = "\n".join(f"| {n} | {c['train']} | {c['val']} | {c['test']} |" for n, c in s["dropped_classes"].items())
+    in_test = [n for n in order if classes["test"][n]["objects"]]
     text = f"""# Podaci
 
 <!-- Generisano skriptom scripts/report_dataset.py. Ne mijenjati ručno. -->
@@ -114,7 +120,7 @@ def main():
 - **Link:** https://www.kaggle.com/datasets/rawsi18/military-assets-dataset-12-classes-yolo8-format
 - **Licenca:** CC BY 4.0 prema rezultatu pretrage. **Treba je potvrditi na Kaggle stranici prije predaje.**
 
-Original se samo čita. Radna kopija je u `data/military` i nije u repozitoriju.
+Original se samo čita. Radna kopija je u `data/military10` i nije u repozitoriju.
 
 ## Kako ponoviti pripremu
 
@@ -122,6 +128,16 @@ Original se samo čita. Radna kopija je u `data/military` i nije u repozitoriju.
 python scripts/prepare_dataset.py --source /putanja/do/military_object_dataset
 python scripts/report_dataset.py
 ```
+
+## Izostavljene klase
+
+Koristimo {len(order)} od 12 klasa. `civilian` i `trench` imaju premalo primjera i za učenje i za pouzdano mjerenje:
+
+| Klasa | Train objekata | Val | Test |
+|---|---:|---:|---:|
+{dropped}
+
+Odluka je donesena nakon kratkih poređenja, u kojima su obje klase imale AP 0 na validaciji. Brojevi su iz izvornih oznaka. Slike s drugim objektima ostaju, pa model i dalje vidi civile, ali ih ne prijavljuje.
 
 ## Broj slika / objekata po klasi
 
@@ -156,20 +172,22 @@ Svaka izmjena je u [`changes.csv`](../reports/data/changes.csv).
 **Pravila:**
 
 - **Skoro iste slike:** razlika najviše {p['max_bits']} od 256 bita (dHash) i prosječna razlika umanjene slike najviše {p['max_diff']:g} od 255. Prag je izabran pregledom uzorka parova.
-- **Duplikati u trainu:** ostaje kopija s najviše boxova. U {s['train_duplicate_groups_with_conflicting_classes']} grupa kopije su imale različite klase, pa izbor može biti pogrešan.
+- **Duplikati u trainu:** ostaje kopija s najviše boxova. U {s['train_duplicate_groups_with_missing_boxes']} grupa ostalim kopijama su nedostajali neki boxovi.
+- **Sukob oznaka:** u {s['train_duplicate_groups_removed_for_conflicting_labels']} grupa isti objekat je imao različite klase (uglavnom tenk i vojno vozilo), pa su uklonjene sve kopije.
 - **Prazne oznake:** uklonjene su jer su pregledane slike uglavnom sadržavale vidljive, a neoznačene objekte.
-- **Ponavljanje:** faktor je `min({p['repeat_cap']:g}, sqrt({p['repeat_threshold']} / udio slika s klasom))`. Koristi se samo ako probni trening pokaže korist na validaciji.
+- **Neoznačeni objekti:** probni model je predložio 132 train slike (`scripts/audit_labels.py`, vjerovatnoća od 0,7). Slike su pregledane jedna po jedna uz pomoć AI alata, pod nadzorom Harisa Silajdžića, a odluke su u [`label_review.csv`](../reports/data/label_review.csv). Pregled ne otkriva sve propuste, a kandidate je birao model, pa uzorak nije slučajan.
+- **Ponavljanje:** faktor je `min({p['repeat_cap']:g}, sqrt({p['repeat_threshold']} / udio slika s klasom))`. U kratkom poređenju je ukupni rezultat na validaciji bio malo bolji s ponavljanjem.
 
 ![Ponavljanje rijetkih klasa](../reports/data/rare_class_repetition.png)
 
 ## Val i test
 
-Kopirani su bajt po bajt i nisu mijenjani. Problemi su popisani u [`val_test_issues.csv`](../reports/data/val_test_issues.csv).
+Slike su kopirane bajt po bajt. U oznakama su samo izostavljene dvije klase i promijenjeni brojevi klasa. Ostali problemi nisu popravljani, nego su popisani u [`val_test_issues.csv`](../reports/data/val_test_issues.csv).
 
 ## Ograničenja
 
-- **Test ima 9 od 12 klasa.** Nedostaju `weapon`, `civilian` i `military_warship`, pa se mAP računa na 9 klasa.
-- **`trench` ima {classes['train_after']['trench']['objects']} objekta u trainu, a {classes['test']['trench']['objects']} u testu.** Ako joj je AP oko 0, mAP50 ne može preći 88,9%. Zato uz zvanični mAP dajemo i dodatni, bez ove klase.
+- **Test ima {len(in_test)} od {len(order)} klasa.** Nedostaju `weapon` i `military_warship`, pa se mAP računa na {len(in_test)} klasa.
+- **Rovovi i civili se ne prijavljuju.** Izostanak detekcije ne znači da ih na slici nema. Rezultat na 10 klasa nije uporediv s rezultatom na svih 12.
 - **`military_warship` nema ni u val ni u testu.** Mjeri se samo na izdvojenom skupu, koji nije dio zvaničnog rezultata.
 - **Dio val i test slika ima neoznačene objekte,** pa se ispravne detekcije mogu računati kao greške.
 - **Val i test dijele neke iste slike.** To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.

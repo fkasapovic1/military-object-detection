@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
-from prepare_dataset import near_matches, parse_labels, repeat_factors
+from prepare_dataset import near_matches, parse_labels, renumber, repeat_factors, same_object_clash
 
 
 def test_valid_row_is_kept():
@@ -47,3 +47,15 @@ def test_repeat_factor_uses_rarest_class_and_cap():
     factors, _ = repeat_factors(data, threshold=0.04, cap=3)
     assert factors[0] == 1 and factors[99] == pytest.approx(2)
     assert repeat_factors(data, threshold=1, cap=3)[0][99] == 3
+
+
+def test_renumber_drops_classes_and_keeps_the_rest_of_the_row():
+    text = "5 0.1 0.1 0.2 0.2\n6 0.50 0.5 0.2 0.2\n9 0.1 0.1 0.2 0.2\n11 0.5 0.5 0.1 0.1\n0 tank.33 0.4"
+    assert renumber(text) == "5 0.50 0.5 0.2 0.2\n9 0.5 0.5 0.1 0.1\n0 tank.33 0.4"
+
+
+def test_clash_needs_same_place_and_other_class():
+    box = (2, 0.5, 0.5, 0.4, 0.4)
+    assert same_object_clash([box], [(4, 0.5, 0.5, 0.4, 0.42)])
+    assert not same_object_clash([box], [box])
+    assert not same_object_clash([box], [(4, 0.1, 0.1, 0.1, 0.1)])

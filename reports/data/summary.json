@@ -8,36 +8,51 @@
   },
   "images": {
     "train_before": 21978,
-    "train_after": 18293,
+    "train_after": 18056,
     "warship_holdout": 180,
     "val": 2941,
     "test": 1396,
-    "train_balanced": 19185
+    "train_balanced": 18884
   },
   "removed_train_images": {
     "exact_copy_of_val_or_test": 837,
+    "missing_label_found_in_review": 117,
     "near_copy_of_val_or_test": 1185,
-    "exact_duplicate_in_train": 1277,
+    "exact_duplicate_in_train": 1143,
+    "conflicting_duplicate_labels": 251,
     "no_valid_label": 204,
-    "near_copy_of_warship_holdout": 2
+    "only_dropped_classes": 1,
+    "near_copy_of_warship_holdout": 4
   },
   "images_with_label_fixes": {
+    "dropped_class_removed": 37,
     "polygon_converted_to_box": 5,
     "zero_size_row_removed": 13,
     "box_clipped_to_image": 1
   },
-  "train_duplicate_groups_with_conflicting_classes": 184,
+  "train_duplicate_groups_removed_for_conflicting_labels": 123,
+  "train_duplicate_groups_with_missing_boxes": 66,
+  "dropped_classes": {
+    "civilian": {
+      "train": 52,
+      "val": 1,
+      "test": 0
+    },
+    "trench": {
+      "train": 4,
+      "val": 3,
+      "test": 37
+    }
+  },
   "repeat_factor": {
     "camouflage_soldier": 1.0,
     "weapon": 1.31,
     "military_tank": 1.0,
     "military_truck": 1.29,
-    "military_vehicle": 1.11,
-    "civilian": 3.0,
+    "military_vehicle": 1.16,
     "soldier": 1.0,
-    "civilian_vehicle": 2.14,
-    "military_artillery": 1.89,
-    "trench": 3.0,
+    "civilian_vehicle": 2.17,
+    "military_artillery": 1.88,
     "military_aircraft": 1.0,
     "military_warship": 1.0
   },
@@ -63,10 +78,6 @@
         "images": 898,
         "objects": 1962
       },
-      "civilian": {
-        "images": 35,
-        "objects": 52
-      },
       "soldier": {
         "images": 2695,
         "objects": 6499
@@ -78,10 +89,6 @@
       "military_artillery": {
         "images": 258,
         "objects": 437
-      },
-      "trench": {
-        "images": 3,
-        "objects": 4
       },
       "military_aircraft": {
         "images": 4004,
@@ -98,48 +105,40 @@
         "objects": 2763
       },
       "weapon": {
-        "images": 531,
-        "objects": 902
+        "images": 529,
+        "objects": 881
       },
       "military_tank": {
-        "images": 7320,
-        "objects": 13847
+        "images": 7146,
+        "objects": 13228
       },
       "military_truck": {
-        "images": 547,
-        "objects": 1225
+        "images": 543,
+        "objects": 1218
       },
       "military_vehicle": {
-        "images": 738,
-        "objects": 1459
-      },
-      "civilian": {
-        "images": 35,
-        "objects": 52
+        "images": 675,
+        "objects": 1252
       },
       "soldier": {
-        "images": 2363,
-        "objects": 5669
+        "images": 2314,
+        "objects": 5341
       },
       "civilian_vehicle": {
-        "images": 199,
-        "objects": 515
+        "images": 192,
+        "objects": 498
       },
       "military_artillery": {
         "images": 255,
         "objects": 434
       },
-      "trench": {
-        "images": 3,
-        "objects": 4
-      },
       "military_aircraft": {
-        "images": 4002,
-        "objects": 7335
+        "images": 3991,
+        "objects": 7321
       },
       "military_warship": {
-        "images": 1645,
-        "objects": 1906
+        "images": 1635,
+        "objects": 1887
       }
     },
     "train_balanced": {
@@ -148,48 +147,40 @@
         "objects": 2763
       },
       "weapon": {
-        "images": 725,
-        "objects": 1213
+        "images": 692,
+        "objects": 1139
       },
       "military_tank": {
-        "images": 7493,
-        "objects": 14287
+        "images": 7295,
+        "objects": 13629
       },
       "military_truck": {
-        "images": 816,
-        "objects": 1898
+        "images": 795,
+        "objects": 1868
       },
       "military_vehicle": {
-        "images": 883,
-        "objects": 1735
-      },
-      "civilian": {
-        "images": 105,
-        "objects": 156
+        "images": 837,
+        "objects": 1525
       },
       "soldier": {
-        "images": 2567,
-        "objects": 6628
+        "images": 2478,
+        "objects": 6083
       },
       "civilian_vehicle": {
-        "images": 430,
-        "objects": 1120
+        "images": 424,
+        "objects": 1100
       },
       "military_artillery": {
-        "images": 490,
-        "objects": 852
-      },
-      "trench": {
-        "images": 9,
-        "objects": 12
+        "images": 482,
+        "objects": 833
       },
       "military_aircraft": {
-        "images": 4002,
-        "objects": 7335
+        "images": 3991,
+        "objects": 7321
       },
       "military_warship": {
-        "images": 1645,
-        "objects": 1906
+        "images": 1635,
+        "objects": 1887
       }
     },
     "warship_holdout": {
@@ -213,10 +204,6 @@
         "images": 0,
         "objects": 0
       },
-      "civilian": {
-        "images": 0,
-        "objects": 0
-      },
       "soldier": {
         "images": 0,
         "objects": 0
@@ -229,17 +216,13 @@
         "images": 0,
         "objects": 0
       },
-      "trench": {
-        "images": 0,
-        "objects": 0
-      },
       "military_aircraft": {
         "images": 0,
         "objects": 0
       },
       "military_warship": {
         "images": 180,
-        "objects": 208
+        "objects": 214
       }
     },
     "val": {
@@ -263,10 +246,6 @@
         "images": 149,
         "objects": 307
       },
-      "civilian": {
-        "images": 1,
-        "objects": 1
-      },
       "soldier": {
         "images": 420,
         "objects": 745
@@ -278,10 +257,6 @@
       "military_artillery": {
         "images": 85,
         "objects": 117
-      },
-      "trench": {
-        "images": 1,
-        "objects": 3
       },
       "military_aircraft": {
         "images": 594,
@@ -313,10 +288,6 @@
         "images": 119,
         "objects": 194
       },
-      "civilian": {
-        "images": 0,
-        "objects": 0
-      },
       "soldier": {
         "images": 283,
         "objects": 560
@@ -328,10 +299,6 @@
       "military_artillery": {
         "images": 35,
         "objects": 50
-      },
-      "trench": {
-        "images": 26,
-        "objects": 37
       },
       "military_aircraft": {
         "images": 126,

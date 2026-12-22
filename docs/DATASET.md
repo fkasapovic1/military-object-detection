@@ -9,7 +9,7 @@
 - **Link:** https://www.kaggle.com/datasets/rawsi18/military-assets-dataset-12-classes-yolo8-format
 - **Licenca:** CC BY 4.0 prema rezultatu pretrage. **Treba je potvrditi na Kaggle stranici prije predaje.**
 
-Original se samo čita. Radna kopija je u `data/military` i nije u repozitoriju.
+Original se samo čita. Radna kopija je u `data/military10` i nije u repozitoriju.
 
 ## Kako ponoviti pripremu
 
@@ -17,6 +17,17 @@ Original se samo čita. Radna kopija je u `data/military` i nije u repozitoriju.
 python scripts/prepare_dataset.py --source /putanja/do/military_object_dataset
 python scripts/report_dataset.py
 ```
+
+## Izostavljene klase
+
+Koristimo 10 od 12 klasa. `civilian` i `trench` imaju premalo primjera i za učenje i za pouzdano mjerenje:
+
+| Klasa | Train objekata | Val | Test |
+|---|---:|---:|---:|
+| civilian | 52 | 1 | 0 |
+| trench | 4 | 3 | 37 |
+
+Odluka je donesena nakon kratkih poređenja, u kojima su obje klase imale AP 0 na validaciji. Brojevi su iz izvornih oznaka. Slike s drugim objektima ostaju, pa model i dalje vidi civile, ali ih ne prijavljuje.
 
 ## Broj slika / objekata po klasi
 
@@ -26,41 +37,43 @@ python scripts/report_dataset.py
 
 | Klasa | Train | Val | Test | Ponavljanje | Napomena |
 |---|---:|---:|---:|---:|---|
-| military_tank | 7320 / 13847 | 938 / 1787 | 423 / 818 | 1.0x |  |
-| military_aircraft | 4002 / 7335 | 594 / 1063 | 126 / 236 | 1.0x |  |
-| soldier | 2363 / 5669 | 420 / 745 | 283 / 560 | 1.0x |  |
+| military_tank | 7146 / 13228 | 938 / 1787 | 423 / 818 | 1.0x |  |
+| military_aircraft | 3991 / 7321 | 594 / 1063 | 126 / 236 | 1.0x |  |
+| soldier | 2314 / 5341 | 420 / 745 | 283 / 560 | 1.0x |  |
 | camouflage_soldier | 2111 / 2763 | 385 / 510 | 305 / 388 | 1.0x |  |
-| military_warship | 1645 / 1906 | 0 / 0 | 0 / 0 | 1.0x | nema u val, nema u testu |
-| military_vehicle | 738 / 1459 | 149 / 307 | 119 / 194 | 1.11x |  |
-| military_truck | 547 / 1225 | 84 / 148 | 45 / 95 | 1.29x |  |
-| weapon | 531 / 902 | 222 / 358 | 0 / 0 | 1.31x | **rijetka**, nema u testu |
-| civilian_vehicle | 199 / 515 | 18 / 42 | 10 / 25 | 2.14x | **rijetka** |
-| military_artillery | 255 / 434 | 85 / 117 | 35 / 50 | 1.89x | **rijetka** |
-| civilian | 35 / 52 | 1 / 1 | 0 / 0 | 3.0x | **rijetka**, nema u testu |
-| trench | 3 / 4 | 1 / 3 | 26 / 37 | 3.0x | **rijetka** |
+| military_warship | 1635 / 1887 | 0 / 0 | 0 / 0 | 1.0x | nema u val, nema u testu |
+| military_vehicle | 675 / 1252 | 149 / 307 | 119 / 194 | 1.16x |  |
+| military_truck | 543 / 1218 | 84 / 148 | 45 / 95 | 1.29x |  |
+| weapon | 529 / 881 | 222 / 358 | 0 / 0 | 1.31x | **rijetka**, nema u testu |
+| civilian_vehicle | 192 / 498 | 18 / 42 | 10 / 25 | 2.17x | **rijetka** |
+| military_artillery | 255 / 434 | 85 / 117 | 35 / 50 | 1.88x | **rijetka** |
 
 Veličina objekata, skalirano na 640 x 640 (mali < 32 px, srednji < 96 px):
 
 | Skup | Mali | Srednji | Veliki |
 |---|---:|---:|---:|
-| train | 13% | 28% | 59% |
+| train | 13% | 27% | 60% |
 | val | 9% | 28% | 63% |
-| test | 14% | 31% | 55% |
+| test | 14% | 31% | 54% |
 
 ## Šta je promijenjeno
 
-Train je smanjen s 21978 na 18293 slika. Dodatnih 180 je izdvojeno u dijagnostički skup brodova.
+Train je smanjen s 21978 na 18056 slika. Dodatnih 180 je izdvojeno u dijagnostički skup brodova.
 
 | Razlog uklanjanja iz traina | Slika |
 |---|---:|
 | identična kopija slike iz val/test | 837 |
+| neoznačen objekat, potvrđeno pregledom slike | 117 |
 | skoro ista slika kao u val/test | 1185 |
-| identičan duplikat unutar traina | 1277 |
+| identičan duplikat unutar traina | 1143 |
+| iste slike, a isti objekat ima različite klase | 251 |
 | prazna oznaka | 204 |
-| skoro ista slika kao u skupu brodova | 2 |
+| samo objekti izostavljenih klasa | 1 |
+| skoro ista slika kao u skupu brodova | 4 |
 
 | Popravka oznaka u trainu | Slika |
 |---|---:|
+| uklonjen box izostavljene klase | 37 |
 | poligon pretvoren u box | 5 |
 | uklonjen box nulte veličine | 13 |
 | box skraćen na ivicu slike | 1 |
@@ -70,20 +83,22 @@ Svaka izmjena je u [`changes.csv`](../reports/data/changes.csv).
 **Pravila:**
 
 - **Skoro iste slike:** razlika najviše 16 od 256 bita (dHash) i prosječna razlika umanjene slike najviše 10 od 255. Prag je izabran pregledom uzorka parova.
-- **Duplikati u trainu:** ostaje kopija s najviše boxova. U 184 grupa kopije su imale različite klase, pa izbor može biti pogrešan.
+- **Duplikati u trainu:** ostaje kopija s najviše boxova. U 66 grupa ostalim kopijama su nedostajali neki boxovi.
+- **Sukob oznaka:** u 123 grupa isti objekat je imao različite klase (uglavnom tenk i vojno vozilo), pa su uklonjene sve kopije.
 - **Prazne oznake:** uklonjene su jer su pregledane slike uglavnom sadržavale vidljive, a neoznačene objekte.
-- **Ponavljanje:** faktor je `min(3, sqrt(0.05 / udio slika s klasom))`. Koristi se samo ako probni trening pokaže korist na validaciji.
+- **Neoznačeni objekti:** probni model je predložio 132 train slike (`scripts/audit_labels.py`, vjerovatnoća od 0,7). Slike su pregledane jedna po jedna uz pomoć AI alata, pod nadzorom Harisa Silajdžića, a odluke su u [`label_review.csv`](../reports/data/label_review.csv). Pregled ne otkriva sve propuste, a kandidate je birao model, pa uzorak nije slučajan.
+- **Ponavljanje:** faktor je `min(3, sqrt(0.05 / udio slika s klasom))`. U kratkom poređenju je ukupni rezultat na validaciji bio malo bolji s ponavljanjem.
 
 ![Ponavljanje rijetkih klasa](../reports/data/rare_class_repetition.png)
 
 ## Val i test
 
-Kopirani su bajt po bajt i nisu mijenjani. Problemi su popisani u [`val_test_issues.csv`](../reports/data/val_test_issues.csv).
+Slike su kopirane bajt po bajt. U oznakama su samo izostavljene dvije klase i promijenjeni brojevi klasa. Ostali problemi nisu popravljani, nego su popisani u [`val_test_issues.csv`](../reports/data/val_test_issues.csv).
 
 ## Ograničenja
 
-- **Test ima 9 od 12 klasa.** Nedostaju `weapon`, `civilian` i `military_warship`, pa se mAP računa na 9 klasa.
-- **`trench` ima 4 objekta u trainu, a 37 u testu.** Ako joj je AP oko 0, mAP50 ne može preći 88,9%. Zato uz zvanični mAP dajemo i dodatni, bez ove klase.
+- **Test ima 8 od 10 klasa.** Nedostaju `weapon` i `military_warship`, pa se mAP računa na 8 klasa.
+- **Rovovi i civili se ne prijavljuju.** Izostanak detekcije ne znači da ih na slici nema. Rezultat na 10 klasa nije uporediv s rezultatom na svih 12.
 - **`military_warship` nema ni u val ni u testu.** Mjeri se samo na izdvojenom skupu, koji nije dio zvaničnog rezultata.
 - **Dio val i test slika ima neoznačene objekte,** pa se ispravne detekcije mogu računati kao greške.
 - **Val i test dijele neke iste slike.** To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
