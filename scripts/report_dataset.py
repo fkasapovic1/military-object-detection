@@ -1,6 +1,8 @@
 """Create charts and docs/DATASET.md from the summary written by prepare_dataset.py."""
 
+import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -91,6 +93,22 @@ def sizes(split):
     return [f"{100 * b / sum(bins):.0f}%" for b in bins]
 
 
+def read_csv(name):
+    with open(OUT / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def unlabelled(split):
+    """Number and share of images without any box."""
+    files = list((ROOT / "data/military10" / split / "labels").glob("*.txt"))
+    empty = sum(not f.read_text().strip() for f in files)
+    return f"{empty} od {len(files)} {split} slika ({percent(empty, len(files))})"
+
+
+def percent(part, whole):
+    return f"{100 * part / whole:.1f}%".replace(".", ",")
+
+
 def main():
     s = json.loads((OUT / "summary.json").read_text())
     classes, images, p = s["classes"], s["images"], s["parameters"]
@@ -109,6 +127,11 @@ def main():
     size_rows = "\n".join(f"| {n} | " + " | ".join(sizes(n)) + " |" for n in ("train", "val", "test"))
     dropped = "\n".join(f"| {n} | {c['train']} | {c['val']} | {c['test']} |" for n, c in s["dropped_classes"].items())
     in_test = [n for n in order if classes["test"][n]["objects"]]
+    objects = {n: classes["train_after"][n]["objects"] for n in order}
+    top, low = order[0], order[-1]
+    few = [n for n in order if 0 < classes["test"][n]["images"] < 50]
+    shared = sum(r["split"] == "test" and r["issue"].startswith("exact_copy_of_val") for r in read_csv("val_test_issues.csv"))
+    seen = Counter(r["content"] for r in read_csv("empty_val_review.csv"))
     text = f"""# Podaci
 
 <!-- Generisano skriptom scripts/report_dataset.py. Ne mijenjati ručno. -->
@@ -189,9 +212,11 @@ Slike su kopirane bajt po bajt. U oznakama su samo izostavljene dvije klase i pr
 
 - **Test ima {len(in_test)} od {len(order)} klasa.** Nedostaju `weapon` i `military_warship`, pa se mAP računa na {len(in_test)} klasa.
 - **Rovovi i civili se ne prijavljuju.** Izostanak detekcije ne znači da ih na slici nema. Rezultat na 10 klasa nije uporediv s rezultatom na svih 12.
-- **`military_warship` nema ni u val ni u testu.** Mjeri se samo na izdvojenom skupu, koji nije dio zvaničnog rezultata.
-- **Dio val i test slika ima neoznačene objekte,** pa se ispravne detekcije mogu računati kao greške.
-- **Val i test dijele neke iste slike.** To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
+- **`military_warship` nema oznaka ni u val ni u testu.** Mjeri se samo na izdvojenom skupu od {images['warship_holdout']} slika, koji nije dio zvaničnog rezultata.
+- **Dio slika nema nijednu oznaku:** {unlabelled('val')} i {unlabelled('test')}. Od {sum(seen.values())} nasumično izabranih takvih val slika {seen['ship']} prikazuje brod, {seen['camouflage_soldier']} kamuflirane vojnike, a za {seen['unclear']} nije jasno ima li objekta ([`empty_val_review.csv`](../reports/data/empty_val_review.csv), pregled Harisa Silajdžića uz pomoć AI alata). Brodovi dakle postoje u val, ali nisu označeni. Klasa bez oznaka ne ulazi u mAP, ali se tačno pronađen brod u matrici konfuzije vidi kao greška.
+- **Klase su neravnomjerne.** `{top}` čini {percent(objects[top], sum(objects.values()))} objekata u trainu i ima ih {objects[top] / objects[low]:.0f} puta više nego `{low}`.
+- **Neke klase imaju malo test slika:** {', '.join(f"`{n}` {classes['test'][n]['images']}" for n in few)}. Njihov AP zato može znatno varirati zbog samo nekoliko slika.
+- **Val i test dijele {shared} istih slika** ({percent(shared, images['test'])} testa). To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
 - **Rotirane verzije iste fotografije** ova provjera ne otkriva pouzdano, pa dio curenja može ostati.
 """
     (ROOT / "docs/DATASET.md").write_text(text)
