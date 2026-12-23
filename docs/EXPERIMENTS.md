@@ -82,6 +82,10 @@ Prosjek obuhvata 9 klasa, jer validacija nema oznaka brodova. Brodovi su mjereni
 
 Detaljan pregled pojedinačnih grešaka je u [ERRORS.md](ERRORS.md).
 
+### Izlazna grana
+
+YOLO26 ima granu s NMS-om i granu bez njega. S istim težinama na validaciji, grana s NMS-om ima mAP50-95 50,4, a druga 49,5, pa koristimo prvu. Tabela i objašnjenje su u [ARCHITECTURE.md](ARCHITECTURE.md#dvije-izlazne-grane).
+
 ### Ograničenja
 
 - Epoha i prag su birani na validaciji, pa su ovi brojevi vjerovatno blago optimistični. Nezavisna ocjena je test skup.
