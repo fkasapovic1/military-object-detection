@@ -4,7 +4,7 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 > Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
 
-**Status:** podaci su pripremljeni, treniranje i aplikacija su u izradi. Rezultati će biti dodani nakon evaluacije.
+**Status:** model je istreniran i na validaciji ima **mAP50 74,4%** i **mAP50-95 50,4%** ([detalji](docs/EXPERIMENTS.md#rezultat-glavnog-treninga-23122026)). Aplikacija radi na telefonu. Završna evaluacija na testu još nije urađena.
 
 ## Pokretanje
 
@@ -29,6 +29,7 @@ Evaluacija (prag vjerovatnoće se bira na validaciji, a test se pokreće jednom,
 ```bash
 python scripts/evaluate.py main --split val
 python scripts/evaluate.py main --split warship
+python scripts/report_training.py main   # grafikoni treninga
 python scripts/evaluate.py main --split test --final
 ```
 
