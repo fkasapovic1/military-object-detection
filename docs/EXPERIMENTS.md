@@ -112,7 +112,7 @@ Konačni model je izvezen u LiteRT u dvije varijante, FP32 i INT8, i s tri veli�
 - **FP32 ne gubi tačnost** ni na jednoj veličini ulaza.
 - **INT8 gubi oko 0,6 poena** mAP50-95, a fajl je skoro četiri puta manji. Na 640 px najviše gubi `military_artillery` (2,2 poena).
 - **Manji ulaz košta više nego INT8.** Od 640 na 416 px mAP50-95 pada za 3,1 poena, a najviše gube `military_aircraft` (6,0), `military_vehicle` (4,9) i `military_truck` (4,8).
-- **Konačna varijanta se bira nakon mjerenja brzine na telefonu** (T20). Ovdje je mjerena samo tačnost.
+- **Ovdje je mjerena samo tačnost.** Varijanta za aplikaciju je izabrana nakon [mjerenja brzine](#brzina-uživo-na-telefonu).
 
 INT8 je kalibrisan na 300 nasumičnih slika iz traina (seed 42). Validacija i test nisu korišteni za kalibraciju. Izlazni dio modela ostaje u FP32, što je podrazumijevano ponašanje Ultralyticsa.
 
@@ -149,9 +149,33 @@ Isti LiteRT modeli pokrenuti su u aplikaciji na Galaxy A54 (GPU) i u Pythonu (CP
 
 - **Sve tri FP32 varijante nalaze iste objekte** kao Python. Male razlike boxova dolaze od drugačijeg smanjivanja slike i računanja na GPU-u.
 - **INT8 na ovom telefonu nije brži**, a više odstupa.
-- **Izabran je FP32 na 512 px:** oko 40 ms brži od 640 px, uz 1,4 poena manji mAP50-95. Izbor se potvrđuje mjerenjem uživo (T20).
+- **Izabran je FP32 na 512 px:** oko 40 ms brži od 640 px, uz 1,4 poena manji mAP50-95. Izbor je potvrđen [mjerenjem uživo](#brzina-uživo-na-telefonu).
 
 Vremena su iz debug verzije na 40 obrada po modelu i ne uključuju kameru. Broj objekata nije mjera tačnosti, nego samo slaganja.
+
+### Brzina uživo na telefonu
+
+Mjereno 23.12.2026. na Galaxy A54 (SM-A546B, Android 14), GPU, release verzija aplikacije. Telefon je stajao mirno, priključen na punjač (20% baterije), a kamera je gledala istu sliku s četiri vojnika na ekranu laptopa. Svaka varijanta je mjerena tri puta po 8 sekundi, nakon 3 sekunde zagrijavanja, a redoslijed se mijenjao.
+
+| Ulaz | Model | Praćenje | FPS | FPS po mjerenjima | Obrada, medijan (ms) | Obrada, p95 (ms) |
+|---:|---|---|---:|---|---:|---:|
+| 416 | FP32 | da | 11,1 | 11,9 / 11,1 / 11,1 | 86,2 | 90,5 |
+| 512 | FP32 | ne | 9,6 | 11,0 / 9,3 / 9,6 | 104,6 | 109,8 |
+| **512** | **FP32** | **da** | **9,2** | 10,1 / 9,2 / 9,1 | 105,8 | 112,0 |
+| 512 | INT8 | ne | 7,6 | 7,6 / 9,0 / 7,5 | 132,4 | 138,6 |
+| 512 | INT8 | da | 7,2 | 8,7 / 7,2 / 7,2 | 133,6 | 137,9 |
+| 640 | FP32 | da | 5,9 | 5,9 / 5,9 / 6,7 | 171,1 | 177,6 |
+
+FPS i vremena su medijan tri mjerenja. Obrada obuhvata pripremu slike, model i praćenje, bez snimanja i prikaza. p95 znači da je 95% slika obrađeno za to vrijeme ili brže.
+
+![Brzina uživo](../reports/android/speed.png)
+
+- **Aplikacija ostaje na 512 px FP32**, s oko 9 FPS i praćenjem. Ulaz 640 px daje 1,4 poena veći mAP50-95, ali samo 5,9 FPS. Ulaz 416 px dodaje oko 2 FPS, a gubi 1,7 poena.
+- **INT8 je na GPU-u ovog telefona sporiji** od FP32 (oko 134 prema 106 ms). Prednost mu je samo manji fajl.
+- **Praćenje skoro ništa ne košta:** oko 0,2 ms po slici. Razlika u FPS-u sa i bez praćenja je manja od razlike između mjerenja.
+- **Toplota usporava telefon.** Baterija se zagrijala s 32,6 na 33,8 °C, a Android je prijavio blago do umjereno zagrijavanje. 512 FP32 s praćenjem je pao s 10,1 na 9,1 FPS.
+
+**Ograničenja:** jedan telefon, jedna scena i kratka mjerenja, pa dugotrajan rad nije provjeren. Vremena su veća nego u poređenju s Pythonom iznad jer ovdje istovremeno rade kamera i prikaz. Broj nađenih objekata u ovoj sceni nije mjera tačnosti.
 
 ## Test nastavka treninga
 
