@@ -1,0 +1,87 @@
+{
+  "run": "main",
+  "threshold": 0.4535,
+  "objects": 5077,
+  "correct": 3911,
+  "errors": {
+    "background": 594,
+    "location": 107,
+    "missed": 866,
+    "class": 193,
+    "duplicate": 19
+  },
+  "missed_by_size": {
+    "small": {
+      "objects": 657,
+      "missed": 224
+    },
+    "medium": {
+      "objects": 1545,
+      "missed": 326
+    },
+    "large": {
+      "objects": 2875,
+      "missed": 316
+    }
+  },
+  "details": {
+    "background": {
+      "military_warship": 282,
+      "military_tank": 113,
+      "soldier": 68,
+      "weapon": 45,
+      "camouflage_soldier": 23,
+      "military_truck": 22,
+      "military_aircraft": 18,
+      "military_vehicle": 12,
+      "civilian_vehicle": 10,
+      "military_artillery": 1
+    },
+    "location": {
+      "military_tank": 38,
+      "camouflage_soldier": 23,
+      "soldier": 15,
+      "weapon": 13,
+      "military_aircraft": 11,
+      "military_vehicle": 4,
+      "military_artillery": 2,
+      "military_truck": 1
+    },
+    "missed": {
+      "soldier": 214,
+      "military_tank": 167,
+      "camouflage_soldier": 126,
+      "military_aircraft": 124,
+      "weapon": 111,
+      "military_vehicle": 43,
+      "military_truck": 35,
+      "civilian_vehicle": 24,
+      "military_artillery": 22
+    },
+    "class": {
+      "military_vehicle -> military_tank": 99,
+      "camouflage_soldier -> soldier": 27,
+      "military_artillery -> military_tank": 18,
+      "military_vehicle -> military_truck": 13,
+      "military_tank -> military_vehicle": 11,
+      "military_truck -> military_vehicle": 6,
+      "military_truck -> military_tank": 5,
+      "military_tank -> military_artillery": 3,
+      "soldier -> weapon": 2,
+      "military_tank -> military_truck": 2,
+      "military_truck -> military_artillery": 2,
+      "soldier -> camouflage_soldier": 1,
+      "weapon -> military_tank": 1,
+      "military_vehicle -> military_artillery": 1,
+      "military_artillery -> military_truck": 1,
+      "military_artillery -> military_aircraft": 1
+    },
+    "duplicate": {
+      "military_tank": 6,
+      "soldier": 4,
+      "military_vehicle": 4,
+      "military_artillery": 4,
+      "weapon": 1
+    }
+  }
+}

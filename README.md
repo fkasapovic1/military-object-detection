@@ -43,7 +43,7 @@ python scripts/evaluate.py main --split test --final
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Plan](docs/PLAN.md), [eksperimenti](docs/EXPERIMENTS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Plan](docs/PLAN.md), [eksperimenti](docs/EXPERIMENTS.md), [analiza grešaka](docs/ERRORS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca
