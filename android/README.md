@@ -39,12 +39,13 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 | `Assignment.kt` | Najbolje uparivanje objekata i detekcija (mađarski algoritam) |
 | `OverlayView.kt` | Crtanje boxova, ID-a, klase i vjerovatnoće |
 | `FrameRate.kt` | Broj slika u sekundi |
+| `SpeedProbe.kt` | Izbor modela i vremena obrade za test brzine |
 
 Aplikacija nema dozvolu za internet, pa slike ne napuštaju telefon.
 
 ## Prva proba na Galaxy A54
 
-Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telefon je bio na punjaču s oko 10% baterije. Vrijednosti su približne, a detaljno mjerenje je poseban zadatak (T20).
+Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telefon je bio na punjaču s oko 10% baterije. Vrijednosti su približne, a detaljno mjerenje je [niže](#mjerenje-brzine).
 
 | Verzija | FPS | Obrada slike |
 |---|---:|---:|
@@ -64,9 +65,9 @@ Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telef
 
 ```bash
 python scripts/check_android.py prepare
-cd android && ./gradlew assembleDebug assembleDebugAndroidTest
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+cd android && ./gradlew assembleRelease assembleReleaseAndroidTest
+adb install -r app/build/outputs/apk/release/app-release.apk
+adb install -r app/build/outputs/apk/androidTest/release/app-release-androidTest.apk
 CHECK=/sdcard/Android/data/ba.unsa.etf.detection/files/check
 adb shell mkdir -p $CHECK
 adb push ../runs/android_check/*.jpg ../runs/android_check/*.tflite $CHECK/
@@ -75,7 +76,19 @@ adb pull $CHECK/results.json ../runs/android_check/
 cd .. && python scripts/check_android.py compare
 ```
 
-Aplikacija koristi FP32 model s ulazom 512 x 512. Pri kratkoj provjeri uživo radila je na oko 10 FPS (95 ms po slici). Rezultati su u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#model-u-aplikaciji).
+Aplikacija koristi FP32 model s ulazom 512 x 512. Rezultati poređenja su u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#model-u-aplikaciji).
+
+## Mjerenje brzine
+
+`SpeedTest` mjeri aplikaciju uživo s kamerom. Nakon instalacije i kopiranja modela kao iznad, usmjerite telefon na scenu i ne pomjerajte ga oko 5 minuta. Test radi na samom telefonu, pa se kabl može isključiti:
+
+```bash
+scripts/measure_speed.sh start
+scripts/measure_speed.sh fetch
+python scripts/report_speed.py
+```
+
+Na Galaxy A54 aplikacija radi na **oko 9 FPS** (medijan obrade 106 ms, p95 112 ms). Poređenje varijanti je u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#brzina-uživo-na-telefonu).
 
 ## Praćenje
 
