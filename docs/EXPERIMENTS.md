@@ -118,6 +118,39 @@ INT8 je kalibrisan na 300 nasumičnih slika iz traina (seed 42). Validacija i te
 
 PyTorch fajl je manji od FP32 fajla jer težine čuva u 16 bita. Ultralytics 8.4.252 ne izvozi FP16 za LiteRT, pa se porede FP32 i INT8.
 
+## Model u aplikaciji
+
+### Uklanjanje duplih boxova
+
+Na slikama s malim vojnicima model ponekad daje dva boxa za istog vojnika, što smeta praćenju. Zato je na validaciji (512 px, prag 0,25) provjereno pri kojem preklapanju (IoU) se slabiji box briše:
+
+| Granica IoU | mAP50-95 | mAP50 | Precision | Recall |
+|---:|---:|---:|---:|---:|
+| 0,7 | 47,7 | 71,8 | 70,5 | 69,2 |
+| **0,6** | **47,7** | **72,2** | **71,9** | **69,2** |
+| 0,5 | 47,4 | 72,1 | 72,4 | 69,2 |
+
+Aplikacija koristi 0,6. Tabele iznad u ovom dokumentu mjerene su s podrazumijevanih 0,7.
+
+### Poređenje telefona i Pythona
+
+Isti LiteRT modeli pokrenuti su u aplikaciji na Galaxy A54 (GPU) i u Pythonu (CPU), na 10 slika iz validacije sa svih 9 označenih klasa. Porede se detekcije s vjerovatnoćom od najmanje 25%, a isti objekat znači ista klasa i IoU od najmanje 0,5:
+
+| Model | Isti objekti | Samo Python | Samo telefon | Prosječni IoU | Najveća razlika vjerovatnoće | Obrada, medijan (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| 640 FP32 | 41 | 0 | 0 | 0,976 | 0,026 | 115 |
+| 640 INT8 | 38 | 0 | 1 | 0,942 | 0,091 | 130 |
+| **512 FP32** | **32** | **0** | **0** | **0,982** | **0,040** | **73** |
+| 512 INT8 | 37 | 1 | 1 | 0,924 | 0,224 | 75 |
+| 416 FP32 | 28 | 0 | 0 | 0,982 | 0,011 | 61 |
+| 416 INT8 | 26 | 0 | 0 | 0,958 | 0,124 | 66 |
+
+- **Sve tri FP32 varijante nalaze iste objekte** kao Python. Male razlike boxova dolaze od drugačijeg smanjivanja slike i računanja na GPU-u.
+- **INT8 na ovom telefonu nije brži**, a više odstupa.
+- **Izabran je FP32 na 512 px:** oko 40 ms brži od 640 px, uz 1,4 poena manji mAP50-95. Izbor se potvrđuje mjerenjem uživo (T20).
+
+Vremena su iz debug verzije na 40 obrada po modelu i ne uključuju kameru. Broj objekata nije mjera tačnosti, nego samo slaganja.
+
 ## Test nastavka treninga
 
 Kratki trening od 4 epohe je namjerno prekinut poslije druge i nastavljen iz `last.pt`. Nastavljen je od treće epohe, a raniji zapisi su ostali sačuvani.
