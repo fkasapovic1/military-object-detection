@@ -39,6 +39,17 @@ class YoloDecoderTest {
     }
 
     @Test
+    fun keepsNeighboursButMergesDuplicates() {
+        // Shifting a 0.4 wide box by 0.08 gives IoU 0.67, by 0.12 gives 0.54.
+        fun pair(shift: Float) = decode(
+            floatArrayOf(0.4f, 0.5f, 0.4f, 0.4f, 0.8f, 0f),
+            floatArrayOf(0.4f + shift, 0.5f, 0.4f, 0.4f, 0.6f, 0f),
+        ).size
+        assertEquals(1, pair(0.08f))
+        assertEquals(2, pair(0.12f))
+    }
+
+    @Test
     fun removesPaddingOfWideImage() {
         // A 200 x 100 image fills the middle half of the square input.
         val found = decode(
