@@ -13,6 +13,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources {
         noCompress += "tflite" // the model is memory-mapped
@@ -36,4 +37,6 @@ dependencies {
     implementation(libs.litert.api)
     implementation(libs.litert.gpu)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }
