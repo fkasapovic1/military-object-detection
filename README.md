@@ -4,7 +4,7 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 > Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
 
-**Status:** model je istreniran i na validaciji ima **mAP50 74,4%** i **mAP50-95 50,4%** ([detalji](docs/EXPERIMENTS.md#rezultat-glavnog-treninga-23122026)). Aplikacija radi na telefonu. Završna evaluacija na testu još nije urađena.
+**Status:** model je istreniran i na validaciji ima **mAP50 74,4%** i **mAP50-95 50,4%** ([detalji](docs/EXPERIMENTS.md#rezultat-glavnog-treninga-23122026)). Aplikacija na Galaxy A54 radi na [oko 9 FPS](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu). Završna evaluacija na testu još nije urađena.
 
 ## Pokretanje
 

@@ -25,5 +25,5 @@ Detalji su u [TICKETS.md](TICKETS.md).
 | T17 | Skripta za evaluaciju | Adnan | eval | P0 | 2026-12-23 12:00 | #17 | završeno |
 | T18 | Izvoz FP32 i INT8 | Adnan | eval | P0 | 2026-12-23 20:00 | #18 | završeno |
 | T19 | Praćenje objekata | Adnan | android | P0 | 2026-12-23 18:00 | #19 | završeno |
-| T20 | Mjerenje na A54 | Adnan | eval | P0 | 2026-12-24 16:00 | #20 | za uraditi |
+| T20 | Mjerenje na A54 | Adnan | eval | P0 | 2026-12-24 16:00 | #20 | završeno |
 | T21 | Završna evaluacija i grafikoni | Adnan | eval | P0 | 2026-12-24 14:00 | #21 | za uraditi |
