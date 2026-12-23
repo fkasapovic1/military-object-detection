@@ -45,6 +45,8 @@ Početni parametri su u [`configs/train.yaml`](../configs/train.yaml).
 
 ## Arhitektura
 
+Mreža, funkcija greške i trening su detaljno opisani u [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ```mermaid
 flowchart LR
   A[Original, samo čitanje] --> B[prepare_dataset.py]
