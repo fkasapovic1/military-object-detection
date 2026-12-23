@@ -80,6 +80,8 @@ Prosjek obuhvata 9 klasa, jer validacija nema oznaka brodova. Brodovi su mjereni
 
 ![Greška tokom treninga](../reports/training/loss.png)
 
+Detaljan pregled pojedinačnih grešaka je u [ERRORS.md](ERRORS.md).
+
 ### Ograničenja
 
 - Epoha i prag su birani na validaciji, pa su ovi brojevi vjerovatno blago optimistični. Nezavisna ocjena je test skup.
