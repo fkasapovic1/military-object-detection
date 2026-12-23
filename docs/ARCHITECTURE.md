@@ -66,7 +66,7 @@ Uporedili smo ih na validaciji s istim težinama, **bez dodatnog treninga** (`py
 | **One-to-many + NMS (koristimo)** | **50,4** | **74,4** | **81,2** | 67,1 | 0,453 |
 | One-to-one, bez NMS-a | 49,5 | 73,4 | 77,3 | **68,3** | 0,329 |
 
-Zadržali smo **one-to-many**, jer ima 0,9 poena veći mAP50-95, a nijedna klasa nije bolja s drugom granom. Najveće razlike su kod `military_truck` i `civilian_vehicle` (po 2,5 poena). Cijena je NMS, koji u aplikaciji radi naš `YoloDecoder.kt`. Brzinu druge grane na telefonu nismo mjerili.
+Zadržali smo **one-to-many**, jer ima 0,9 poena veći mAP50-95, a nijedna klasa nije primjetno bolja s drugom granom (`camouflage_soldier` je izjednačen). Najveće razlike su kod `military_truck` i `civilian_vehicle` (po 2,5 poena). Cijena je NMS, koji u aplikaciji radi naš `YoloDecoder.kt`. Brzinu druge grane na telefonu nismo mjerili.
 
 ## Kako mreža uči
 
