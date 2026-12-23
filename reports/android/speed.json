@@ -1,0 +1,266 @@
+[
+  {
+    "imgsz": 416,
+    "precision": "fp32",
+    "tracking": true,
+    "fps": 11.11,
+    "median_ms": 86.18,
+    "p95_ms": 90.52,
+    "track_ms": 0.17,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 95,
+        "fps": 11.91,
+        "median_ms": 84.12,
+        "p95_ms": 90.52,
+        "track_ms": 0.17,
+        "objects": 1.0,
+        "battery_celsius": 32.7,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 89,
+        "fps": 11.07,
+        "median_ms": 86.68,
+        "p95_ms": 91.84,
+        "track_ms": 0.22,
+        "objects": 1.0,
+        "battery_celsius": 32.8,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 89,
+        "fps": 11.11,
+        "median_ms": 86.18,
+        "p95_ms": 89.85,
+        "track_ms": 0.17,
+        "objects": 1.0,
+        "battery_celsius": 33.4,
+        "thermal_status": 1
+      }
+    ]
+  },
+  {
+    "imgsz": 512,
+    "precision": "fp32",
+    "tracking": false,
+    "fps": 9.56,
+    "median_ms": 104.62,
+    "p95_ms": 109.84,
+    "track_ms": 0.01,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 88,
+        "fps": 10.98,
+        "median_ms": 88.55,
+        "p95_ms": 94.65,
+        "track_ms": 0.0,
+        "objects": 4.0,
+        "battery_celsius": 32.6,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 75,
+        "fps": 9.31,
+        "median_ms": 105.89,
+        "p95_ms": 110.91,
+        "track_ms": 0.01,
+        "objects": 3.0,
+        "battery_celsius": 33.1,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 77,
+        "fps": 9.56,
+        "median_ms": 104.62,
+        "p95_ms": 109.84,
+        "track_ms": 0.01,
+        "objects": 4.0,
+        "battery_celsius": 33.5,
+        "thermal_status": 1
+      }
+    ]
+  },
+  {
+    "imgsz": 512,
+    "precision": "fp32",
+    "tracking": true,
+    "fps": 9.22,
+    "median_ms": 105.82,
+    "p95_ms": 111.98,
+    "track_ms": 0.24,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 81,
+        "fps": 10.14,
+        "median_ms": 94.88,
+        "p95_ms": 113.58,
+        "track_ms": 0.14,
+        "objects": 3.0,
+        "battery_celsius": 32.6,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 74,
+        "fps": 9.22,
+        "median_ms": 105.82,
+        "p95_ms": 110.91,
+        "track_ms": 0.24,
+        "objects": 2.0,
+        "battery_celsius": 33.2,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 73,
+        "fps": 9.13,
+        "median_ms": 106.72,
+        "p95_ms": 111.98,
+        "track_ms": 0.3,
+        "objects": 3.0,
+        "battery_celsius": 33.4,
+        "thermal_status": 1
+      }
+    ]
+  },
+  {
+    "imgsz": 512,
+    "precision": "int8",
+    "tracking": false,
+    "fps": 7.6,
+    "median_ms": 132.36,
+    "p95_ms": 138.64,
+    "track_ms": 0.01,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 60,
+        "fps": 7.6,
+        "median_ms": 132.36,
+        "p95_ms": 138.64,
+        "track_ms": 0.01,
+        "objects": 3.0,
+        "battery_celsius": 32.6,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 73,
+        "fps": 8.98,
+        "median_ms": 107.8,
+        "p95_ms": 115.33,
+        "track_ms": 0.0,
+        "objects": 2.0,
+        "battery_celsius": 32.9,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 60,
+        "fps": 7.47,
+        "median_ms": 132.97,
+        "p95_ms": 141.74,
+        "track_ms": 0.01,
+        "objects": 2.0,
+        "battery_celsius": 33.8,
+        "thermal_status": 2
+      }
+    ]
+  },
+  {
+    "imgsz": 512,
+    "precision": "int8",
+    "tracking": true,
+    "fps": 7.24,
+    "median_ms": 133.6,
+    "p95_ms": 137.91,
+    "track_ms": 0.24,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 70,
+        "fps": 8.69,
+        "median_ms": 108.16,
+        "p95_ms": 137.61,
+        "track_ms": 0.23,
+        "objects": 3.0,
+        "battery_celsius": 32.6,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 58,
+        "fps": 7.24,
+        "median_ms": 134.69,
+        "p95_ms": 139.24,
+        "track_ms": 0.24,
+        "objects": 2.0,
+        "battery_celsius": 33,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 58,
+        "fps": 7.23,
+        "median_ms": 133.6,
+        "p95_ms": 137.91,
+        "track_ms": 0.29,
+        "objects": 2.0,
+        "battery_celsius": 33.3,
+        "thermal_status": 1
+      }
+    ]
+  },
+  {
+    "imgsz": 640,
+    "precision": "fp32",
+    "tracking": true,
+    "fps": 5.94,
+    "median_ms": 171.14,
+    "p95_ms": 177.55,
+    "track_ms": 0.25,
+    "rounds": [
+      {
+        "round": 1,
+        "frames": 47,
+        "fps": 5.91,
+        "median_ms": 171.14,
+        "p95_ms": 177.55,
+        "track_ms": 0.25,
+        "objects": 3.0,
+        "battery_celsius": 32.7,
+        "thermal_status": 0
+      },
+      {
+        "round": 2,
+        "frames": 47,
+        "fps": 5.94,
+        "median_ms": 171.6,
+        "p95_ms": 177.93,
+        "track_ms": 0.32,
+        "objects": 4.0,
+        "battery_celsius": 32.8,
+        "thermal_status": 1
+      },
+      {
+        "round": 3,
+        "frames": 53,
+        "fps": 6.65,
+        "median_ms": 139.17,
+        "p95_ms": 173.27,
+        "track_ms": 0.15,
+        "objects": 3.0,
+        "battery_celsius": 33.6,
+        "thermal_status": 2
+      }
+    ]
+  }
+]
