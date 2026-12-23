@@ -42,6 +42,53 @@ Pilot model je iskorišten i za traženje pogrešnih oznaka u trainu (`scripts/a
 
 Epoha je trajala od 12 do 16 minuta, pa 75 epoha znači približno 16 do 20 sati.
 
+## Rezultat glavnog treninga (23.12.2026)
+
+Trening je sam stao poslije **epohe 69**, jer 20 epoha nije bilo napretka. Konačni model je iz **epohe 49**. Trajao je 17,4 h, uključujući dvije duže epohe (34. i 41.) dok je laptop mirovao. Proces nije prekinut, pa nastavak iz `last.pt` nije bio potreban.
+
+![Tačnost tokom treninga](../reports/training/accuracy.png)
+
+Mjereno skriptom `evaluate.py` na validaciji, s pragom vjerovatnoće **0,453** (najveći prosječni F1 na validaciji):
+
+| mAP50-95 | mAP50 | Precision | Recall |
+|---:|---:|---:|---:|
+| **50,4** | **74,4** | 81,2 | 67,1 |
+
+| Klasa | AP50-95 | AP50 | Precision | Recall |
+|---|---:|---:|---:|---:|
+| military_aircraft | 77,2 | 94,4 | 96,3 | 89,2 |
+| military_tank | 60,8 | 88,1 | 84,7 | 88,1 |
+| military_artillery | 50,4 | 73,1 | 80,6 | 59,8 |
+| weapon | 50,2 | 69,1 | 80,6 | 62,3 |
+| military_truck | 48,2 | 72,2 | 73,0 | 68,9 |
+| soldier | 47,7 | 77,8 | 83,7 | 68,9 |
+| camouflage_soldier | 44,6 | 81,9 | 85,8 | 71,0 |
+| military_vehicle | 42,9 | 57,4 | 82,3 | 45,3 |
+| civilian_vehicle | 31,6 | 56,0 | 63,5 | 50,0 |
+| military_warship (poseban skup) | 75,7 | 95,9 | 95,9 | 89,7 |
+
+Prosjek obuhvata 9 klasa, jer validacija nema oznaka brodova. Brodovi su mjereni na posebnom skupu izdvojenom iz traina i ne ulaze u prosjek.
+
+![Tačnost po klasi](../reports/training/ap_per_class.png)
+
+### Šta vidimo
+
+- **Vozila se miješaju s tenkovima.** Od 307 vojnih vozila model je 134 prepoznao tačno, a 100 je nazvao tenkom. Isto se desilo s 20 od 117 artiljerijskih oruđa.
+- **Najčešća greška je propušten objekat**, posebno kod oružja (134 od 358) i vojnika (222 od 745).
+- **Model bi teško napredovao dužim treningom.** Greška klase na trainu stalno pada, a na validaciji od 30. epohe blago raste. To je znak prenaučenosti.
+- **297 detekcija broda na validaciji** računa se kao greška u matrici zabune. Dio tih slika zaista prikazuje brodove bez oznake (pregled praznih slika našao je 31 takvu), pa broj ne pokazuje stvarnu grešku modela.
+
+![Greška tokom treninga](../reports/training/loss.png)
+
+### Ograničenja
+
+- Epoha i prag su birani na validaciji, pa su ovi brojevi vjerovatno blago optimistični. Nezavisna ocjena je test skup.
+- `civilian_vehicle` ima samo 42 objekta u validaciji, pa je njegov rezultat nepouzdan.
+- Skup brodova potiče iz istog izvora kao train, pa može biti lakši od novih snimaka.
+- Trening je urađen jednom, s jednim seedom.
+
+Grafikoni se ponavljaju s `python scripts/report_training.py main`.
+
 ## Izvoz za telefon
 
 Probni model je uspješno izvezen u LiteRT (FP32, 36,4 MB). Na 5 validacijskih slika dao je iste klase i vjerovatnoće (na dvije decimale) kao PyTorch model.
