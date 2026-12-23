@@ -6,12 +6,15 @@ Kotlin i CameraX, od Androida 8.0 (API 26). Ciljni telefon je Galaxy A54.
 
 ## Model
 
-Model nije u repozitoriju. Skripta ga izvozi u LiteRT (FP32) i kopira u aplikaciju zajedno s nazivima klasa:
+Model nije u repozitoriju. Skripta ga izvozi u LiteRT i kopira u aplikaciju zajedno s nazivima klasa:
 
 ```bash
 python scripts/export_android.py yolo26n.pt                  # gotov COCO model, za probu aplikacije
-python scripts/export_android.py runs/main/weights/best.pt   # naš model
+python scripts/export_android.py runs/main/weights/best.pt   # naš model, FP32, 640 px
+python scripts/export_android.py runs/main/weights/best.pt --imgsz 512 --int8
 ```
+
+Izvoz traži dodatne pakete, najbolje u posebnom okruženju: `pip install -r requirements-export.txt`. Aplikacija sama čita veličinu ulaza iz modela. Poređenje tačnosti varijanti je u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#izvoz-za-telefon).
 
 ## Pokretanje
 

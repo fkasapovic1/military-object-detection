@@ -30,6 +30,7 @@ Evaluacija (prag vjerovatnoće se bira na validaciji, a test se pokreće jednom,
 python scripts/evaluate.py main --split val
 python scripts/evaluate.py main --split warship
 python scripts/report_training.py main   # grafikoni treninga
+python scripts/compare_exports.py --size 640 --variant int8   # tačnost izvezenog modela
 python scripts/evaluate.py main --split test --final
 ```
 
