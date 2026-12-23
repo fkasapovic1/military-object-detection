@@ -15,6 +15,13 @@ android {
         versionName = "0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    buildTypes {
+        release {
+            // The debug key is enough for installing on our own phone; the app is not published.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+    testBuildType = "release" // debug builds run slower, so they are not used for measuring
     androidResources {
         noCompress += "tflite" // the model is memory-mapped
     }
