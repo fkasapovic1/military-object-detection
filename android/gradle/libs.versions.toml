@@ -6,6 +6,7 @@ activity = "1.10.1"
 core = "1.16.0"
 litert = "2.5.0"
 junit = "4.13.2"
+testRunner = "1.6.2"
 
 [libraries]
 androidx-core = { module = "androidx.core:core-ktx", version.ref = "core" }
@@ -16,6 +17,7 @@ camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
 litert-api = { module = "com.google.ai.edge.litert:litert-api", version.ref = "litert" }
 litert-gpu = { module = "com.google.ai.edge.litert:litert-gpu", version.ref = "litert" }
 junit = { module = "junit:junit", version.ref = "junit" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

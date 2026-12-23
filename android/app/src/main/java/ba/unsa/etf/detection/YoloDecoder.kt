@@ -10,7 +10,7 @@ class YoloDecoder(
     private val classCount: Int,
     private val candidateCount: Int,
     private val minScore: Float = 0.1f, // low, because the tracker also uses uncertain detections
-    private val maxIou: Float = 0.7f,
+    private val maxIou: Float = 0.6f, // chosen on validation, see docs/EXPERIMENTS.md
     private val maxResults: Int = 100,
 ) {
     fun decode(output: FloatArray, letterbox: Letterbox): List<Detection> {

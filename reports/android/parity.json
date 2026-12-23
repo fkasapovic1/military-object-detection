@@ -1,0 +1,88 @@
+{
+  "image_names": [
+    "003892.jpg",
+    "005418.jpg",
+    "005441.jpg",
+    "008527.jpg",
+    "008533.jpg",
+    "011291.jpg",
+    "011395.jpg",
+    "011454.jpg",
+    "011529.jpg",
+    "023274.jpg"
+  ],
+  "models": {
+    "best_416_fp32": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 28,
+      "only_python": 0,
+      "only_phone": 0,
+      "mean_iou": 0.982,
+      "min_iou": 0.885,
+      "max_score_difference": 0.011,
+      "median_ms": 61.4,
+      "p95_ms": 63.1
+    },
+    "best_416_int8": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 26,
+      "only_python": 0,
+      "only_phone": 0,
+      "mean_iou": 0.958,
+      "min_iou": 0.866,
+      "max_score_difference": 0.124,
+      "median_ms": 65.8,
+      "p95_ms": 78.7
+    },
+    "best_512_fp32": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 32,
+      "only_python": 0,
+      "only_phone": 0,
+      "mean_iou": 0.982,
+      "min_iou": 0.894,
+      "max_score_difference": 0.04,
+      "median_ms": 73.3,
+      "p95_ms": 83.9
+    },
+    "best_512_int8": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 37,
+      "only_python": 1,
+      "only_phone": 1,
+      "mean_iou": 0.924,
+      "min_iou": 0.512,
+      "max_score_difference": 0.224,
+      "median_ms": 74.6,
+      "p95_ms": 92.9
+    },
+    "best_640_fp32": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 41,
+      "only_python": 0,
+      "only_phone": 0,
+      "mean_iou": 0.976,
+      "min_iou": 0.896,
+      "max_score_difference": 0.026,
+      "median_ms": 115.1,
+      "p95_ms": 129.5
+    },
+    "best_640_int8": {
+      "accelerator": "GPU",
+      "images": 10,
+      "same_objects": 38,
+      "only_python": 0,
+      "only_phone": 1,
+      "mean_iou": 0.942,
+      "min_iou": 0.821,
+      "max_score_difference": 0.091,
+      "median_ms": 130.4,
+      "p95_ms": 133.2
+    }
+  }
+}
