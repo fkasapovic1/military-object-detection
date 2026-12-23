@@ -109,7 +109,7 @@ Konačni model je izvezen u LiteRT u dvije varijante, FP32 i INT8, i s tri veli�
 
 - **FP32 ne gubi tačnost** ni na jednoj veličini ulaza.
 - **INT8 gubi oko 0,6 poena** mAP50-95, a fajl je skoro četiri puta manji. Na 640 px najviše gubi `military_artillery` (2,2 poena).
-- **Manji ulaz košta više nego INT8.** Od 640 na 416 px mAP50-95 pada za 3,1 poena, a najviše gube vojni avion, kamuflirani vojnik i vojni kamion.
+- **Manji ulaz košta više nego INT8.** Od 640 na 416 px mAP50-95 pada za 3,1 poena, a najviše gube `military_aircraft` (6,0), `military_vehicle` (4,9) i `military_truck` (4,8).
 - **Konačna varijanta se bira nakon mjerenja brzine na telefonu** (T20). Ovdje je mjerena samo tačnost.
 
 INT8 je kalibrisan na 300 nasumičnih slika iz traina (seed 42). Validacija i test nisu korišteni za kalibraciju. Izlazni dio modela ostaje u FP32, što je podrazumijevano ponašanje Ultralyticsa.
