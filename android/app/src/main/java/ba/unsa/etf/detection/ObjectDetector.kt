@@ -13,9 +13,13 @@ import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.LiteRtException
 import com.google.ai.edge.litert.TensorBuffer
 import com.google.ai.edge.litert.TensorType
+import java.io.File
 
-/** Runs the LiteRT model from the app's assets, on the GPU if possible. Use it from one thread only. */
-class ObjectDetector(context: Context) : AutoCloseable {
+/**
+ * Runs the LiteRT model from the app's assets, or from [modelFile] when one is given.
+ * It uses the GPU if possible. Use it from one thread only.
+ */
+class ObjectDetector(context: Context, private val modelFile: File? = null) : AutoCloseable {
     val labels = context.assets.open("labels.txt").bufferedReader().useLines { lines ->
         lines.filter(String::isNotBlank).toList()
     }
@@ -93,12 +97,18 @@ class ObjectDetector(context: Context) : AutoCloseable {
 
     private fun loadModel(context: Context): CompiledModel {
         try {
-            return CompiledModel.create(context.assets, MODEL_FILE, CompiledModel.Options(Accelerator.GPU))
+            return createModel(context, Accelerator.GPU)
         } catch (e: LiteRtException) {
             Log.w("ObjectDetector", "GPU is not available, using the CPU", e)
         }
         accelerator = Accelerator.CPU
-        return CompiledModel.create(context.assets, MODEL_FILE, CompiledModel.Options(Accelerator.CPU))
+        return createModel(context, Accelerator.CPU)
+    }
+
+    private fun createModel(context: Context, accelerator: Accelerator): CompiledModel {
+        val options = CompiledModel.Options(accelerator)
+        return if (modelFile == null) CompiledModel.create(context.assets, MODEL_FILE, options)
+        else CompiledModel.create(modelFile.path, options)
     }
 
     override fun close() {
