@@ -10,8 +10,8 @@ Model nije u repozitoriju. Skripta ga izvozi u LiteRT i kopira u aplikaciju zaje
 
 ```bash
 python scripts/export_android.py yolo26n.pt                  # gotov COCO model, za probu aplikacije
-python scripts/export_android.py runs/main/weights/best.pt   # naš model, FP32, 640 px
-python scripts/export_android.py runs/main/weights/best.pt --imgsz 512 --int8
+python scripts/export_android.py runs/main/weights/best.pt --imgsz 512          # naš model, kao u aplikaciji
+python scripts/export_android.py runs/main/weights/best.pt --imgsz 512 --int8   # manji INT8 model
 ```
 
 Izvoz traži dodatne pakete, najbolje u posebnom okruženju: `pip install -r requirements-export.txt`. Aplikacija sama čita veličinu ulaza iz modela. Poređenje tačnosti varijanti je u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#izvoz-za-telefon).
@@ -57,6 +57,25 @@ Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telef
 - **Rotacija:** boxovi ostaju na objektima i kad se ekran okrene.
 - **Stabilnost:** više od 6 minuta rada bez rušenja, uz tri okretanja ekrana. Prije okretanja je memorija bila između 275 i 297 MB, a baterija se za skoro 5 minuta zagrijala s 32,4 na 34,3 °C.
 - **Uočena greška:** model je na slici sela pogrešno prijavio avion (41%).
+
+## Provjera modela na telefonu
+
+`ModelCheck` pokreće modele u aplikaciji na 10 slika iz validacije, a skripta poredi rezultate s Pythonom:
+
+```bash
+python scripts/check_android.py prepare
+cd android && ./gradlew assembleDebug assembleDebugAndroidTest
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+CHECK=/sdcard/Android/data/ba.unsa.etf.detection/files/check
+adb shell mkdir -p $CHECK
+adb push ../runs/android_check/*.jpg ../runs/android_check/*.tflite $CHECK/
+adb shell am instrument -w -e class ba.unsa.etf.detection.ModelCheck ba.unsa.etf.detection.test/androidx.test.runner.AndroidJUnitRunner
+adb pull $CHECK/results.json ../runs/android_check/
+cd .. && python scripts/check_android.py compare
+```
+
+Aplikacija koristi FP32 model s ulazom 512 x 512. Pri kratkoj provjeri uživo radila je na oko 10 FPS (95 ms po slici). Rezultati su u [EXPERIMENTS.md](../docs/EXPERIMENTS.md#model-u-aplikaciji).
 
 ## Praćenje
 
