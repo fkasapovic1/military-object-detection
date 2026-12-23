@@ -91,9 +91,32 @@ Grafikoni se ponavljaju s `python scripts/report_training.py main`.
 
 ## Izvoz za telefon
 
-Probni model je uspješno izvezen u LiteRT (FP32, 36,4 MB). Na 5 validacijskih slika dao je iste klase i vjerovatnoće (na dvije decimale) kao PyTorch model.
+Konačni model je izvezen u LiteRT u dvije varijante, FP32 i INT8, i s tri veličine ulazne slike. Mjereno je na cijeloj validaciji (2.941 slika) skriptom `compare_exports.py`:
 
-Ultralytics 8.4.252 za LiteRT podržava FP32 i INT8 varijante, ali ne i FP16 fajl. Zato T18 poredi FP32 i INT8.
+| Ulaz | Model | Veličina (MB) | mAP50-95 | mAP50 | Precision | Recall | Razlika mAP50-95 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 640 | PyTorch | 20,3 | 49,1 | 73,3 | 80,0 | 66,2 | - |
+| 640 | LiteRT FP32 | 38,2 | 49,1 | 73,3 | 80,0 | 66,2 | 0,0 |
+| 640 | LiteRT INT8 | 10,3 | 48,5 | 73,3 | 81,3 | 65,4 | −0,6 |
+| 512 | PyTorch | 20,3 | 47,7 | 71,8 | 79,6 | 64,5 | - |
+| 512 | LiteRT FP32 | 38,2 | 47,7 | 71,8 | 79,6 | 64,5 | 0,0 |
+| 512 | LiteRT INT8 | 10,2 | 47,2 | 71,5 | 77,8 | 65,3 | −0,6 |
+| 416 | PyTorch | 20,3 | 46,0 | 69,9 | 80,9 | 62,4 | - |
+| 416 | LiteRT FP32 | 38,1 | 46,0 | 69,9 | 80,9 | 62,4 | 0,0 |
+| 416 | LiteRT INT8 | 10,2 | 45,6 | 69,6 | 80,5 | 61,8 | −0,5 |
+
+"Razlika" je u procentnim poenima u odnosu na PyTorch s istim ulazom, računato prije zaokruživanja.
+
+- **FP32 ne gubi tačnost** ni na jednoj veličini ulaza.
+- **INT8 gubi oko 0,6 poena** mAP50-95, a fajl je skoro četiri puta manji. Na 640 px najviše gubi `military_artillery` (2,2 poena).
+- **Manji ulaz košta više nego INT8.** Od 640 na 416 px mAP50-95 pada za 3,1 poena, a najviše gube `military_aircraft` (6,0), `military_vehicle` (4,9) i `military_truck` (4,8).
+- **Konačna varijanta se bira nakon mjerenja brzine na telefonu** (T20). Ovdje je mjerena samo tačnost.
+
+INT8 je kalibrisan na 300 nasumičnih slika iz traina (seed 42). Validacija i test nisu korišteni za kalibraciju. Izlazni dio modela ostaje u FP32, što je podrazumijevano ponašanje Ultralyticsa.
+
+**Zašto je PyTorch ovdje 49,1, a gore 50,4?** Ovdje se slika dopunjava do kvadrata, kao u aplikaciji, a `evaluate.py` koristi pravougaone slike. Za telefon je mjerodavan broj 49,1.
+
+PyTorch fajl je manji od FP32 fajla jer težine čuva u 16 bita. Ultralytics 8.4.252 ne izvozi FP16 za LiteRT, pa se porede FP32 i INT8.
 
 ## Test nastavka treninga
 

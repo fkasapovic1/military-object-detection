@@ -1,0 +1,6 @@
+# Only for exporting to LiteRT; install in a separate environment
+-r requirements.txt
+litert-torch==0.12.0
+litert-converter==0.7.0
+litert-quantizer==0.13.0
+ai-edge-litert==2.5.0
