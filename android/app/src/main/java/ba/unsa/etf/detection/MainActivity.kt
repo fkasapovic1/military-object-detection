@@ -90,8 +90,11 @@ class MainActivity : ComponentActivity() {
         val detector = loadDetector() ?: return
         val start = System.nanoTime()
         val detections = detector.detect(image.toBitmap(), image.cropRect, image.imageInfo.rotationDegrees)
-        val objects = tracker.update(detections, start)
+        val detected = System.nanoTime()
+        val objects = if (SpeedProbe.tracking) tracker.update(detections, start)
+        else detections.map { TrackedObject(0, it) }
         val end = System.nanoTime()
+        SpeedProbe.onFrame?.invoke(SpeedProbe.Frame(start, detected - start, end - detected, objects.size))
         val info = getString(R.string.stream_info, frameRate.add(end), (end - start) / 1_000_000, detector.accelerator)
         runOnUiThread {
             overlay.show(objects, detector.labels)
@@ -103,7 +106,7 @@ class MainActivity : ComponentActivity() {
     private fun loadDetector(): ObjectDetector? {
         if (detector == null && !modelFailed) {
             try {
-                detector = ObjectDetector(this)
+                detector = ObjectDetector(this, SpeedProbe.modelFile)
             } catch (e: Exception) { // missing file, wrong shape or unsupported model
                 modelFailed = true
                 Log.e("MainActivity", "Model could not be loaded", e)
