@@ -4,18 +4,17 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 > Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
 
-**Status:** konačni model na testu ima **mAP50 71,3%** i **mAP50-95 49,1%** ([rezultati](docs/RESULTS.md)). Aplikacija na Galaxy A54 radi na [oko 9 FPS](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu).
+**Rezultat na testu:** **mAP50 71,3%**, precision 79,2% i recall 65,4%. Aplikacija na Galaxy A54 radi s [oko 9 slika u sekundi](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu), bez interneta.
 
 ## Ukratko
 
 | Pitanje | Odgovor |
 |---|---|
-| Da li je konačni model bolji od početnog? | **Da.** Na testu mAP50-95 raste sa 41,0 na 49,1, a 95% interval razlike je od 5,7 do 10,2 poena ([rezultati](docs/RESULTS.md)) |
-| Održava li se rezultat na novim slikama? | **U prosjeku da:** 50,4 na validaciji i 49,1 na testu. `soldier` i `military_vehicle` su ipak mnogo slabiji |
-| Da li je YOLO26s dobar izbor? | U kratkom poređenju pod istim uslovima bolji je od YOLO26n (33,4 prema 30,4) i YOLOv8s (26,5) ([poređenje](docs/EXPERIMENTS.md#veličina-i-arhitektura-modela-24-i-25122026)) |
-| Šta najbolje prepoznaje? | Avione, tenkove i kamuflirane vojnike (AP50 95,8, 86,4 i 85,0) |
-| Gdje najviše griješi? | Kod vojnih vozila (AP50 21,1), koja često naziva tenkom ([analiza grešaka](docs/ERRORS.md)) |
-| Radi li uživo na telefonu? | **Da,** oko 9 FPS na 512 px. INT8 model na ovom telefonu nije brži ([mjerenje](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu)) |
+| Šta sistem radi? | Na slici s kamere nalazi objekte, određuje im klasu i svakom daje ID, po kojem ga prati dok se kreće |
+| Da li je konačni model bolji od početnog? | **Da.** Na testu mAP50 raste sa 65,5 na 71,3, a 95% interval razlike je od 2,7 do 8,8 poena ([rezultati](docs/RESULTS.md)) |
+| Šta najbolje prepoznaje? | Avione (AP50 95,8), tenkove (86,4), kamuflirane vojnike (85,0) i civilna vozila (84,0, ali na samo 25 objekata) |
+| Gdje najviše griješi? | Kod vojnih vozila (AP50 21,1), koja često naziva tenkom, i kod vojnika (48,3) ([analiza grešaka](docs/ERRORS.md)) |
+| Radi li uživo na telefonu? | **Da,** oko 9 FPS na 512 px, s praćenjem. INT8 model na ovom telefonu nije brži |
 | Šta mu najviše smeta? | Zamućenje i šum. Mrak i magla mu smetaju manje ([otpornost](docs/ROBUSTNESS.md)) |
 
 **Više:** [završni izvještaj](docs/REPORT.md) · [poster (PDF)](reports/poster/poster.pdf) · [notebooci s analizom](notebooks/)
@@ -36,9 +35,52 @@ flowchart LR
   F --> G[ByteTrack<br>ID objekta]
 ```
 
-Trening skup je očišćen s 21.978 na 18.056 slika: uklonjeni su duplikati, kopije iz validacije i testa i sporne oznake ([podaci](docs/DATASET.md)). Mreža i trening su opisani u [arhitekturi](docs/ARCHITECTURE.md).
+### Podaci
 
-![Konačni i početni model na testu](reports/test/comparison.png)
+Koristimo javni Military Assets Dataset. Trening skup je očišćen s 21.978 na 18.056 slika:
+
+- uklonjene su slike koje su iste ili skoro iste kao u validaciji i testu, da rezultat ne bude nerealno dobar
+- uklonjeni su duplikati i slike sa spornim ili praznim oznakama
+- slike rijetkih klasa se u svakoj epohi ponavljaju, najviše one s civilnim vozilima
+
+Validacija (2.941 slika) i test (1.396) nisu mijenjani. Svaka izmjena je zapisana ([podaci](docs/DATASET.md)).
+
+### Model i trening
+
+| | |
+|---|---|
+| **Mreža** | YOLO26s, dotrenirana s težina naučenih na COCO-u |
+| **Veličina** | 9,5 miliona parametara, 20,8 GFLOPs |
+| **Ulaz** | 640 x 640 u treningu, 512 x 512 na telefonu |
+| **Optimizator** | MuSGD, learning rate 0,01 s kosinusnim padom, batch 16 |
+| **Augmentacija** | Mosaic, MixUp, okretanje, rotacija, promjena veličine i boje |
+| **Trajanje** | 69 epoha, a konačni model je iz epohe 49 (rano zaustavljanje) |
+
+Ponavljanje rijetkih klasa, optimizator i model smo provjerili kratkim poređenjima na validaciji ([eksperimenti](docs/EXPERIMENTS.md)). Mreža je opisana u [arhitekturi](docs/ARCHITECTURE.md).
+
+### Aplikacija
+
+Aplikacija je napisana u Kotlinu. Uzima sliku s kamere (CameraX), pokreće model na grafičkom čipu (LiteRT), uklanja duple boxove i povezuje objekte kroz slike vlastitom implementacijom ByteTracka. Obrada jedne slike traje oko 106 ms. Nema dozvolu za internet, pa slike ne napuštaju telefon ([više](android/README.md)).
+
+## Rezultati
+
+Test je mjeren jednom, po [planu](docs/TEST_PLAN.md) upisanom prije mjerenja.
+
+| Klasa | AP50 | Precision | Recall |
+|---|---:|---:|---:|
+| military_aircraft | **95,8** | 98,5 | 89,8 |
+| military_tank | **86,4** | 79,4 | 88,0 |
+| camouflage_soldier | **85,0** | 87,8 | 78,0 |
+| civilian_vehicle | **84,0** | 69,4 | 80,0 |
+| military_truck | **77,0** | 75,9 | 72,9 |
+| military_artillery | **72,7** | 90,2 | 62,0 |
+| soldier | **48,3** | 81,4 | 40,2 |
+| military_vehicle | **21,1** | 51,0 | 11,9 |
+| **Ukupno** | **71,3** | **79,2** | **65,4** |
+
+Klase `weapon` i `military_warship` nemaju oznake u testu, pa ih ovdje nema. Glavna metrika iz plana, stroža mAP50-95, porasla je sa 41,0 na 49,1 ([svi rezultati](docs/RESULTS.md)).
+
+![PR krive po klasi na testu](reports/test/pr_curves.png)
 
 ## Demo
 

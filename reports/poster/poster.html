@@ -16,8 +16,8 @@ header img { width: 47mm; flex: none }
 h2 { font-size: 28pt; color: #1b63b5; margin-bottom: 2.5mm; line-height: 1.15 }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16mm }
 .wide-left { grid-template-columns: 1.35fr 1fr }
-.screen { height: 98mm; object-fit: contain; object-position: left }
-.examples { width: 455mm; margin: 0 auto }
+.screen { height: 76mm; object-fit: contain; object-position: left }
+.examples { width: 425mm; margin: 0 auto }
 ul, ol { padding-left: 9mm } li { margin-bottom: 1.2mm }
 img { width: 100%; display: block }
 .note { font-size: 16.5pt; color: #555; margin-top: 1.5mm }
@@ -29,6 +29,18 @@ table { width: 100%; border-collapse: collapse }
 td, th { padding: 1.4mm 0; border-bottom: .3mm solid #ccc; text-align: left; font-weight: normal }
 th { color: #555; font-size: 17pt } td:last-child, th:last-child { text-align: right }
 tr.best td { font-weight: bold }
+.spec td { font-size: 18.5pt; line-height: 1.25; vertical-align: top } .spec td:first-child { color: #555; width: 46mm }
+.spec td:last-child { text-align: left }
+.three { display: grid; grid-template-columns: 1fr 1.25fr .95fr; gap: 14mm }
+.num td, .num th { text-align: right } .num td:first-child, .num th:first-child { text-align: left }
+.heat td:not(:first-child) { text-align: center; border: .6mm solid #fff; padding: 3mm 0 }
+.heat th:not(:first-child) { text-align: center } .heat td { border: 0 }
+.bars { display: grid; grid-template-columns: 62mm 1fr; gap: 1.6mm 4mm; align-items: center }
+.name { text-align: right; font-size: 18pt }
+.pair div { display: flex; align-items: center; gap: 2.5mm; font-size: 15pt; line-height: 1; color: #555 }
+.pair i { height: 5.4mm; background: #a9a9a9; margin-bottom: .5mm }
+.pair .new { color: #191919; font-weight: bold } .pair .new i { background: #257de0 }
+.key i { display: inline-block; width: 6mm; height: 4mm; margin-right: 2mm }
 footer { margin: 0 24mm; border-top: .5mm solid #ccc; padding: 4mm 0 8mm; font-size: 15.5pt; color: #555 }
 </style></head><body>
 <header><div><h1>Detekcija i praćenje vojnih<br>i civilnih objekata na telefonu</h1>
@@ -37,55 +49,74 @@ Metode i primjena vještačke inteligencije, decembar 2026.</p></div><img src="q
 
 <div class="body">
 <section class="facts">
-<div><b>49,1%</b><span>mAP50-95 na testu</span></div>
 <div><b>71,3%</b><span>mAP50 na testu</span></div>
+<div><b>79,2%</b><span>precision: tačne prijave</span></div>
+<div><b>65,4%</b><span>recall: pronađeni objekti</span></div>
 <div><b>9,2</b><span>slika u sekundi na Galaxy A54</span></div>
-<div><b>10</b><span>klasa objekata</span></div>
 </section>
 
 <section class="two">
-<div><h2>Problem i pitanja</h2><p>Prepoznati i pratiti objekte uživo, na samom telefonu i bez interneta.</p>
+<div><h2>Problem i pitanja</h2><p>Prepoznati i pratiti 10 klasa objekata uživo, na samom telefonu i bez interneta.</p>
 <ol><li>Da li je konačni model bolji od početnog?</li><li>Održava li se rezultat na novim slikama?</li>
 <li>Koje klase su najslabije i zašto?</li></ol></div>
-<div><h2>Podaci</h2><p>Javni Kaggle dataset, 10 klasa. Trening skup je očišćen s 21.978 na 18.056 slika: uklonjeni su duplikati,
-kopije iz validacije i testa i sporne oznake. Slike rijetkih klasa se ponavljaju.</p></div>
+<div><h2>Podaci</h2><p>Javni Kaggle dataset. Trening skup je očišćen s 21.978 na 18.056 slika: uklonjeni su duplikati,
+kopije iz validacije i testa (dHash) i sporne oznake. Slike rijetkih klasa se u epohi ponavljaju,
+po formuli iz rada LVIS, civilna vozila najviše (2,17 puta).</p>
+<p>Validacija ima 2.941, a test 1.396 slika. Nisu čišćeni, a njihovi problemi su popisani.</p></div>
 </section>
 
 <section class="flow">
-<div><b>Podaci</b><span>čišćenje i zapis svake izmjene</span></div>
-<div><b>YOLO26s</b><span>dotreniran, 9,5 miliona parametara</span></div>
-<div><b>LiteRT</b><span>FP32 model, ulaz 512 px</span></div>
-<div><b>Android</b><span>CameraX i GPU, 106 ms po slici</span></div>
-<div><b>ByteTrack</b><span>svaki objekat dobija svoj ID</span></div></section>
+<div><b>Ulaz</b><span>kamera (CameraX), uklapanje u 512 × 512 × 3</span></div>
+<div><b>Backbone</b><span>C3k2, SPPF i pažnja C2PSA izdvajaju osobine</span></div>
+<div><b>Neck</b><span>spaja mape s korakom 8, 16 i 32 piksela</span></div>
+<div><b>Glava</b><span>5.376 kandidata, prag 0,1 i NMS 0,6</span></div>
+<div><b>ByteTrack</b><span>Kalmanov filter i mađarski algoritam daju ID</span></div></section>
 
 <section class="two wide-left">
-<div><h2>1. Konačni model je bolji za 8,1 poena</h2>
-<img src="../test/intervals.png" alt="Razlika konačnog i početnog modela na testu s intervalima">
-<p class="note">Test je mjeren jednom, po planu upisanom prije mjerenja. mAP50-95 raste sa 41,0 na 49,1, a 95% interval razlike je
-od 5,7 do 10,2. Početni model je treniran 3 epohe.</p></div>
-<div><h2>Poređenje modela na validaciji</h2>
-<table><tr><th>3 epohe, isti podaci i postavke</th><th>mAP50-95</th></tr>
-<tr><td>YOLOv8s</td><td>26,5</td></tr>
-<tr><td>YOLO26n</td><td>30,4</td></tr>
-<tr class="best"><td>YOLO26s</td><td>33,4</td></tr></table>
-<table style="margin-top: 5mm"><tr><th>Slike koje raniji model nije vidio</th><th>mAP50-95</th></tr>
-<tr><td>Raniji YOLOv8m, 800 px</td><td>45,2</td></tr>
-<tr class="best"><td>Konačni YOLO26s, 640 px</td><td>49,4</td></tr></table>
-<p class="note">Raniji model je učen na neočišćenim podacima, 40 epoha.</p></div>
+<div><h2>1. Konačni model je bolji za 5,8 poena mAP50</h2>
+<div class="bars"><div class='name'>military_aircraft</div><div class='pair'><div class='old'><i style='width:80.7%'></i>91,7</div><div class='new'><i style='width:84.3%'></i>95,8</div></div>
+<div class='name'>military_tank</div><div class='pair'><div class='old'><i style='width:74.4%'></i>84,5</div><div class='new'><i style='width:76.0%'></i>86,4</div></div>
+<div class='name'>camouflage_soldier</div><div class='pair'><div class='old'><i style='width:63.3%'></i>71,9</div><div class='new'><i style='width:74.8%'></i>85,0</div></div>
+<div class='name'>civilian_vehicle</div><div class='pair'><div class='old'><i style='width:71.9%'></i>81,7</div><div class='new'><i style='width:73.9%'></i>84,0</div></div>
+<div class='name'>military_truck</div><div class='pair'><div class='old'><i style='width:65.6%'></i>74,6</div><div class='new'><i style='width:67.7%'></i>77,0</div></div>
+<div class='name'>military_artillery</div><div class='pair'><div class='old'><i style='width:48.2%'></i>54,8</div><div class='new'><i style='width:64.0%'></i>72,7</div></div>
+<div class='name'>soldier</div><div class='pair'><div class='old'><i style='width:40.6%'></i>46,1</div><div class='new'><i style='width:42.5%'></i>48,3</div></div>
+<div class='name'>military_vehicle</div><div class='pair'><div class='old'><i style='width:16.2%'></i>18,4</div><div class='new'><i style='width:18.5%'></i>21,1</div></div></div>
+<p class="note key"><i style="background:#a9a9a9"></i>početni model (3 epohe) &nbsp; <i style="background:#257de0"></i>konačni model &nbsp; AP50 po klasi na testu (%)</p>
+<p class="note">mAP50 raste sa 65,5 na 71,3, a 95% interval razlike je od 2,7 do 8,8 (1000 bootstrap uzoraka).
+Stroža metrika mAP50-95, glavna u planu testa, raste sa 41,0 na 49,1. Test je mjeren jednom.</p></div>
+<div><h2>Model i trening</h2>
+<table class="spec">
+<tr><td>Mreža</td><td>YOLO26s, dotrenirana s COCO težina</td></tr>
+<tr><td>Veličina</td><td>9,5 M parametara, 20,8 GFLOPs</td></tr>
+<tr><td>Ulaz</td><td>640 px u treningu, 512 px na telefonu</td></tr>
+<tr><td>Optimizator</td><td>MuSGD, momentum 0,9, batch 16</td></tr>
+<tr><td>Learning rate</td><td>0,01, kosinusni pad, 3 epohe zagrijavanja</td></tr>
+<tr><td>Greška</td><td>CIoU i L1 za box, BCE za klasu</td></tr>
+<tr><td>Augmentacija</td><td>mosaic, MixUp 10%, okretanje, rotacija ±5°, veličina ±50%, boja</td></tr>
+<tr><td>Izlaz</td><td>one-to-many grana s NMS-om, bolja od grane bez NMS-a</td></tr>
+<tr><td>Trajanje</td><td>69 epoha, najbolja 49, rano zaustavljanje poslije 20 bez napretka</td></tr>
+</table></div>
 </section>
 
 <section><h2>2. i 3. Rezultat se u prosjeku održao, ali vojna vozila i vojnici su slabi</h2>
 <img class="examples" src="../examples/detections.jpg" alt="Četiri tačne i četiri pogrešne detekcije">
 <p class="note">Ručno izabrani primjeri s validacije. Na testu je od 194 vojnih vozila tačno prepoznato 20,
-a 83 je nazvano tenkom (AP50 21,1%). Najbolji su avioni (95,8%), tenkovi (86,4%)
-i kamuflirani vojnici (85,0%). Na validaciji se propušta 34% malih i 11% velikih objekata.</p></section>
+a 83 je nazvano tenkom. Na validaciji se propušta 34% malih i 11% velikih objekata.</p></section>
 
-<section class="two wide-left">
-<div><h2>Zamućenje i šum smetaju mnogo više nego mrak i magla</h2>
-<img src="../robustness/robustness.png" alt="Pad tačnosti u mraku, magli, zamućenju i šumu">
-<p class="note">mAP50-95 na validaciji s umjetno dodanim smetnjama. Zato telefon pri snimanju treba držati mirno.</p></div>
+<section class="three">
+<div><h2>Otpornost (mAP50)</h2><table class="heat"><tr><th></th><th>slabo</th><th>srednje</th><th>jako</th></tr>
+<tr><td>Mrak</td><td style='background:rgba(27,99,181,0.73);color:#fff'>72,9</td><td style='background:rgba(27,99,181,0.68);color:#fff'>68,4</td><td style='background:rgba(27,99,181,0.57);color:#fff'>57,4</td></tr>
+<tr><td>Magla</td><td style='background:rgba(27,99,181,0.73);color:#fff'>72,7</td><td style='background:rgba(27,99,181,0.70);color:#fff'>69,6</td><td style='background:rgba(27,99,181,0.64);color:#fff'>64,3</td></tr>
+<tr><td>Zamućenje</td><td style='background:rgba(27,99,181,0.56);color:#fff'>56,3</td><td style='background:rgba(27,99,181,0.32);color:#191919'>32,2</td><td style='background:rgba(27,99,181,0.20);color:#191919'>19,8</td></tr>
+<tr><td>Šum</td><td style='background:rgba(27,99,181,0.64);color:#fff'>63,9</td><td style='background:rgba(27,99,181,0.45);color:#191919'>45,0</td><td style='background:rgba(27,99,181,0.25);color:#191919'>24,8</td></tr></table><p class="note">Validacija s dodanim smetnjama. Bez smetnji: 74,3.</p></div>
+<div><h2>Mjerenje na telefonu</h2><table class="num"><tr><th>LiteRT, GPU</th><th>MB</th><th>ms</th><th>FPS</th><th>mAP50</th></tr>
+<tr><td>416 px FP32</td><td>38,1</td><td>86</td><td>11,1</td><td>69,9</td></tr>
+<tr class='best'><td>512 px FP32</td><td>38,2</td><td>106</td><td>9,2</td><td>71,8</td></tr>
+<tr><td>512 px INT8</td><td>10,2</td><td>134</td><td>7,2</td><td>71,5</td></tr>
+<tr><td>640 px FP32</td><td>38,2</td><td>171</td><td>5,9</td><td>73,3</td></tr></table><p class="note">S praćenjem, medijan tri mjerenja. mAP50 je na validaciji. Aplikacija koristi 512 px FP32.</p></div>
 <div><h2>Aplikacija</h2><img class="screen" src="app_screen.jpg" alt="Aplikacija prati vojnike i oružje na slici">
-<p class="note">Snimak s telefona. Kamera gleda sliku iz dataseta.</p></div></section>
+<p class="note">Kamera gleda sliku iz dataseta.</p></div></section>
 
 <section class="two">
 <div><h2>Zaključci</h2><ul>
