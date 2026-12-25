@@ -17,16 +17,18 @@ Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git pri
 
 **P2. Da li se rezultat s validacije održava? Da, u prosjeku.** Na istih 8 klasa mAP50-95 je 50,4 na validaciji i 49,1 na testu, dakle 1,3 poena manje (granica je bila 5). Prosjek ipak skriva velike razlike po klasama:
 
-| Klasa | AP50-95 validacija | AP50-95 test | Razlika |
+| Klasa | AP50-95 validacija | AP50-95 test | Razlika* |
 |---|---:|---:|---:|
-| military_aircraft | 77,2 | 80,4 | +3,2 |
-| civilian_vehicle | 31,6 | 61,0 | +29,4 |
+| military_aircraft | 77,2 | 80,4 | +3,3 |
+| civilian_vehicle | 31,6 | 61,0 | +29,3 |
 | military_tank | 60,8 | 56,2 | −4,6 |
-| military_truck | 48,2 | 54,8 | +6,6 |
+| military_truck | 48,2 | 54,8 | +6,7 |
 | camouflage_soldier | 44,6 | 49,4 | +4,8 |
 | military_artillery | 50,4 | 48,2 | −2,2 |
-| soldier | 47,7 | 29,7 | −18,0 |
-| military_vehicle | 42,9 | 13,1 | −29,8 |
+| soldier | 47,7 | 29,7 | −18,1 |
+| military_vehicle | 42,9 | 13,1 | −29,9 |
+
+* Računato prije zaokruživanja.
 
 **P3. Koje klase su najslabije?** `military_vehicle` i `soldier`:
 
@@ -41,7 +43,7 @@ Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git pri
 ## Kako čitati rezultate
 
 - **Početni model je treniran samo 3 epohe.** Razlika pokazuje koliko je donio cijeli postupak, a ne jedna izmjena.
-- **`civilian_vehicle` je nepouzdan:** ima samo 25 objekata na 10 slika, pa rast od 29,4 poena ne treba tumačiti kao napredak.
+- **`civilian_vehicle` je nepouzdan:** ima samo 25 objekata na 10 slika, pa rast od 29,3 poena ne treba tumačiti kao napredak.
 - **122 detekcije broda** nemaju oznaku u testu i računaju se kao greške u matrici. Slike nisu ručno pregledane, pa ne znamo koliko ih je tačno.
 - **`weapon` i `military_warship`** nemaju oznake u testu. Njihovi rezultati su samo s [validacije i posebnog skupa](EXPERIMENTS.md#rezultat-glavnog-treninga-23122026).
 - **Aplikacija koristi 512 px**, a ovdje je mjereno na 640 px. Na validaciji je razlika 1,4 poena.
