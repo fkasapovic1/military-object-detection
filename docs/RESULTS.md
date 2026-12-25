@@ -1,6 +1,6 @@
 # Završni rezultati na testu
 
-Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git prije mjerenja. Test ima 1396 slika i oznake za 8 klasa. Pragovi su izabrani na validaciji.
+Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git prije mjerenja. Test ima oznake za 8 klasa, a pragovi su izabrani na validaciji. Od 1396 slika izmjereno je 1395: slika `000003` je preskočena jer joj je oznaka oštećena. To važi za oba modela.
 
 | | Početni model | Konačni model | Razlika |
 |---|---:|---:|---:|
@@ -28,7 +28,7 @@ Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git pri
 | soldier | 47,7 | 29,7 | −18,1 |
 | military_vehicle | 42,9 | 13,1 | −29,9 |
 
-* Računato prije zaokruživanja.
+\* Računato prije zaokruživanja.
 
 **P3. Koje klase su najslabije?** `military_vehicle` i `soldier`:
 
