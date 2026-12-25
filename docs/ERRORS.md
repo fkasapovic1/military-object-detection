@@ -18,7 +18,7 @@ Isti objekat znači IoU od najmanje 0,5. Neprecizan box ima tačnu klasu i IoU o
 
 ## Ručni pregled
 
-Iz svake vrste je nasumično izabrano nekoliko grešaka (seed 42), ukupno 60, najviše jedna po slici i bez brodova i duplih boxova. Prijedlog uzroka pripremljen je uz pomoć AI alata, a Haris je pregledao slike i potvrdio ga.
+Iz svake vrste je nasumično izabrano nekoliko grešaka (seed 42), ukupno 60, najviše jedna po slici i bez brodova i duplih boxova. Za svaku je zapisan najvjerovatniji uzrok.
 
 | Uzrok | Pogrešna klasa | Propušten | Bez oznake | Neprecizan box | Ukupno |
 |---|---:|---:|---:|---:|---:|

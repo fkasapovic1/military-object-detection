@@ -83,11 +83,11 @@ Svaka izmjena je u [`changes.csv`](../reports/data/changes.csv).
 **Pravila:**
 
 - **Skoro iste slike:** razlika najviše 16 od 256 bita (dHash) i prosječna razlika umanjene slike najviše 10 od 255. Prag je izabran pregledom uzorka parova.
-- **Provjera praga:** od 100 nasumičnih uklonjenih parova 96 prikazuje isti prizor, a 4 ne (4%, 95% interval od 1,6 do 9,8%). Parove je pregledao Haris Silajdžić uz pomoć AI alata, a popis je u [`pair_review.csv`](../reports/data/pair_review.csv). Sve četiri greške su noževi i mačevi na bijeloj pozadini. Dodatni pregled uklonjenih slika s bijelom pozadinom našao je ukupno 12 takvih slika klase `weapon`, naspram 529 zadržanih. Prag zato ostaje, a glavni trening nije ponavljan.
+- **Provjera praga:** od 100 nasumičnih uklonjenih parova 96 prikazuje isti prizor, a 4 ne (4%, 95% interval od 1,6 do 9,8%). Popis pregledanih parova je u [`pair_review.csv`](../reports/data/pair_review.csv). Sve četiri greške su noževi i mačevi na bijeloj pozadini. Dodatni pregled uklonjenih slika s bijelom pozadinom našao je ukupno 12 takvih slika klase `weapon`, naspram 529 zadržanih. Prag zato ostaje, a glavni trening nije ponavljan.
 - **Duplikati u trainu:** ostaje kopija s najviše boxova. U 66 grupa ostalim kopijama su nedostajali neki boxovi.
 - **Sukob oznaka:** u 123 grupa isti objekat je imao različite klase (uglavnom tenk i vojno vozilo), pa su uklonjene sve kopije.
 - **Prazne oznake:** uklonjene su jer su pregledane slike uglavnom sadržavale vidljive, a neoznačene objekte.
-- **Neoznačeni objekti:** probni model je predložio 132 train slike (`scripts/audit_labels.py`, vjerovatnoća od 0,7). Slike su pregledane jedna po jedna uz pomoć AI alata, pod nadzorom Harisa Silajdžića, a odluke su u [`label_review.csv`](../reports/data/label_review.csv). Pregled ne otkriva sve propuste, a kandidate je birao model, pa uzorak nije slučajan.
+- **Neoznačeni objekti:** probni model je predložio 132 train slike (`scripts/audit_labels.py`, vjerovatnoća od 0,7). Slike su pregledane jedna po jedna, a odluke su u [`label_review.csv`](../reports/data/label_review.csv). Pregled ne otkriva sve propuste, a kandidate je birao model, pa uzorak nije slučajan.
 - **Ponavljanje:** faktor je `min(3, sqrt(0.05 / udio slika s klasom))`. U kratkom poređenju je ukupni rezultat na validaciji bio malo bolji s ponavljanjem.
 
 ![Ponavljanje rijetkih klasa](../reports/data/rare_class_repetition.png)
@@ -101,7 +101,7 @@ Slike su kopirane bajt po bajt. U oznakama su samo izostavljene dvije klase i pr
 - **Test ima 8 od 10 klasa.** Nedostaju `weapon` i `military_warship`, pa se mAP računa na 8 klasa.
 - **Rovovi i civili se ne prijavljuju.** Izostanak detekcije ne znači da ih na slici nema. Rezultat na 10 klasa nije uporediv s rezultatom na svih 12.
 - **`military_warship` nema oznaka ni u val ni u testu.** Mjeri se samo na izdvojenom skupu od 180 slika, koji nije dio zvaničnog rezultata.
-- **Dio slika nema nijednu oznaku:** 273 od 2941 val slika (9,3%) i 137 od 1396 test slika (9,8%). Od 36 nasumično izabranih takvih val slika 31 prikazuje brod, 1 kamuflirane vojnike, a za 4 nije jasno ima li objekta ([`empty_val_review.csv`](../reports/data/empty_val_review.csv), pregled Harisa Silajdžića uz pomoć AI alata). Brodovi dakle postoje u val, ali nisu označeni. Klasa bez oznaka ne ulazi u mAP, ali se tačno pronađen brod u matrici konfuzije vidi kao greška.
+- **Dio slika nema nijednu oznaku:** 273 od 2941 val slika (9,3%) i 137 od 1396 test slika (9,8%). Od 36 nasumično izabranih takvih val slika 31 prikazuje brod, 1 kamuflirane vojnike, a za 4 nije jasno ima li objekta ([`empty_val_review.csv`](../reports/data/empty_val_review.csv)). Brodovi dakle postoje u val, ali nisu označeni. Klasa bez oznaka ne ulazi u mAP, ali se tačno pronađen brod u matrici konfuzije vidi kao greška.
 - **Klase su neravnomjerne.** `military_tank` čini 38,0% objekata u trainu i ima ih 30 puta više nego `military_artillery`.
 - **Neke klase imaju malo test slika:** `military_truck` 45, `civilian_vehicle` 10, `military_artillery` 35. Njihov AP zato može znatno varirati zbog samo nekoliko slika.
 - **Val i test dijele 56 istih slika** (4,0% testa). To nismo mijenjali, a prag vjerovatnoće biran na val zato nije potpuno nezavisan od testa.
