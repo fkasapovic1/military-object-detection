@@ -1,0 +1,248 @@
+{
+  "images": 1395,
+  "rounds": 1000,
+  "seed": 42,
+  "metrics": {
+    "mAP50-95": {
+      "baseline_3ep": {
+        "value": 0.4103,
+        "interval": [
+          0.3862,
+          0.439
+        ]
+      },
+      "main": {
+        "value": 0.4911,
+        "interval": [
+          0.4654,
+          0.5222
+        ]
+      },
+      "difference": {
+        "value": 0.0808,
+        "interval": [
+          0.057,
+          0.1019
+        ]
+      }
+    },
+    "mAP50": {
+      "baseline_3ep": {
+        "value": 0.6547,
+        "interval": [
+          0.6238,
+          0.6873
+        ]
+      },
+      "main": {
+        "value": 0.7126,
+        "interval": [
+          0.6797,
+          0.7481
+        ]
+      },
+      "difference": {
+        "value": 0.0579,
+        "interval": [
+          0.0267,
+          0.0878
+        ]
+      }
+    },
+    "camouflage_soldier": {
+      "baseline_3ep": {
+        "value": 0.3513,
+        "interval": [
+          0.3174,
+          0.3899
+        ]
+      },
+      "main": {
+        "value": 0.4941,
+        "interval": [
+          0.4547,
+          0.535
+        ]
+      },
+      "difference": {
+        "value": 0.1428,
+        "interval": [
+          0.1168,
+          0.1711
+        ]
+      }
+    },
+    "military_tank": {
+      "baseline_3ep": {
+        "value": 0.5056,
+        "interval": [
+          0.4793,
+          0.5343
+        ]
+      },
+      "main": {
+        "value": 0.562,
+        "interval": [
+          0.5314,
+          0.5941
+        ]
+      },
+      "difference": {
+        "value": 0.0564,
+        "interval": [
+          0.0385,
+          0.0755
+        ]
+      }
+    },
+    "military_truck": {
+      "baseline_3ep": {
+        "value": 0.4917,
+        "interval": [
+          0.4281,
+          0.564
+        ]
+      },
+      "main": {
+        "value": 0.5485,
+        "interval": [
+          0.4665,
+          0.6342
+        ]
+      },
+      "difference": {
+        "value": 0.0568,
+        "interval": [
+          0.0089,
+          0.1028
+        ]
+      }
+    },
+    "military_vehicle": {
+      "baseline_3ep": {
+        "value": 0.1055,
+        "interval": [
+          0.0678,
+          0.1623
+        ]
+      },
+      "main": {
+        "value": 0.1307,
+        "interval": [
+          0.0846,
+          0.1904
+        ]
+      },
+      "difference": {
+        "value": 0.0252,
+        "interval": [
+          -0.027,
+          0.0653
+        ]
+      }
+    },
+    "soldier": {
+      "baseline_3ep": {
+        "value": 0.2601,
+        "interval": [
+          0.2243,
+          0.3026
+        ]
+      },
+      "main": {
+        "value": 0.2967,
+        "interval": [
+          0.2576,
+          0.3441
+        ]
+      },
+      "difference": {
+        "value": 0.0366,
+        "interval": [
+          0.0157,
+          0.0592
+        ]
+      }
+    },
+    "civilian_vehicle": {
+      "baseline_3ep": {
+        "value": 0.5894,
+        "interval": [
+          0.427,
+          0.6908
+        ]
+      },
+      "main": {
+        "value": 0.6099,
+        "interval": [
+          0.4294,
+          0.7528
+        ]
+      },
+      "difference": {
+        "value": 0.0205,
+        "interval": [
+          -0.0687,
+          0.0989
+        ]
+      }
+    },
+    "military_artillery": {
+      "baseline_3ep": {
+        "value": 0.3268,
+        "interval": [
+          0.2345,
+          0.4454
+        ]
+      },
+      "main": {
+        "value": 0.4824,
+        "interval": [
+          0.3798,
+          0.6008
+        ]
+      },
+      "difference": {
+        "value": 0.1556,
+        "interval": [
+          0.0215,
+          0.2844
+        ]
+      }
+    },
+    "military_aircraft": {
+      "baseline_3ep": {
+        "value": 0.6518,
+        "interval": [
+          0.5985,
+          0.7043
+        ]
+      },
+      "main": {
+        "value": 0.8043,
+        "interval": [
+          0.7574,
+          0.8508
+        ]
+      },
+      "difference": {
+        "value": 0.1525,
+        "interval": [
+          0.1239,
+          0.183
+        ]
+      }
+    }
+  },
+  "without_val_copies": {
+    "images": 1339,
+    "baseline_3ep": {
+      "mAP50-95": 0.4082,
+      "mAP50": 0.6519
+    },
+    "main": {
+      "mAP50-95": 0.4914,
+      "mAP50": 0.7148
+    }
+  }
+}
