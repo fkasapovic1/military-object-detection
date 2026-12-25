@@ -8,6 +8,14 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 ![Konačni i početni model na testu](reports/test/comparison.png)
 
+## Demo
+
+[![Demo video aplikacije na Galaxy A54](reports/demo/preview.jpg)](reports/demo/demo.mp4)
+
+*[Video](reports/demo/demo.mp4) (1:53) je snimak ekrana Galaxy A54 dok kamera gleda monitor. Prvo se vide slike iz validacije koje se pomjeraju, a zatim avioni u letu. Broj ispred klase je ID objekta. Scene su ručno izabrane, pa video nije mjera tačnosti. Vide se i greške: kamion i artiljerija su dio vremena nazvani `military_vehicle`, a kod brzih aviona box kasni.*
+
+*Avioni su iz videa [10 Minutes of FIGHTER JETS in Action!](https://www.youtube.com/watch?v=PdnIV2Oz7Vo) autora AirshowStuffVideos. Prava na taj video ima autor i na njega se ne odnosi licenca ovog projekta.*
+
 ## Zaključci
 
 1. **Konačni model je bolji od početnog.** Na testu je mAP50-95 porastao sa 41,0 na 49,1, a 95% interval razlike je od 5,7 do 10,2 poena.
