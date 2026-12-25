@@ -202,7 +202,7 @@ a {vehicles_tank} je nazvano tenkom. Na validaciji se propušta {small}% malih i
 </div>
 <footer>Isključivo akademski projekat, bez geolociranja, navođenja i veze s oružjem.
 Dataset: Military Assets Dataset, Ryan Madhuwala (Kaggle, CC BY 4.0, izmijenjen). Model: Ultralytics YOLO26 (AGPL-3.0).
-Praćenje: ByteTrack (Zhang i saradnici, 2022). Izrađeno uz pomoć AI alata. github.com/fkasapovic1/military-object-detection</footer>
+Praćenje: ByteTrack (Zhang i saradnici, 2022). github.com/fkasapovic1/military-object-detection</footer>
 </body></html>
 """
 
