@@ -4,7 +4,7 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 > Isključivo akademski projekat. Nije namijenjen za geolociranje, navođenje ni operativnu upotrebu.
 
-**Status:** model je istreniran i na validaciji ima **mAP50 74,4%** i **mAP50-95 50,4%** ([detalji](docs/EXPERIMENTS.md#rezultat-glavnog-treninga-23122026)). Aplikacija na Galaxy A54 radi na [oko 9 FPS](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu). Završna evaluacija na testu još nije urađena.
+**Status:** konačni model na testu ima **mAP50 71,3%** i **mAP50-95 49,1%** ([rezultati](docs/RESULTS.md)). Aplikacija na Galaxy A54 radi na [oko 9 FPS](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu).
 
 ## Pokretanje
 
@@ -33,6 +33,7 @@ python scripts/report_training.py main   # grafikoni treninga
 python scripts/compare_heads.py main     # poređenje dvije izlazne grane
 python scripts/compare_exports.py --size 640 --variant int8   # tačnost izvezenog modela
 python scripts/evaluate.py main --split test --final
+python scripts/report_test.py             # grafikoni završnog mjerenja
 ```
 
 ## Struktura
@@ -44,7 +45,7 @@ python scripts/evaluate.py main --split test --final
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [analiza grešaka](docs/ERRORS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [plan testa](docs/TEST_PLAN.md), [rezultati](docs/RESULTS.md), [analiza grešaka](docs/ERRORS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca

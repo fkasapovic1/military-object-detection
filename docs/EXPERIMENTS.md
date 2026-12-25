@@ -1,6 +1,6 @@
 # Eksperimenti
 
-Svi brojevi na ovoj stranici su s **validacije**. Test skup još nije korišten.
+Svi brojevi na ovoj stranici su s **validacije**. Završni rezultati na testu su u [RESULTS.md](RESULTS.md).
 
 ## Kratka poređenja (22.12.2026)
 
