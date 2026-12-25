@@ -1,0 +1,50 @@
+# Završni rezultati na testu
+
+Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git prije mjerenja. Test ima 1396 slika i oznake za 8 klasa. Pragovi su izabrani na validaciji.
+
+| | Početni model | Konačni model | Razlika |
+|---|---:|---:|---:|
+| **mAP50-95** | 41,0 | **49,1** | +8,1 |
+| **mAP50** | 65,5 | **71,3** | +5,8 |
+| Precision | 71,0 | **79,2** | +8,2 |
+| Recall | 60,7 | **65,4** | +4,7 |
+
+![Poređenje modela](../reports/test/comparison.png)
+
+## Odgovori na pitanja iz plana
+
+**P1. Da li je konačni model bolji od početnog?** mAP50-95 je veći za 8,1 poen, a bolji je u svih 8 klasa. Konačan odgovor po pravilu iz plana traži i 95% interval razlike, koji se računa posebno.
+
+**P2. Da li se rezultat s validacije održava? Da, u prosjeku.** Na istih 8 klasa mAP50-95 je 50,4 na validaciji i 49,1 na testu, dakle 1,3 poena manje (granica je bila 5). Prosjek ipak skriva velike razlike po klasama:
+
+| Klasa | AP50-95 validacija | AP50-95 test | Razlika |
+|---|---:|---:|---:|
+| military_aircraft | 77,2 | 80,4 | +3,2 |
+| civilian_vehicle | 31,6 | 61,0 | +29,4 |
+| military_tank | 60,8 | 56,2 | −4,6 |
+| military_truck | 48,2 | 54,8 | +6,6 |
+| camouflage_soldier | 44,6 | 49,4 | +4,8 |
+| military_artillery | 50,4 | 48,2 | −2,2 |
+| soldier | 47,7 | 29,7 | −18,0 |
+| military_vehicle | 42,9 | 13,1 | −29,8 |
+
+**P3. Koje klase su najslabije?** `military_vehicle` i `soldier`:
+
+- **Vojna vozila:** od 194 model je tačno prepoznao 20, 83 je nazvao tenkom, a 82 propustio.
+- **Vojnici:** od 560 je propustio 332 (59%). Kad ih prijavi, uglavnom je u pravu (precision 81,4%).
+- **Najbolji su avioni** (AP50 95,8), tenkovi (86,4) i kamuflirani vojnici (85,0).
+
+![Matrica zabune](../reports/test/confusion_matrix.png)
+
+![PR krive](../reports/test/pr_curves.png)
+
+## Kako čitati rezultate
+
+- **Početni model je treniran samo 3 epohe.** Razlika pokazuje koliko je donio cijeli postupak, a ne jedna izmjena.
+- **`civilian_vehicle` je nepouzdan:** ima samo 25 objekata na 10 slika, pa rast od 29,4 poena ne treba tumačiti kao napredak.
+- **122 detekcije broda** nemaju oznaku u testu i računaju se kao greške u matrici. Slike nisu ručno pregledane, pa ne znamo koliko ih je tačno.
+- **`weapon` i `military_warship`** nemaju oznake u testu. Njihovi rezultati su samo s [validacije i posebnog skupa](EXPERIMENTS.md#rezultat-glavnog-treninga-23122026).
+- **Aplikacija koristi 512 px**, a ovdje je mjereno na 640 px. Na validaciji je razlika 1,4 poena.
+- Modeli, pragovi i pravila nisu mijenjani poslije ovog mjerenja.
+
+Grafikoni se ponavljaju s `python scripts/report_test.py`, bez novog pokretanja modela.
