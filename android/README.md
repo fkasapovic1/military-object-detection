@@ -45,7 +45,7 @@ Aplikacija nema dozvolu za internet, pa slike ne napuštaju telefon.
 
 ## Prva proba na Galaxy A54
 
-Proba od 23.12.2026, ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telefon je bio na punjaču s oko 10% baterije. Vrijednosti su približne, a detaljno mjerenje je [niže](#mjerenje-brzine).
+Ulaz 640 x 640, FP32 model, debug verzija aplikacije. Telefon je bio na punjaču s oko 10% baterije. Vrijednosti su približne, a detaljno mjerenje je [niže](#mjerenje-brzine).
 
 | Verzija | FPS | Obrada slike |
 |---|---:|---:|

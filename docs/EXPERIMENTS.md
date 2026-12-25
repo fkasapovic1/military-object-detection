@@ -2,7 +2,7 @@
 
 Svi brojevi na ovoj stranici su s **validacije**. Završni rezultati na testu su u [RESULTS.md](RESULTS.md).
 
-## Kratka poređenja (22.12.2026)
+## Kratka poređenja
 
 YOLO26s, 640 px, batch 16, 3 epohe, seed 42, MacBook Pro M4 Pro (MPS):
 
@@ -25,7 +25,7 @@ AP po klasi je u [`reports/pilot/comparison.md`](../reports/pilot/comparison.md)
 - **Pouzdanost:** razlike od 0,4 do 1,1 poena dolaze iz jednog treninga po varijanti, pa mogu dijelom biti slučajne.
 - **`civilian` i `trench`** imaju AP 0. U validaciji imaju samo 1 i 3 objekta, pa se ne mogu pouzdano ocijeniti.
 
-## Veličina i arhitektura modela (24. i 25.12.2026)
+## Veličina i arhitektura modela
 
 Nakon glavnog treninga smo provjerili dva druga modela: manji YOLO26n i stariju arhitekturu YOLOv8s. Trenirani su 3 epohe na istim podacima i s istim parametrima kao kratki YOLO26s s MuSGD-om, pa se razlikuje samo model:
 
@@ -45,7 +45,7 @@ Nakon glavnog treninga smo provjerili dva druga modela: manji YOLO26n i stariju 
 
 **Ograničenja:** ovo je po jedan kratak trening za svaki model, pa poslije punog treninga razlika može biti drugačija. Optimizator MuSGD je izabran na modelu YOLO26s, a parametre za YOLOv8s nismo posebno podešavali, što može ići na štetu tog modela. AP po klasi je u [`comparison.md`](../reports/pilot/model_size/comparison.md).
 
-## Raniji YOLOv8m (25.12.2026)
+## Raniji YOLOv8m
 
 Konačni model smo uporedili i s ranijim YOLOv8m: 12 klasa, 800 px, 40 epoha, treniran u Google Colabu na originalnim, neočišćenim podacima. U tim podacima su bile i kopije validacijskih slika, pa smo iz mjerenja izostavili 878 slika čije su kopije nađene u trainu. Ostale su 2063 slike i 9 klasa koje imaju oznake:
 
@@ -80,7 +80,7 @@ Pilot model je iskorišten i za traženje pogrešnih oznaka u trainu (`scripts/a
 
 Epoha je trajala od 12 do 16 minuta, pa 75 epoha znači približno 16 do 20 sati.
 
-## Rezultat glavnog treninga (23.12.2026)
+## Rezultat glavnog treninga
 
 Trening je sam stao poslije **epohe 69**, jer 20 epoha nije bilo napretka. Konačni model je iz **epohe 49**. Trajao je 17,4 h, uključujući dvije duže epohe (34. i 41.) dok je laptop mirovao. Proces nije prekinut, pa nastavak iz `last.pt` nije bio potreban.
 
@@ -197,7 +197,7 @@ Vremena su iz debug verzije na 40 obrada po modelu i ne uključuju kameru. Broj 
 
 ### Brzina uživo na telefonu
 
-Mjereno 23.12.2026. na Galaxy A54 (SM-A546B, Android 14), GPU, release verzija aplikacije. Telefon je stajao mirno, priključen na punjač (20% baterije), a kamera je gledala istu sliku s četiri vojnika na ekranu laptopa. Svaka varijanta je mjerena tri puta po 8 sekundi, nakon 3 sekunde zagrijavanja, a redoslijed se mijenjao.
+Mjereno na Galaxy A54 (SM-A546B, Android 14), GPU, release verzija aplikacije. Telefon je stajao mirno, priključen na punjač (20% baterije), a kamera je gledala istu sliku s četiri vojnika na ekranu laptopa. Svaka varijanta je mjerena tri puta po 8 sekundi, nakon 3 sekunde zagrijavanja, a redoslijed se mijenjao.
 
 | Ulaz | Model | Praćenje | FPS | FPS po mjerenjima | Obrada, medijan (ms) | Obrada, p95 (ms) |
 |---:|---|---|---:|---|---:|---:|

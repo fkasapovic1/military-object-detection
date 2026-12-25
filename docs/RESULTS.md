@@ -1,6 +1,6 @@
 # Završni rezultati na testu
 
-Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git prije mjerenja. Test ima oznake za 8 klasa, a pragovi su izabrani na validaciji. Od 1396 slika izmjereno je 1395: slika `000003` je preskočena jer joj je oznaka oštećena. To važi za oba modela.
+Mjereno jednom, prema [planu](TEST_PLAN.md) koji je upisan u Git prije mjerenja. Test ima oznake za 8 klasa, a pragovi su izabrani na validaciji. Od 1396 slika izmjereno je 1395: slika `000003` je preskočena jer joj je oznaka oštećena. To važi za oba modela.
 
 | | Početni model | Konačni model | Razlika |
 |---|---:|---:|---:|
@@ -56,7 +56,7 @@ Bez 56 slika koje postoje i u validaciji rezultat je gotovo isti: 40,8 za počet
 - **Početni model je treniran samo 3 epohe.** Razlika pokazuje koliko je donio cijeli postupak, a ne jedna izmjena.
 - **`civilian_vehicle` je nepouzdan:** ima samo 25 objekata na 10 slika, pa rast od 29,3 poena ne treba tumačiti kao napredak.
 - **122 detekcije broda** nemaju oznaku u testu i računaju se kao greške u matrici. Slike nisu ručno pregledane, pa ne znamo koliko ih je tačno.
-- **`weapon` i `military_warship`** nemaju oznake u testu. Njihovi rezultati su samo s [validacije i posebnog skupa](EXPERIMENTS.md#rezultat-glavnog-treninga-23122026).
+- **`weapon` i `military_warship`** nemaju oznake u testu. Njihovi rezultati su samo s [validacije i posebnog skupa](EXPERIMENTS.md#rezultat-glavnog-treninga).
 - **Aplikacija koristi 512 px**, a ovdje je mjereno na 640 px. Na validaciji je razlika 1,4 poena.
 - Modeli, pragovi i pravila nisu mijenjani poslije ovog mjerenja.
 
