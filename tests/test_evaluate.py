@@ -32,6 +32,24 @@ def test_summary_reads_precision_and_recall_at_the_threshold():
     assert report["precision"] == pytest.approx(0.25) and report["recall"] == pytest.approx(0.75)
 
 
+def test_pr_rows_have_one_column_per_class():
+    x = np.linspace(0, 1, 1000)
+    box = SimpleNamespace(ap_class_index=[2], px=x, prec_values=[1 - x])
+    rows = evaluate.pr_rows(box, {2: "military_tank"})
+    assert rows[0] == ["recall", "military_tank"] and len(rows) == 102
+    assert rows[26] == ["0.2500", "0.7500"]
+
+
+def test_packed_results_can_be_split_by_image():
+    stats = {"tp": [np.ones((2, 10)), np.zeros((0, 10))], "conf": [np.array([0.9, 0.4]), np.array([])],
+             "pred_cls": [np.array([1, 2]), np.array([])], "target_cls": [np.array([1]), np.array([2, 2])]}
+    packed = evaluate.pack_images(stats, ["a.jpg", "b.jpg"])
+    assert packed["prediction_offsets"].tolist() == [0, 2, 2]
+    assert packed["object_offsets"].tolist() == [0, 1, 3]
+    with pytest.raises(SystemExit):
+        evaluate.pack_images(stats, ["a.jpg"])
+
+
 @pytest.mark.parametrize("extra", [["--split", "test"], ["--split", "test", "--final"], ["--split", "warship"]])
 def test_locked_splits_need_final_flag_and_val_threshold(monkeypatch, tmp_path, extra):
     monkeypatch.setattr(sys, "argv", ["evaluate.py", "demo", "--output", str(tmp_path), *extra])
