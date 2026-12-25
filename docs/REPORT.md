@@ -128,4 +128,4 @@ INT8 model je skoro četiri puta manji, ali je na ovom telefonu sporiji. Praćen
 
 Projekat je isključivo akademski: nema geolociranja, navođenja ni veze s oružjem, a slike ne napuštaju telefon. Model griješi i ne prijavljuje civile, pa izostanak detekcije ne znači da ih nema. Rezultat ne smije biti osnova za odluke o ljudima.
 
-Pri izradi su korišteni AI alati ([tim i način rada](TEAM.md)).
+Pri izradi su korišteni AI alati.
