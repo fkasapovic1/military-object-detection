@@ -39,7 +39,7 @@ Ultralytics kod i modeli su pod AGPL-3.0 licencom, pa je i ovaj repozitorij pod 
 | 3 | Isti budžet, s ponavljanjem rijetkih klasa | Zadržati samo ako raste AP rijetkih klasa, a ostale ne padaju |
 | 4 | Najviše još jedno poređenje parametara | Bira se na validaciji |
 | 5 | Glavni trening, 75 epoha (oko 16-20 h) | Konačni model |
-| Dodatno | YOLO26n, 3 epohe, poslije glavnog treninga | Provjera izbora veličine modela |
+| Dodatno | YOLO26n i YOLOv8s, po 3 epohe, poslije glavnog treninga | Provjera izbora modela |
 | 6 | Baseline i konačni model na testu | Jednom, s pragom izabranim na validaciji |
 
 Početni parametri su u [`configs/train.yaml`](../configs/train.yaml).

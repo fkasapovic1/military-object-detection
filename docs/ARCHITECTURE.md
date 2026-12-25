@@ -16,7 +16,7 @@ flowchart LR
 ## Zašto YOLO26s
 
 - **Jedan prolaz kroz mrežu** daje sve boxove i klase, pa je pogodan za rad uživo.
-- **Varijanta `s`** je kompromis. Prema [zvaničnim podacima](https://docs.ultralytics.com/models/yolo26) na COCO-u ima 48,6 mAP50-95, a manja `n` 40,9. Na našim podacima, u kratkom treningu od 3 epohe, `s` je bolji za 3,0 poena ([poređenje](EXPERIMENTS.md#veličina-modela-24122026)).
+- **Varijanta `s`** je kompromis. Prema [zvaničnim podacima](https://docs.ultralytics.com/models/yolo26) na COCO-u ima 48,6 mAP50-95, a manja `n` 40,9. Na našim podacima, u kratkom treningu od 3 epohe, `s` je bolji za 3,0 poena ([poređenje](EXPERIMENTS.md#veličina-i-arhitektura-modela-24-i-25122026)).
 - **Izvoz za telefon** je podržan, a glava bez DFL-a je jednostavnija ([literatura](LITERATURE.md), izvor 2).
 
 ## Mreža
@@ -130,6 +130,7 @@ flowchart LR
 | Ponavljanje rijetkih klasa | Kratko poređenje, 3 epohe | +0,4 mAP50-95 |
 | MuSGD umjesto AdamW | Kratko poređenje, 3 epohe | +1,1 |
 | YOLO26s umjesto YOLO26n | Kratko poređenje, 3 epohe | +3,0 |
+| YOLO26s umjesto YOLOv8s | Kratko poređenje, 3 epohe | +6,9 |
 | Izlazna grana | Cijela validacija | One-to-many bolja za 0,9 |
 | Veličina ulaza na telefonu | 640, 512 i 416 px | 512 px |
 | Format modela | FP32 i INT8 | FP32, INT8 je sporiji i manje tačan |
@@ -137,4 +138,4 @@ flowchart LR
 
 Detalji su u [EXPERIMENTS.md](EXPERIMENTS.md).
 
-**Ograničenja:** nismo trenirali druge arhitekture na ovim podacima, a YOLO26n je treniran samo 3 epohe. Glavni trening je urađen jednom, s jednim seedom. Zato ne tvrdimo da je YOLO26s najbolji mogući izbor, nego da je dobar kompromis za ovaj telefon i rok.
+**Ograničenja:** YOLO26n i YOLOv8s su trenirani samo 3 epohe, bez posebnog podešavanja parametara, a druge arhitekture nismo trenirali. Glavni trening je urađen jednom, s jednim seedom. Zato ne tvrdimo da je YOLO26s najbolji mogući izbor, nego da je dobar kompromis za ovaj telefon i rok.

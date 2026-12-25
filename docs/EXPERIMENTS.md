@@ -25,24 +25,43 @@ AP po klasi je u [`reports/pilot/comparison.md`](../reports/pilot/comparison.md)
 - **Pouzdanost:** razlike od 0,4 do 1,1 poena dolaze iz jednog treninga po varijanti, pa mogu dijelom biti slučajne.
 - **`civilian` i `trench`** imaju AP 0. U validaciji imaju samo 1 i 3 objekta, pa se ne mogu pouzdano ocijeniti.
 
-## Veličina modela (24.12.2026)
+## Veličina i arhitektura modela (24. i 25.12.2026)
 
-Nakon glavnog treninga smo provjerili da li bi manji YOLO26n bio dovoljan. Treniran je 3 epohe na istim podacima i s istim parametrima kao kratki YOLO26s s MuSGD-om, pa se razlikuje samo model:
+Nakon glavnog treninga smo provjerili dva druga modela: manji YOLO26n i stariju arhitekturu YOLOv8s. Trenirani su 3 epohe na istim podacima i s istim parametrima kao kratki YOLO26s s MuSGD-om, pa se razlikuje samo model:
 
-| | YOLO26s | YOLO26n |
-|---|---:|---:|
-| **mAP50-95** | **33,4** | 30,4 |
-| **mAP50** | **54,4** | 50,6 |
-| Precision | **66,4** | 55,2 |
-| Recall | **50,7** | 47,1 |
-| Parametri (12 klasa) | 9,5 M | 2,4 M |
-| Trajanje (min) | 39 | 22 |
+| | YOLO26s | YOLO26n | YOLOv8s |
+|---|---:|---:|---:|
+| **mAP50-95** | **33,4** | 30,4 | 26,5 |
+| **mAP50** | **54,4** | 50,6 | 45,7 |
+| Precision | **66,4** | 55,2 | 57,4 |
+| Recall | **50,7** | 47,1 | 45,6 |
+| Parametri (12 klasa) | 9,5 M | 2,4 M | 11,1 M |
+| Trajanje (min) | 39 | 22 | 34 |
 
-- **YOLO26s je bolji za 3,0 poena** mAP50-95. Najveća razlika je kod `weapon` (7,0), `military_vehicle` (6,9) i `military_aircraft` (6,4), a kod klase `soldier` su skoro izjednačeni.
+- **YOLO26s je bolji od YOLO26n za 3,0 poena** mAP50-95. Najveća razlika je kod `weapon` (7,0), `military_vehicle` (6,9) i `military_aircraft` (6,4), a kod klase `soldier` su skoro izjednačeni.
+- **YOLO26s je bolji od YOLOv8s za 6,9 poena**, i to na svim klasama koje imaju AP veći od nule, iako ima manje parametara.
 - **YOLO26n je četiri puta manji** i na telefonu brži: u [prvoj probi](../android/README.md#prva-proba-na-galaxy-a54) na 640 px imao je oko 14 FPS, a YOLO26s 6-7.
 - **Ostajemo na YOLO26s**, jer nam je tačnost važnija, a s ulazom od 512 px radi na oko 9 FPS.
 
-Ovo je po jedan kratak trening za svaki model. Poslije punog treninga razlika može biti drugačija. AP po klasi je u [`comparison.md`](../reports/pilot/model_size/comparison.md).
+**Ograničenja:** ovo je po jedan kratak trening za svaki model, pa poslije punog treninga razlika može biti drugačija. Optimizator MuSGD je izabran na modelu YOLO26s, a parametre za YOLOv8s nismo posebno podešavali, što može ići na štetu tog modela. AP po klasi je u [`comparison.md`](../reports/pilot/model_size/comparison.md).
+
+## Raniji YOLOv8m (25.12.2026)
+
+Konačni model smo uporedili i s ranijim YOLOv8m: 12 klasa, 800 px, 40 epoha, treniran u Google Colabu na originalnim, neočišćenim podacima. U tim podacima su bile i kopije validacijskih slika, pa smo iz mjerenja izostavili 878 slika čije su kopije nađene u trainu. Ostale su 2063 slike i 9 klasa koje imaju oznake:
+
+| | YOLOv8m (raniji) | YOLO26s (konačni) |
+|---|---:|---:|
+| **mAP50-95** | 45,2 | **49,4** |
+| **mAP50** | 69,2 | **73,0** |
+| Precision | 71,6 | **80,0** |
+| Recall | 62,1 | **64,8** |
+| Parametri | 25,8 M | 9,5 M |
+| Ulaz | 800 px | 640 px |
+
+- **Konačni model je bolji za 4,2 poena** mAP50-95 i u 8 od 9 klasa. Najviše kod `military_artillery` (37,3 → 50,6), `civilian_vehicle` (24,4 → 32,4) i `soldier` (42,7 → 50,2).
+- **Raniji model je bolji kod `military_vehicle`:** 51,8 prema 48,3.
+- **Ovo nije poređenje samih arhitektura**, jer se razlikuju i podaci, veličina slike i trajanje treninga. Interval razlike nije računat.
+- Test nije korišten. Mjerenje se ponavlja s `python scripts/compare_earlier.py /putanja/do/best.pt`.
 
 ## Prelazak na 10 klasa
 
