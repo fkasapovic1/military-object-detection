@@ -17,6 +17,8 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 5. **Model je osjetljiv na zamućenje i šum**, a mrak i magla mu manje smetaju ([mjerenje](docs/ROBUSTNESS.md)).
 6. **Podaci su glavno ograničenje:** neravnomjerne klase, oznake koje nedostaju i premalo primjera za neke klase.
 
+**Budući koraci:** više slika vojnih vozila, artiljerije i udaljenih vojnika, dopunjene oznake, trening sa zamućenim i zašumljenim slikama, ponavljanje treninga s više seedova i poređenje s drugim arhitekturama.
+
 ## Pokretanje
 
 Potreban je Python 3.12.
