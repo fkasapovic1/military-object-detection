@@ -80,7 +80,7 @@ Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj 
 
 **Kritični put:** T01 → T02 → T03 → T04 → T05 → T18 → T15 → T20 / T16.
 
-**Ako kasnimo, izbacujemo redom:** T14 (postavke), drugo poređenje parametara, INT8 varijantu u aplikaciji, ByteTrack u korist jednostavnijeg IoU trackera.
+**Manje važni dijelovi, koje po potrebi izostavljamo redom:** T14 (postavke), drugo poređenje parametara, INT8 varijantu u aplikaciji, ByteTrack u korist jednostavnijeg IoU trackera.
 
 ## Rizici
 
