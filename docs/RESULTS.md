@@ -13,7 +13,18 @@ Mjereno jednom, 25.12.2026, prema [planu](TEST_PLAN.md) koji je upisan u Git pri
 
 ## Odgovori na pitanja iz plana
 
-**P1. Da li je konačni model bolji od početnog?** mAP50-95 je veći za 8,1 poen, a bolji je u svih 8 klasa. Konačan odgovor po pravilu iz plana traži i 95% interval razlike, koji se računa posebno.
+**P1. Da li je konačni model bolji od početnog? Da.** mAP50-95 je veći za 8,1 poena, a 95% interval razlike je od 5,7 do 10,2, dakle cijeli iznad nule.
+
+| | Početni model | Konačni model | Razlika |
+|---|---:|---:|---:|
+| mAP50-95 | 41,0 (38,6 do 43,9) | 49,1 (46,5 do 52,2) | 8,1 (5,7 do 10,2) |
+| mAP50 | 65,5 (62,4 do 68,7) | 71,3 (68,0 do 74,8) | 5,8 (2,7 do 8,8) |
+
+U zagradama su 95% intervali, dobijeni sa 1000 nasumičnih izbora slika (`python scripts/bootstrap_test.py`). Napredak je potvrđen za 6 od 8 klasa. Za `military_vehicle` i `civilian_vehicle` interval obuhvata i nulu, pa ne možemo tvrditi da su bolji.
+
+![Razlika modela s intervalima](../reports/test/intervals.png)
+
+Bez 56 slika koje postoje i u validaciji rezultat je gotovo isti: 40,8 za početni i 49,1 za konačni model.
 
 **P2. Da li se rezultat s validacije održava? Da, u prosjeku.** Na istih 8 klasa mAP50-95 je 50,4 na validaciji i 49,1 na testu, dakle 1,3 poena manje (granica je bila 5). Prosjek ipak skriva velike razlike po klasama:
 
