@@ -143,7 +143,7 @@ python scripts/build_poster.py            # poster iz sačuvanih rezultata
 | `notebooks/` | Analiza s grafikonima: [podaci](notebooks/01_data.ipynb), [trening](notebooks/02_training.ipynb), [poređenje modela](notebooks/03_model_comparison.ipynb), [test](notebooks/04_test_results.ipynb), [greške i otpornost](notebooks/05_errors_and_robustness.ipynb), [telefon](notebooks/06_phone.ipynb) |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Završni izvještaj](docs/REPORT.md), [plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [plan testa](docs/TEST_PLAN.md), [rezultati](docs/RESULTS.md), [analiza grešaka](docs/ERRORS.md), [otpornost](docs/ROBUSTNESS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Završni izvještaj](docs/REPORT.md), [plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [plan testa](docs/TEST_PLAN.md), [rezultati](docs/RESULTS.md), [analiza grešaka](docs/ERRORS.md), [otpornost](docs/ROBUSTNESS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca
