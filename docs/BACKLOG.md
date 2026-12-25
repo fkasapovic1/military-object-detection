@@ -11,7 +11,7 @@ Detalji su u [TICKETS.md](TICKETS.md).
 | T03 | Mjerenje epohe i baseline | Faris | train | P0 | 2026-12-22 14:00 | #3 | završeno |
 | T04 | Probni treninzi | Faris | train | P0 | 2026-12-22 17:30 | #4 | završeno |
 | T05 | Glavni trening i nastavak | Faris | train | P0 | 2026-12-23 14:30 | #5 | završeno |
-| T06 | README, zaključci i predaja | Faris | docs | P0 | 2026-12-24 20:00 | #6 | za uraditi |
+| T06 | README, zaključci i predaja | Faris | docs | P0 | 2026-12-24 20:00 | #6 | završeno |
 | T07 | Nezavisna provjera čišćenja | Haris | data | P0 | 2026-12-22 16:00 | #7 | završeno |
 | T08 | Opis podataka i ograničenja | Haris | data | P1 | 2026-12-23 12:00 | #8 | završeno |
 | T09 | Pregled literature | Haris | docs | P0 | 2026-12-23 18:00 | #9 | završeno |
