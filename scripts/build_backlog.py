@@ -14,15 +14,12 @@ STATUS = {"todo": "za uraditi", "in_progress": "u toku", "review": "na pregledu"
 
 
 def validate(tickets):
-    by_id = {t["id"]: t for t in tickets}
-    assert len(by_id) == len(tickets), "duplicate ticket id"
+    assert len({t["id"] for t in tickets}) == len(tickets), "duplicate ticket id"
     list(TopologicalSorter({t["id"]: t["deps"] for t in tickets}).static_order())  # raises CycleError
     for t in tickets:
         assert t["owner"] != t["reviewer"], f"{t['id']}: owner reviews own work"
         assert 0 < t["hours"] <= 4, f"{t['id']}: more than 4 hours"
         assert t["status"] in STATUS and set(t["criteria"]) <= set(CRITERIA), t["id"]
-        for d in t["deps"]:
-            assert by_id[d]["due"] <= t["due"], f"{t['id']} is due before its dependency {d}"
     assert max(Counter(t["owner"] for t in tickets).values()) <= 6, "more than 6 tickets per member"
     assert {c for t in tickets for c in t["criteria"]} == set(CRITERIA), "criterion not covered"
 

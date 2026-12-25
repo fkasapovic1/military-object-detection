@@ -138,4 +138,4 @@ flowchart LR
 
 Detalji su u [EXPERIMENTS.md](EXPERIMENTS.md).
 
-**Ograničenja:** YOLO26n i YOLOv8s su trenirani samo 3 epohe, bez posebnog podešavanja parametara, a druge arhitekture nismo trenirali. Glavni trening je urađen jednom, s jednim seedom. Zato ne tvrdimo da je YOLO26s najbolji mogući izbor, nego da je dobar kompromis za ovaj telefon i rok.
+**Ograničenja:** YOLO26n i YOLOv8s su trenirani samo 3 epohe, bez posebnog podešavanja parametara, a druge arhitekture nismo trenirali. Glavni trening je urađen jednom, s jednim seedom. Zato ne tvrdimo da je YOLO26s najbolji mogući izbor, nego da je dobar kompromis tačnosti i brzine za ovaj telefon.
