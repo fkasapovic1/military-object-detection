@@ -78,7 +78,7 @@ Početni model je treniran samo 3 epohe, pa razlika pokazuje koliko je donio cij
 
 ### Raniji model
 
-Na validaciji smo konačni model uporedili i s ranijim YOLOv8m (12 klasa, 800 px, 40 epoha, neočišćeni podaci). Izostavili smo slike čije su kopije bile u njegovom treningu. Konačni model ima mAP50-95 od 49,4, a raniji 45,2, iako je raniji skoro tri puta veći. Raniji je bolji samo kod `military_vehicle`. Podaci, veličina slike i trajanje treninga se razlikuju, pa ovo ne dokazuje da je bolja sama arhitektura ([detalji](EXPERIMENTS.md#raniji-yolov8m-25122026)).
+Na validaciji smo konačni model uporedili i s ranijim YOLOv8m (12 klasa, 800 px, 40 epoha, neočišćeni podaci). Izostavili smo slike čije su kopije bile u njegovom treningu. Konačni model ima mAP50-95 od 49,4, a raniji 45,2, iako je raniji skoro tri puta veći. Raniji je bolji samo kod `military_vehicle`. Podaci, veličina slike i trajanje treninga se razlikuju, pa ovo ne dokazuje da je bolja sama arhitektura ([detalji](EXPERIMENTS.md#raniji-yolov8m)).
 
 ### Greške
 

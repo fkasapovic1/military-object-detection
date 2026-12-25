@@ -40,14 +40,14 @@ def main():
             out.append(f"### {t['id']} - {t['title']}\n\n{t['desc']}\n\n"
                        f"- **Prihvatanje:** {t['accept']}\n"
                        f"- **Reviewer (opcionalno):** {t['reviewer']} | **Prioritet:** {t['priority']} | **{t['scope']}**\n"
-                       f"- **Sati:** {t['hours']} | **Rok:** {t['due']} | **Zavisi od:** {', '.join(t['deps']) or '-'}\n"
+                       f"- **Sati:** {t['hours']} | **Zavisi od:** {', '.join(t['deps']) or '-'}\n"
                        f"- **Kriteriji:** {', '.join(CRITERIA[c] for c in t['criteria'])}\n")
     out.append("## Ukupno\n\n| Član | Sati |\n|---|---:|\n" + "\n".join(f"| {o} | {h} |" for o, h in hours.items()))
     (DOCS / "TICKETS.md").write_text("\n".join(out) + "\n")
-    rows = [f"| {t['id']} | {t['title']} | {t['owner']} | {t['phase']} | {t['priority']} | {t['due']} | "
+    rows = [f"| {t['id']} | {t['title']} | {t['owner']} | {t['phase']} | {t['priority']} | "
             f"{'#' + str(t['issue']) if t.get('issue') else '-'} | {STATUS[t['status']]} |" for t in tickets]
     (DOCS / "BACKLOG.md").write_text("# Backlog\n\n" + note + "\nDetalji su u [TICKETS.md](TICKETS.md).\n\n"
-        "| ID | Naslov | Odgovoran | Faza | Prioritet | Rok | Issue | Status |\n|---|---|---|---|---|---|---|---|\n"
+        "| ID | Naslov | Odgovoran | Faza | Prioritet | Issue | Status |\n|---|---|---|---|---|---|---|\n"
         + "\n".join(rows) + "\n")
     print(f"{len(tickets)} tickets valid; hours: {dict(hours)}")
 

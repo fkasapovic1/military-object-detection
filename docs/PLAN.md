@@ -60,18 +60,21 @@ flowchart LR
   H --> I[Box, klasa, vjerovatnoća, ID]
 ```
 
-## Raspored
+## Raniji rad
 
-| Kada | Mac | Paralelno |
-|---|---|---|
-| 22.12. do 12h | Podaci i test brzine | Android projekat, literatura |
-| 22.12. 12-17:30 | Baseline i probni treninzi | Provjera čišćenja, kamera, skripta za evaluaciju |
-| 22.12. 18h | Start glavnog treninga | Boxovi u aplikaciji |
-| 23.12. do 14h | Glavni trening, bez drugih teških zadataka | Praćenje, literatura, nacrt postera |
-| 23.12. 14-20h | Izvoz i mjerenje gubitka tačnosti | Testiranje aplikacije |
-| 24.12. do 14h | Završna evaluacija i grafikoni | Novi model u aplikaciji, analiza grešaka |
-| 24.12. 14-20h | README i zaključci | Mjerenje na A54, video, poster |
-| 25.12. | Rezerva | Rezerva |
+- **Analiza dataseta:** Faris je početkom decembra, prije otvaranja ovog repozitorija, samostalno analizirao dataset. Čišćenje i mjerenja opisana u [DATASET.md](DATASET.md) urađeni su kasnije, skriptama iz repozitorija.
+- **Raniji model:** prije ovog projekta je na istom datasetu treniran YOLOv8m u Google Colabu, na neočišćenim podacima. Koristimo ga samo za [poređenje](EXPERIMENTS.md#raniji-yolov8m).
+
+## Redoslijed rada
+
+| Korak | Glavni posao | Paralelno |
+|---:|---|---|
+| 1 | Podaci i test brzine | Android projekat, literatura |
+| 2 | Baseline i probni treninzi | Provjera čišćenja, kamera, skripta za evaluaciju |
+| 3 | Glavni trening | Detekcija i praćenje u aplikaciji, literatura |
+| 4 | Izvoz i mjerenje gubitka tačnosti | Testiranje aplikacije |
+| 5 | Završna evaluacija i grafikoni | Novi model u aplikaciji, analiza grešaka |
+| 6 | README i zaključci | Mjerenje na A54, video, poster |
 
 Android build opterećuje Mac. Tokom glavnog treninga gradimo rijetko, a razvoj po mogućnosti ide na drugom računaru.
 

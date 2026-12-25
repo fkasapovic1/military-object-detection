@@ -16,7 +16,7 @@ flowchart LR
 ## Zašto YOLO26s
 
 - **Jedan prolaz kroz mrežu** daje sve boxove i klase, pa je pogodan za rad uživo.
-- **Varijanta `s`** je kompromis. Prema [zvaničnim podacima](https://docs.ultralytics.com/models/yolo26) na COCO-u ima 48,6 mAP50-95, a manja `n` 40,9. Na našim podacima, u kratkom treningu od 3 epohe, `s` je bolji za 3,0 poena ([poređenje](EXPERIMENTS.md#veličina-i-arhitektura-modela-24-i-25122026)).
+- **Varijanta `s`** je kompromis. Prema [zvaničnim podacima](https://docs.ultralytics.com/models/yolo26) na COCO-u ima 48,6 mAP50-95, a manja `n` 40,9. Na našim podacima, u kratkom treningu od 3 epohe, `s` je bolji za 3,0 poena ([poređenje](EXPERIMENTS.md#veličina-i-arhitektura-modela)).
 - **Izvoz za telefon** je podržan, a glava bez DFL-a je jednostavnija ([literatura](LITERATURE.md), izvor 2).
 
 ## Mreža
