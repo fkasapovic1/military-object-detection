@@ -6,6 +6,17 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 **Status:** konačni model na testu ima **mAP50 71,3%** i **mAP50-95 49,1%** ([rezultati](docs/RESULTS.md)). Aplikacija na Galaxy A54 radi na [oko 9 FPS](docs/EXPERIMENTS.md#brzina-uživo-na-telefonu).
 
+![Konačni i početni model na testu](reports/test/comparison.png)
+
+## Zaključci
+
+1. **Konačni model je bolji od početnog.** Na testu je mAP50-95 porastao sa 41,0 na 49,1, a 95% interval razlike je od 5,7 do 10,2 poena.
+2. **Rezultat se u prosjeku održao na novim slikama** (50,4 na validaciji, 49,1 na testu), ali su `soldier` i `military_vehicle` mnogo slabiji nego na validaciji.
+3. **Najbolje prepoznaje avione, tenkove i kamuflirane vojnike** (AP50 95,8, 86,4 i 85,0). Najslabija su vojna vozila (21,1), koja često naziva tenkom.
+4. **Detekcija i praćenje rade na samom telefonu** s oko 9 FPS. Ulaz od 512 px je kompromis, a INT8 na ovom telefonu nije brži.
+5. **Model je osjetljiv na zamućenje i šum**, a mrak i magla mu manje smetaju ([mjerenje](docs/ROBUSTNESS.md)).
+6. **Podaci su glavno ograničenje:** neravnomjerne klase, oznake koje nedostaju i premalo primjera za neke klase.
+
 ## Pokretanje
 
 Potreban je Python 3.12.
