@@ -21,7 +21,7 @@ Detalji su u [TICKETS.md](TICKETS.md).
 | T13 | Detekcija i boxovi u aplikaciji | Adil | android | P0 | 2026-12-22 23:00 | #13 | završeno |
 | T14 | Postavke i prikaz performansi | Adil | android | P2 | 2026-12-23 18:00 | #14 | za uraditi |
 | T15 | Novi model u aplikaciji | Adil | android | P0 | 2026-12-24 12:00 | #15 | završeno |
-| T16 | Demo video | Adil | docs | P0 | 2026-12-24 18:00 | #16 | za uraditi |
+| T16 | Demo video | Adil | docs | P0 | 2026-12-24 18:00 | #16 | završeno |
 | T17 | Skripta za evaluaciju | Adnan | eval | P0 | 2026-12-23 12:00 | #17 | završeno |
 | T18 | Izvoz FP32 i INT8 | Adnan | eval | P0 | 2026-12-23 20:00 | #18 | završeno |
 | T19 | Praćenje objekata | Adnan | android | P0 | 2026-12-23 18:00 | #19 | završeno |
