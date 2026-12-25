@@ -149,3 +149,7 @@ python scripts/build_poster.py            # poster iz sačuvanih rezultata
 ## Licenca
 
 Kod je pod [AGPL-3.0](LICENSE), kao i Ultralytics YOLO na kojem se zasniva. Dataset je pod licencom CC BY 4.0, a autor je naveden u [DATASET.md](docs/DATASET.md).
+
+## Autori
+
+Faris Kasapović, Haris Silajdžić, Adil Tutun i Adnan Dervišević
