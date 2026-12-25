@@ -19,6 +19,8 @@ Detekcija i praćenje 10 klasa vojnih i civilnih objekata u realnom vremenu, s A
 
 **Budući koraci:** više slika vojnih vozila, artiljerije i udaljenih vojnika, dopunjene oznake, trening sa zamućenim i zašumljenim slikama, ponavljanje treninga s više seedova i poređenje s drugim arhitekturama.
 
+[Poster (PDF)](reports/poster/poster.pdf)
+
 ## Pokretanje
 
 Potreban je Python 3.12.
@@ -47,6 +49,9 @@ python scripts/compare_heads.py main     # poređenje dvije izlazne grane
 python scripts/compare_exports.py --size 640 --variant int8   # tačnost izvezenog modela
 python scripts/evaluate.py main --split test --final
 python scripts/report_test.py             # grafikoni završnog mjerenja
+python scripts/bootstrap_test.py          # intervali pouzdanosti
+python scripts/robustness.py main         # mrak, magla, zamućenje i šum
+python scripts/build_poster.py            # poster iz sačuvanih rezultata
 ```
 
 ## Struktura
@@ -58,7 +63,7 @@ python scripts/report_test.py             # grafikoni završnog mjerenja
 | `configs/` | Parametri treniranja |
 | `tests/` | Testovi |
 | `reports/` | Grafikoni i zapisi izmjena |
-| `docs/` | [Plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [plan testa](docs/TEST_PLAN.md), [rezultati](docs/RESULTS.md), [analiza grešaka](docs/ERRORS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
+| `docs/` | [Plan](docs/PLAN.md), [arhitektura](docs/ARCHITECTURE.md), [eksperimenti](docs/EXPERIMENTS.md), [plan testa](docs/TEST_PLAN.md), [rezultati](docs/RESULTS.md), [analiza grešaka](docs/ERRORS.md), [otpornost](docs/ROBUSTNESS.md), [podaci](docs/DATASET.md), [literatura](docs/LITERATURE.md), [backlog](docs/BACKLOG.md), [ticketi](docs/TICKETS.md), [tim](docs/TEAM.md) |
 | `data/`, `runs/` | Samo lokalno, nisu u Gitu |
 
 ## Licenca
