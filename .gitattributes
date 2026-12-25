@@ -1,0 +1,3 @@
+# Notebooks store chart images and the poster page is generated, so both would hide the code in the language stats
+*.ipynb linguist-documentation
+reports/poster/poster.html linguist-generated
